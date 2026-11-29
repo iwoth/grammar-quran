@@ -211,7 +211,7 @@ const SURAH_DATA = [
     jumlahAyat: 15,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Surah ke-91, tazkiyatun nafs — tujuh sumpah keagungan, prinsip jiwa antara takwa dan fujur, kisah Tsamud sebagai pembuktian, dan penegasan tauhid rububiyyah"
+    keterangan: "Surah ke-91 · 15 ayat · sumpah dengan matahari, bulan, siang, malam, langit, bumi, dan jiwa yang dikenalkan jalan fujur dan takwa (1–8); jawabnya: beruntung yang menyucikan jiwa, merugi yang mengotorinya (9–10) + kisah Tsamud: pendustaan, penyembelihan unta Allah, dan kebinasaan yang merata (11–15) · konsep: idza sesudah sumpah, ma mashdariyyah, dhamir yang kembali kepada yang tidak disebut, fi'il dua maf'ul, jawab qasam dengan qad tanpa lam, nama kabilah dan ta' ta'nits, idz, tahdzir, fi'il ruba'i, wawu haliyyah"
   },
   {
     nomor: 92,
