@@ -200,7 +200,7 @@ const SURAH_DATA = [
     jumlahAyat: 20,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: ""
+    keterangan: "Surah ke-90 · 20 ayat · sumpah dengan negeri Makkah, keadaan Nabi di dalamnya, serta bapak dan anaknya; jawabnya: manusia diciptakan dalam kepayahan (1–4) + celaan atas manusia yang sombong dengan hartanya, dan pengingat nikmat mata, lisan, dan dua jalan (5–10) + jalan yang mendaki: memerdekakan budak, memberi makan anak yatim dan orang miskin, di atas iman yang saling berpesan dengan sabar dan kasih sayang (11–17) + golongan kanan dan golongan kiri (18–20) · konsep: la uqsimu, kalimat sisipan, an mukhaffafah, la sebelum fi'il madhi, wa ma adraka dan kalimat penjelas, masdar yang beramal, al-asma' al-khamsah (dzu), masdar mimi, kana dengan khabar jar-majrur, khabar yang wajib didahulukan"
   },
   {
     nomor: 91,
