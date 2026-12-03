@@ -189,7 +189,7 @@ const SURAH_DATA = [
     jumlahAyat: 30,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Sumpah atas fajar & malam, nasib kaum pendurhaka ('Ad, Tsamud, Fir'aun), watak manusia, adegan Kiamat, dan kabar gembira bagi an-nafs al-muthma'innah."
+    keterangan: "Surah ke-89 · 30 ayat · sumpah dengan fajar, sepuluh malam, yang genap dan yang ganjil, dan malam yang berlalu (1–5) + kebinasaan 'Ad, Iram, Tsamud, dan Fir'aun yang melampaui batas; Rabb-mu benar-benar mengawasi (6–14) + anggapan keliru manusia tentang kemuliaan dan kehinaan, lalu empat celaan atas cinta dunia (15–20) + hari kiamat, penyesalan yang terlambat, dan azab yang tiada tara (21–26) + seruan kepada jiwa yang tenang (27–30) · konsep: isim manqush berpola muntaha al-jumu', bilangan berlawanan gender, ya' dibuang di akhir ayat, hal istifhamiyyah, badal dan 'athaf bayan, amma tafshiliyyah, ma za'idah, nun wiqayah, bal idhrab, maf'ul muthlaq yang disifati, hal yang diulang, anna istifhamiyyah, layta, qaul yang dibuang, amr mabni dengan membuang nun, maf'ul bih karena perluasan"
   },
   {
     nomor: 90,
