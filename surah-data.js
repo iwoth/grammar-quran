@@ -178,7 +178,7 @@ const SURAH_DATA = [
     jumlahAyat: 26,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Hari Kiamat yang meliputi: dua golongan manusia (sengsara & berbahagia), seruan bertafakkur atas ciptaan Allah (unta, langit, gunung, bumi), perintah berdakwah, serta penegasan ma'ad dan hisab di tangan Allah."
+    keterangan: "Surah ke-88 · 26 ayat · berita tentang hari yang menyelimuti dan wajah-wajah yang hina, letih, dan disiksa (1–7) + wajah-wajah yang berseri di surga yang tinggi dengan kenikmatannya (8–16) + ajakan memperhatikan unta, langit, gunung, dan bumi (17–20) + perintah memberi peringatan, batas tugas Rasul, azab bagi yang berpaling, kepastian kembali dan hisab (21–26) · konsep: hal istifhamiyyah, mubtada' nakirah karena tanwi', yauma'idzin, khabar berbilang, fi'il majhul, laisa dengan ba' za'idah, istitsna' (khilaf munqathi' atau muttashil), na't berbilang, tatmim, khabar wajib didahulukan, hamzah istifham sebelum fa' 'athaf, kaifa dan ta'liq, innama untuk pembatasan, fa' sesudah maushul bermakna syarat, maf'ul muthlaq dari isim masdar, inna dengan khabar yang didahulukan, tsumma untuk jarak kedudukan"
   },
   {
     nomor: 89,
