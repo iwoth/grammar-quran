@@ -167,7 +167,7 @@ const SURAH_DATA = [
     jumlahAyat: 19,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Tasbih menyucikan nama Rabb Yang Maha Tinggi, rangkaian sifat fi'liyyah-Nya, penjagaan wahyu, tazkiyah, & keutamaan akhirat atas dunia."
+    keterangan: "Surah ke-87 · 19 ayat · perintah menyucikan nama Rabb Yang Mahatinggi dan sifat-sifat-Nya dalam mencipta, menakdirkan, memberi petunjuk, dan menumbuhkan tumbuhan (1–5) + janji kepada Rasul: dibacakan Al-Qur'an, tidak lupa, dan dimudahkan (6–8) + perintah memberi peringatan dan dua golongan yang menyambutnya (9–13) + keberuntungan orang yang menyucikan diri, teguran atas sikap mengutamakan dunia, dan lembaran-lembaran Ibrahim dan Musa (14–19) · konsep: na't bagi Rabb (khilaf sifat bagi ism), isim maushul sebagai na't lintas ayat, fa' 'athaf, fi'il dengan dua maf'ul dan hal mufrad, sin istiqbal, la nafiyah sesudah fa', istitsna' mufarragh, inna untuk ta'lil, fa' fashihah, in bermakna idz, idgham ta' tafa''ala, maf'ul bih didahulukan atas fa'il, qad tahqiq, ma'thuf kepada shilah, bal idhrab intiqali, wawu haliyyah, inna dan lam muzahlaqah, badal lintas ayat, ghairu munsharif nama 'ajam"
   },
   {
     nomor: 88,
