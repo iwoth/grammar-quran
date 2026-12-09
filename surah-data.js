@@ -156,7 +156,7 @@ const SURAH_DATA = [
     jumlahAyat: 17,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Sumpah demi langit & bintang penembus malam, tiap jiwa ada penjaganya, dalil penciptaan manusia atas kuasa kebangkitan, keagungan Al-Qur'an sebagai firman pemisah, & makar kaum kafir yang dibalas."
+    keterangan: "Surah ke-86 · 17 ayat · sumpah dengan langit dan bintang yang menembus bahwa setiap jiwa ada penjaganya (1–4) + asal penciptaan manusia dari air yang memancar sebagai bukti kuasa Allah mengembalikannya pada hari rahasia-rahasia diuji (5–10) + sumpah kedua: Al-Qur'an firman pemisah, bukan senda gurau (11–14) + tipu daya orang-orang kafir, balasan Allah, dan perintah memberi mereka tangguh barang sebentar (15–17) · konsep: wawu qasam dan dua jawab qasam, wa ma adraka, khabar bagi mubtada' yang dibuang, in nafiyah dan lamma bermakna illa, lam amr, ma istifham yang alifnya dibuang, kalimat fi'liyyah sebagai na't, zharf zaman dan 'amil-nya, min dan ba' za'idah, ma hijaziyyah, masdar sebagai na't, maf'ul muthlaq, fa' fashihah, taukid lafzhi dengan fi'il semakna, tashghir"
   },
   {
     nomor: 87,
