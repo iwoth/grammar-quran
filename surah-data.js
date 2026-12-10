@@ -145,7 +145,7 @@ const SURAH_DATA = [
     jumlahAyat: 22,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Sumpah demi langit bergugus bintang & hari yang dijanjikan, kisah Ashabul Ukhdud yang membakar kaum mukmin semata karena iman, balasan azab pembakaran bagi penindas & surga bagi mukmin, untaian sifat Allah yang keras siksa-Nya sekaligus Maha Pengampun & Maha Pengasih, hingga penutup: Al-Qur'an yang mulia, terjaga di Lauh Mahfuzh."
+    keterangan: "Surah ke-85 · 22 ayat · sumpah demi langit bergugus bintang, hari yang dijanjikan, dan para saksi; laknat atas para pembuat parit yang membakar orang-orang beriman semata karena iman mereka (1–9) + azab bagi penyiksa yang tidak bertaubat dan surga bagi orang beriman (10–11) + sifat-sifat Allah: keras hukuman-Nya, memulai dan mengembalikan, Maha Pengampun, Maha Pengasih, Pemilik 'Arsy, Maha Kuasa berbuat apa yang Dia kehendaki (12–16) + Fir'aun dan Tsamud, para pendusta yang diliputi Allah, dan Al-Qur'an yang mulia di Lauh Mahfuzh (17–22) · konsep: wawu qasam dengan fi'il qasam yang dibuang, empat karakter na't dan idhafah sebagai na't, fi'il majhul sebagai jawab qasam, badal isytimal dan badal lintas ayat, idz zharf zaman, nafy dan istitsna' dengan masdar mu'awwal, taukid al-madh bima yusybih adz-dzamm, fa' pada khabar inna, kalimat dan syibh jumlah sebagai na't, khabar wajib didahulukan, isim isyarah dengan lam bu'd, dhamir fashl, satu mubtada' dengan lima khabar, shighah mubalaghah fa'ul dan fa''al, al-asma' al-khamsah, ghairu munsharif, hal istifham, bal idhrab intiqali"
   },
   {
     nomor: 86,
