@@ -121,9 +121,9 @@ const SURAH_DATA = [
     namaArab: "المطففين",
     arti: "Orang yang Curang",
     jumlahAyat: 36,
-    jenis: "Makkiyah",
+    jenis: "Madaniyah",
     status: "tersedia",
-    keterangan: ""
+    keterangan: "Surah ke-83 · 36 ayat · celaka bagi orang yang curang dalam takaran dan timbangan, yang tidak yakin akan dibangkitkan pada hari manusia berdiri menghadap Rabb semesta alam (1–6) + catatan orang durhaka di Sijjin, pendustaan hari pembalasan, hati yang tertutup dosa, lalu terhalang dari Rabb, masuk Jahim, dan dicela (7–17) + catatan orang yang berbakti di 'Illiyyin, disaksikan yang didekatkan; dipan, wajah bercahaya, rahiq yang tersegel dengan kesturi dan Tasnim — untuk itulah hendaknya orang berlomba (18–28) + ejekan orang berdosa terhadap orang beriman di dunia, yang berbalik pada hari pembalasan (29–36) · konsep: mubtada' nakirah bermakna doa, badal dan na't dengan isim maushul, idza syarthiyyah, dua macam ala, anna menempati dua maf'ul, khabar inna yang dibuang, wa ma adraka, wazan fi''il, yauma'idzin dan tanwin 'iwadh, fi'il majhul dan na'ib fa'il, bal idhrab, jar-majrur dan zharaf didahulukan, nun jamak mudzakkar salim gugur karena idhafah, kalimat sebagai na't dan hal, lam amr, manshub karena pujian dan tadhmin, kana dengan khabar mudhari', qaul yang dibuang"
   },
   {
     nomor: 84,
