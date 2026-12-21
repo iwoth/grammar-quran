@@ -112,7 +112,7 @@ const SURAH_DATA = [
     jumlahAyat: 19,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Segala perbuatan dihadapkan kepada pemiliknya pada Hari Pembalasan. Dibuka dengan runtuhnya tatanan alam, ditutup dengan nama Pemilik tatanan itu."
+    keterangan: "Surah ke-82 · 19 ayat · langit terbelah, bintang berjatuhan, lautan dipancarkan, dan kubur dibongkar — setiap jiwa mengetahui apa yang dikerjakan dan dilalaikannya (1–5) + teguran: apa yang memperdayakanmu terhadap Rabb-mu Yang Maha Pemurah, yang menciptakan dan menyempurnakanmu; kalian justru mendustakan pembalasan (6–9) + para malaikat penjaga yang mulia, mencatat, dan mengetahui amal (10–12) + orang yang berbakti dalam kenikmatan, orang yang durhaka dalam neraka dan tidak keluar darinya; hari pembalasan diagungkan dua kali lalu dijelaskan: tidak ada jiwa yang berdaya untuk jiwa lain, dan segala urusan milik Allah (13–19) · konsep: idza syarthiyyah dengan fi'il yang dibuang dan ditafsirkan, syarat berbilang dengan satu jawab, fi'il majhul dan na'ib fa'il, ma maushul dengan 'a'id yang dibuang, nida' dengan ayyuha, na't berturut-turut dan na't lintas ayat, ayy dan ma za'idah, kalla dan bal, khabar inna yang wajib didahulukan dan lam pada isimnya, khabar inna yang dibuang, kalimat hal, ma hijaziyyah dan ba' za'idah, wa ma adraka, isim zaman sebagai maf'ul bih bagi udzkur yang dibuang, yauma'idzin dan tanwin 'iwadh"
   },
   {
     nomor: 83,
