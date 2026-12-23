@@ -101,7 +101,7 @@ const SURAH_DATA = [
     jumlahAyat: 29,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Kepastian Hari Kiamat dan kebenaran sumber Al-Qur'an. Dibuka dengan runtuhnya seluruh tatanan alam, ditutup dengan nama Pemelihara alam itu sendiri."
+    keterangan: "Surah ke-81 · 29 ayat · matahari digulung, bintang berjatuhan, gunung dijalankan, lautan dinyalakan, bayi perempuan yang dikubur hidup-hidup ditanya, lembaran amal dibentangkan, neraka dinyalakan dan surga didekatkan — setiap jiwa mengetahui apa yang dibawanya (1–14) + sumpah dengan bintang, malam, dan subuh: Al-Qur'an perkataan utusan yang mulia, kuat, berkedudukan di sisi Pemilik 'Arsy, ditaati, dan terpercaya (15–21) + teman kalian tidak gila, ia telah melihat Jibril, tidak kikir menyampaikan wahyu, dan Al-Qur'an bukan perkataan setan; ke mana kalian akan pergi? ia peringatan bagi seluruh alam, bagi yang hendak istiqamah, dengan kehendak Allah (22–29) · konsep: idza syarthiyyah dengan fi'il yang dibuang dan ditafsirkan, dua belas syarat dengan satu jawab, fi'il majhul dan na'ib fa'il, ayy istifham yang mu'rab, la tambahan sebelum uqsimu, muqsam bih yang di-'athaf-kan, inna dan lam muzahlaqah pada jawab qasam, na't lintas ayat, tsamma zharaf makan, ma hijaziyyah dan ba' za'idah, fa' fashihah dan aina istifham, in nafiyah dan illa, badal dengan mengulang harf jar, masdar mu'awwal sebagai maf'ul bih dan zharaf"
   },
   {
     nomor: 82,
