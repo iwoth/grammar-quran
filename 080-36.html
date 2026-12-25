@@ -60,13 +60,13 @@
     .arab { font-family: var(--font-arab); direction: rtl; }
 
     header { background: var(--hijau-gelap); color: white; padding: 0 24px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
-    .header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
+    .header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 6px 0; }   /* V18.2 — tinggi menyesuaikan judul yang diperbesar */
 
     .header-info { display: flex; flex-direction: column; flex-shrink: 0; text-decoration: none; justify-content: center; gap: 0; }
-    .header-info .hi-label { font-size: 0.60rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--emas); margin-bottom: 3px; }
+    .header-info .hi-label { font-size: 0.90rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--emas); margin-bottom: 3px; }
     .header-info .hi-surah { font-size: 0.90rem; font-weight: 700; color: white; display: flex; align-items: baseline; gap: 10px; }
     .header-info .hi-surah .arab-surah { font-family: var(--font-arab); font-size: 0.98rem; color: var(--emas); direction: rtl; vertical-align: baseline; }
-    .header-info .hi-ayat { font-size: 0.78rem; font-weight: 400; color: rgba(255,255,255,0.85); margin-top: 4px; }
+    .header-info .hi-ayat { font-size: 0.78rem; font-weight: 400; color: rgba(255,255,255,0.85); margin-top: 4px; max-width: 300px; line-height: 1.35; }   /* V18.2 M2 — boleh turun baris, tidak menabrak navigasi */
 
     .nav-dropdowns { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .dropdown-wrapper { display: flex; flex-direction: column; gap: 3px; }
@@ -108,7 +108,7 @@
     .section-header.khatimah .sub-judul { color: #d8b4fe; }
 
     /* Sub-section header untuk diagram per kalimat */
-    .sub-section-header { margin: 24px 0 12px; padding: 8px 14px; background: #f0f7f2; border-left: 4px solid var(--hijau-gelap); border-radius: 4px; }
+    .sub-section-header { margin: 24px 0 12px; padding: 8px 14px; background: #f0f7f2; border-left: 4px solid var(--hijau-gelap); border-radius: 4px; text-align: center; }   /* V18.2 M4 — rata tengah */
     .sub-section-header .sub-judul-kalimat { font-size: 13px; font-weight: 700; color: var(--hijau-gelap); }
     .sub-section-header .sub-arab-kalimat { font-family: var(--font-arab); font-size: 22px; color: var(--hijau-gelap); direction: rtl; margin-top: 4px; }
     .sub-section-header .sub-terjemah-kalimat { font-size: 11px; color: #666; font-style: italic; margin-top: 2px; }
@@ -403,11 +403,91 @@
       .kartu-tabel td:first-child { width: 36%; font-size: 11px; }
       .sub-section-header .sub-arab-kalimat { font-size: 18px; }
     }
-  </style>
+    /* ══ V18.0 — tambahan kerangka (dari TEMPLATE-AYAT V18.0) ══ */
+    .nowrap-waqaf { white-space: nowrap; }
+    .kotak-arab, .kotak-arab-inline, .kartu-arab-besar { padding-bottom: .45em; }
+    /* ══ 079 — KARTU FI'IL & ISIM MUSYTAQ BARU (MASUKAN-079 M6–M12) ══
+       Baris "Pola dan Makna Wazan" + grid tashrif istilahi 10 sel.
+       Tautan baris wazan menuju 000-01-wazan.html#<anchor>. */
+    .tautan-wazan { color: #c2410c; font-weight: 700; text-decoration: underline; }
+    .ti-judul { font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #9a3412; }
+    .tashrif-istilahi { display: grid; grid-template-columns: repeat(5, 1fr); direction: rtl; border: 1px solid #fed7aa; border-radius: 6px; overflow: hidden; background: white; margin-bottom: 12px; }
+    .ti-sel { direction: ltr; text-align: center; padding: 6px 4px 8px; border-left: 1px solid #fde7c9; border-bottom: 1px solid #fde7c9; }
+    .ti-label { font-size: 10.5px; color: #888; font-weight: 700; letter-spacing: .2px; }
+    .ti-arab { font-family: var(--font-arab); font-size: 22px; color: #9a3412; direction: rtl; line-height: 1.6; display: block; }
+    .ti-sel.dipakai { background: #fff3e0; box-shadow: inset 0 0 0 2px #c2410c; }
+    .ti-sel.dipakai .ti-arab { color: #c2410c; font-weight: 700; }
+    .ti-sel.kosong .ti-arab { color: #c4b5a5; font-family: var(--font-latin); font-size: 18px; }
+    .ti-tambahan-judul { font-size: 10.5px; color: #9a3412; font-weight: 700; letter-spacing: .3px; margin: 0 0 6px; text-align: right; }
+    .ti-tambahan { display: grid; grid-template-columns: repeat(5, 1fr); direction: rtl; margin: -4px 0 12px; }
+    .ti-tambahan .ti-sel { border: 1px solid #fed7aa; border-radius: 6px; background: white; }
+    @media (max-width: 680px) {
+      .tashrif-istilahi, .ti-tambahan { grid-template-columns: repeat(2, 1fr); }
+    }
+    /* ══ 079 — ANCHOR KOTAK & KARTU (MASUKAN-079 M17) ══
+       id permanen pada kepala kartu (k-S-A-N kata, f-S-A-N frasa) dan kotak bernama (konsep-…, iltifat-…, tanda-…).
+       scroll-margin agar sasaran tidak tertutup header sticky; :target memberi bingkai penanda. */
+    .kartu-head[id], .konsep-box[id], .iltifat-box[id], .tanda-nash-box[id] { scroll-margin-top: 90px; }
+    .konsep-box:target, .iltifat-box:target, .tanda-nash-box:target, .kartu-head:target { outline: 3px solid #c2410c; outline-offset: 3px; }
+    @media (max-width: 680px) {
+      /* V18-1H · V18-2O — header tidak sticky di ponsel */
+      header { position: static; }
+      .kartu-head[id], .konsep-box[id], .iltifat-box[id], .tanda-nash-box[id] { scroll-margin-top: 12px; }
+    }
+    /* ══ CALON V18.3 — pilot retrofit 001 Al-Fatihah (27 Oktober 2026) ══
+       ① M9 I-1b: lafazh taqdir di kepala kartu frasa — unsur SAUDARA .kartu-arab-besar
+          (bukan di dalamnya; BONUS 13), berkurung siku, kelabu = simpul taqdir SVG, ±75%.
+       ② M10 ③: blok video (hanya 001 dan 108–114), ikon play dengan CSS, tanpa elemen grafik vektor. */
+    .kartu-head .kh-center { flex-wrap: wrap; gap: 2px 12px; }
+    .kartu-head .kh-center:has(.taqdir-kepala) { direction: rtl; }   /* urutan DOM = urutan baca: taqdir muqaddam ditulis sebelum nash, mu'akhkhar sesudahnya */
+    .taqdir-kepala { font-family: var(--font-arab); font-size: 30px; color: #9ca3af; direction: rtl; line-height: 1.6; padding-bottom: .45em; }
+    .section-header.video { background: #7f1d1d; }
+    .section-header.video .sub-judul { color: #fecaca; }
+    .video-section { margin: 8px 0 12px; }
+    .video-link { display: block; max-width: 680px; margin: 0 auto; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,.15); text-decoration: none; border: 1px solid var(--border); transition: transform .2s, box-shadow .2s; }
+    .video-link:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,.22); }
+    .video-thumb { position: relative; background: #000; line-height: 0; }
+    .video-thumb img { width: 100%; display: block; opacity: .92; }
+    .video-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 72px; height: 72px; background: rgba(220,38,38,.92); border-radius: 50%; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+    .video-play::after { content: ''; position: absolute; top: 50%; left: 54%; transform: translate(-50%,-50%); border-style: solid; border-width: 13px 0 13px 22px; border-color: transparent transparent transparent white; }
+    .video-domain { position: absolute; bottom: 10px; right: 12px; background: rgba(0,0,0,.75); color: white; font-size: 11px; line-height: 1.4; padding: 3px 8px; border-radius: 4px; }
+    .video-bar { background: #7f1d1d; padding: 14px 18px; display: flex; align-items: center; gap: 14px; }
+    .video-icon { flex-shrink: 0; width: 40px; height: 40px; background: #dc2626; border-radius: 8px; position: relative; }
+    .video-icon::after { content: ''; position: absolute; top: 50%; left: 55%; transform: translate(-50%,-50%); border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent white; }
+    .video-info { flex: 1; min-width: 0; }
+    .video-title { font-size: 13.5px; font-weight: 700; color: white; line-height: 1.5; }
+    .video-btn { flex-shrink: 0; background: var(--emas); color: #1a1a1a; font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 6px; white-space: nowrap; }
+    @media (max-width: 680px) { .taqdir-kepala { font-size: 27px; } }
+      /* ——— POLA 83 · CSS KHATIMAH SURAH 4-KOMPONEN (ayat khatmil) ——— */
+    .khatimah-box-gelap { background: linear-gradient(135deg,#1a2332,#0f172a); color: #e2e8f0; border-radius: 12px; padding: 24px 28px; margin-bottom: 20px; }
+    .khatimah-baris { display: flex; align-items: flex-start; gap: 12px; background: rgba(255,255,255,0.05); border-radius: 8px; padding: 11px 14px; margin-bottom: 9px; }
+    .khatimah-baris.akhir { background: #fef3c7; border: 2px solid #d97706; color: #3f2d0a; }
+    .khatimah-nomor { flex: 0 0 auto; min-width: 32px; text-align: center; background: #334155; color: #fff; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 4px 7px; }
+    .khatimah-baris.akhir .khatimah-nomor { background: #92400e; color: #fff; }
+    .khatimah-teks { flex: 1 1 auto; }
+    .khatimah-arab { font-family: 'Scheherazade New', serif; font-size: 19px; direction: rtl; text-align: right; line-height: 1.9; color: #f1f5f9; }
+    .khatimah-baris.akhir .khatimah-arab { color: #451a03; }
+    .khatimah-arab, .khatimah-fungsi { display: block; }   /* V18 — Arab dan fungsi bertumpuk, tidak sebaris */
+    .khatimah-fungsi { font-size: 12.5px; line-height: 1.7; color: #cbd5e1; margin-top: 3px; }
+    .khatimah-baris.akhir .khatimah-fungsi { color: #78350f; }
+    .khatimah-catatan { font-size: 13px; line-height: 1.8; color: #cbd5e1; margin-top: 14px; }
+    .konsep-kum-tabel { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12.5px; }
+    .konsep-kum-tabel th, .konsep-kum-tabel td { padding: 8px 11px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .konsep-kum-tabel th { background: var(--ungu-pekat); color: #fff; font-weight: 700; }
+    .kum-judul-nahwu { font-size: 13.5px; font-weight: 700; color: #1a472a; margin: 18px 0 8px; padding-left: 10px; border-left: 4px solid #1a472a; }
+    .kum-judul-balaghah { font-size: 13.5px; font-weight: 700; color: #5b21b6; margin: 18px 0 8px; padding-left: 10px; border-left: 4px solid #5b21b6; }
+    .doa-box { background: #fef3c7; border-left: 5px solid #92400e; border-radius: 0 10px 10px 0; padding: 20px 24px; margin: 18px 0; }
+    .doa-arab { font-family: 'Scheherazade New', serif; font-size: 22px; color: #78350f; line-height: 2; direction: rtl; text-align: right; }
+    .doa-terjemah { font-size: 13.5px; font-style: italic; color: #78350f; margin-top: 10px; line-height: 1.8; }
+    .syukur-box { background: #ecfdf5; border-left: 5px solid #166534; border-radius: 0 10px 10px 0; padding: 20px 24px; margin: 18px 0; font-size: 13.5px; line-height: 1.85; color: #14532d; }
+    .syukur-box p { margin-bottom: 10px; }
+    .syukur-tanda { display: block; text-align: right; margin-top: 14px; font-size: 12px; font-weight: 700; color: #166534; }
+</style>
 </head>
 
 <body>
 
+<!-- ╔══ COPY LITERAL — HEADER STICKY ══╗ -->
 <header>
   <div class="header-inner">
     <a href="index.html" class="header-info">
@@ -416,10 +496,10 @@
         Surah 'Abasa
         <span class="arab-surah">عبس</span>
       </span>
-      <span class="hi-ayat">Ayat 36 &nbsp;·&nbsp; (80:36) — Dari Istri dan Anak-anaknya</span>
+      <span class="hi-ayat">Ayat 36 &nbsp;·&nbsp; (80:36) — 'Abasa — Dari Istri dan Anak-Anaknya</span>
     </a>
     <div class="nav-dropdowns">
-      <a id="hdr-prev" class="nav-btn-hdr" href="#" title="Ayat sebelumnya">←</a>
+      <a id="hdr-prev" class="nav-btn-hdr" href="080-35.html" title="Ayat sebelumnya">← Ayat 35</a>
       <div class="dropdown-wrapper">
         <label for="dd-surah">Pilih Surah</label>
         <select id="dd-surah"><option value="">— Pilih Surah —</option></select>
@@ -429,14 +509,14 @@
         <select id="dd-ayat" disabled><option value="">— Pilih Ayat —</option></select>
       </div>
       <button class="btn-go" onclick="navigasiKeAyat()">Buka</button>
-      <a id="hdr-next" class="nav-btn-hdr edge" href="index.html" title="Beranda (akhir surah)">⌂</a>
+      <a id="hdr-next" class="nav-btn-hdr" href="080-37.html" title="Ayat berikutnya">Ayat 37 →</a>
     </div>
     <a href="index.html" class="nav-home">⌂ Beranda</a>
   </div>
 </header>
+<!-- ╚══ END COPY LITERAL — HEADER STICKY ══╝ -->
 
 <div class="container">
-
 
   <!-- § 1 — AYAT LENGKAP -->
   <div class="ayat-box">
@@ -449,9 +529,8 @@
   <div class="konteks-box">
     <div class="konteks-judul">Catatan Konteks:</div>
     <div class="konteks-isi">
-      <p>Ayat 35 menyebut ibu dan bapak: <span class="arab-istilah">وَأُمِّهِۦ وَأَبِيهِ</span>. Ayat ini menutup deret kerabat dengan istri dan anak-anak. Keduanya juga di-'athaf-kan kepada <span class="arab-istilah">أَخِيهِ</span> di ayat 34, sebagaimana i'rab Ad-Da'as: keduanya ma'thuf pula.</p>
-      <p>Ibnu 'Asyur menerangkan bahwa istri disebut dengan kata <em>shaahibah</em> — teman yang selalu menyertai — dan bukan dengan kata <em>zauj</em>. Kata ini menunjuk kedekatan dan kebersamaan, sedangkan seorang istri kadang tidak baik pergaulannya dengan suaminya, sehingga lari darinya tidak menggambarkan kedahsyatan hari itu. Dengan kata <em>shaahibah</em>, yang dimaksud adalah istri yang dekat dan setia menyertai.</p>
-      <p>Ibnu 'Asyur menyebut kelima kerabat ini sebagai kerabat yang paling dekat, dan menerangkan bahwa menurut pendapat yang paling dekat, orang lari dari mereka karena takut ikut menanggung akibat kekafiran mereka.</p>
+      <p>Menutup daftar yang ditinggalkan. Ad-Da'as dkk.: kedua kata ini ma'thuf kepada <em>akhihi</em> di ayat 34.</p>
+      <p>Ibnu Katsir menukil 'Ikrimah: seorang suami bertemu istrinya dan memintanya satu kebaikan saja supaya ia selamat, tetapi sang istri tidak sanggup memberikannya karena ia pun mengkhawatirkan hal yang sama.</p>
     </div>
   </div>
 
@@ -462,14 +541,14 @@
   </div>
 
   <div class="sub-section-header">
-    <div class="sub-judul-kalimat">Kerabat Keempat dan Kelima — Enam Morfem</div>
+    <div class="sub-judul-kalimat">Isim Fa'il dan Mulhaq Jamak yang Mudhaf — Enam Morfem</div>
     <div class="sub-arab-kalimat arab">وَصَـٰحِبَتِهِۦ وَبَنِيهِ</div>
-    <div class="sub-terjemah-kalimat">Dan (dari) istrinya dan anak-anaknya</div>
+    <div class="sub-terjemah-kalimat">dan (dari) istrinya dan anak-anaknya.</div>
   </div>
 
-  <!-- KARTU 1 — وَ -->
+  <!-- KARTU 1 — morfem 1 -->
   <div class="kartu">
-    <div class="kartu-head warna-harf">
+    <div class="kartu-head warna-harf" id="k-80-36-1">
       <div class="kh-left"><span class="badge badge-harf">HARF 'ATHAF · (80:36:1)</span></div>
       <div class="kh-center"><span class="kartu-arab-besar arab">وَ</span></div>
       <div class="kh-right"><span class="kartu-arti">dan</span></div>
@@ -479,8 +558,9 @@
         <td>Jenis Kata</td>
         <td>
           <ul class="poin-list">
-            <li>Harf 'athaf — wawu penghubung setara.</li>
-            <li>Jamid — huruf tidak berakar kata dan tidak memiliki tashrif.</li>
+            <li>Harf 'athaf — wawu yang menggabungkan kata atau kalimat sesudahnya dengan <span class="arab-istilah">أَخِيهِ</span> di ayat 34 dalam satu hukum (Ad-Da'as dkk.: ma'thuf).</li>
+            <li>Jamid — huruf tidak dapat ditashrifkan.</li>
+            <li>Di nash ia ditulis bersambung dengan kata sesudahnya dalam satu kata grafis, tetapi ia morfem tersendiri.</li>
           </ul>
         </td>
       </tr>
@@ -488,17 +568,8 @@
         <td>Status I'rab</td>
         <td>
           <ul class="poin-list">
-            <li>Mabni fathah — bentuknya tetap.</li>
-            <li>Tidak memiliki kedudukan i'rab.</li>
-          </ul>
-        </td>
-      </tr>
-      <tr>
-        <td>Fungsi</td>
-        <td>
-          <ul class="poin-list">
-            <li>Ma'thuf 'alaih: <span class="arab-istilah">أَخِيهِ</span> di ayat 34.</li>
-            <li>Ma'thuf: <span class="arab-istilah">صَـٰحِبَتِهِۦ</span>.</li>
+            <li>Mabni (bentuknya tetap) atas fathah; tidak memiliki kedudukan i'rab.</li>
+            <li>Beramal secara 'athaf: yang sesudahnya mengikuti hukum yang sebelumnya.</li>
           </ul>
         </td>
       </tr>
@@ -506,32 +577,44 @@
         <td>Peran Kata Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Menyambungkan istri kepada saudara, melintasi ayat 35.</li>
+            <li>Menggabungkan <span class="arab-istilah">صَاحِبَتِهِ</span> kepada <span class="arab-istilah">أَخِيهِ</span>: ikut menjadi yang ditinggalkan lari.</li>
           </ul>
         </td>
       </tr>
     </table>
     <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
-      Pemakaian <em>wawu berulang yang seluruh ma'thufnya kembali kepada ma'thuf 'alaih pertama</em> telah diuraikan pada Surah 'Abasa (80), ayat 28 — <a href="https://grammar-quran.com/080-28.html" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/080-28.html</a>
+      Jenis-jenis wawu telah dibahas pada Surah Al-Fatihah (1), ayat 5 — <a href="https://grammar-quran.com/001-05.html#konsep-jenis-wawu" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/001-05.html#konsep-jenis-wawu</a>
+    </div>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Wawu 'athaf telah dibahas pada Surah Al-Fatihah (1), ayat 5 — <a href="https://grammar-quran.com/001-05.html#konsep-wawu-athaf" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/001-05.html#konsep-wawu-athaf</a>
+    </div>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Huruf 'athaf: wawu, fa', tsumma, aw, dan lainnya telah dibahas pada Surah Al-Fatihah (1), ayat 5 — <a href="https://grammar-quran.com/001-05.html#konsep-huruf-athaf" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/001-05.html#konsep-huruf-athaf</a>
     </div>
   </div>
-
-  <!-- KARTU 2 — صَـٰحِبَتِ -->
+  <!-- KARTU 2 — morfem 2 -->
   <div class="kartu">
-    <div class="kartu-head warna-kata">
-      <div class="kh-left"><span class="badge badge-kata">ISIM FA'IL · (80:36:2)</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">صَـٰحِبَتِ</span></div>
-      <div class="kh-right"><span class="kartu-arti">teman pendamping (istri)</span></div>
+    <div class="kartu-head warna-kata" id="k-80-36-2" data-akhir="asli">
+      <div class="kh-left"><span class="badge badge-kata">ISIM FA'IL · MA'THUF · MUDHAF · (80:36:2)</span></div>
+      <div class="kh-center"><span class="kartu-arab-besar arab">صَاحِبَتِ</span></div>
+      <div class="kh-right"><span class="kartu-arti">istri</span></div>
     </div>
     <table class="kartu-tabel">
       <tr>
         <td>Jenis Kata</td>
         <td>
           <ul class="poin-list">
-            <li>Isim fa'il berbentuk perempuan dari fi'il <em>shahiba</em> — menemani, menyertai — berpola <em>faa'ilah</em>.</li>
-            <li>Musytaq — terbentuk dari akar kata, karena itu memiliki tashrif.</li>
-            <li>Dipakai sebagai sebutan bagi istri: teman hidup yang selalu menyertai.</li>
-            <li>Alif kecil berdiri sesudah shad menandai bacaan panjang yang tidak ditulis dengan huruf alif.</li>
+            <li>Isim fa'il (kata benda pelaku perbuatan) dari fi'il <span class="arab-istilah">صَحِبَ – يَصْحَبُ</span> — yang menyertai; bentuk perempuan, dipakai sebagai sebutan bagi istri.</li>
+            <li>Tsulatsi mujarrad (tiga huruf asli tanpa tambahan), musytaq — karena itu memiliki tashrif.</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td>Pola dan Makna Wazan</td>
+        <td>
+          <ul class="poin-list">
+            <li>Fi'ilnya berwazan <span class="arab-istilah">فَعِلَ – يَفْعَلُ</span> — <strong>mujarrad bab 'alima</strong>: <span class="arab-istilah">صَحِبَ – يَصْحَبُ</span>; isim fa'il-nya berwazan <span class="arab-istilah">فَاعِلَةٌ</span>.</li>
+            <li>Tabel seluruh wazan beserta ciri maknanya: <a class="tautan-wazan" href="000-01-wazan.html#mujarrad-alima" target="_blank" rel="noopener">Tabel Wazan Fi'il — mujarrad bab 'alima</a></li>
           </ul>
         </td>
       </tr>
@@ -544,77 +627,97 @@
                 <div class="kotak-arab arab">ص - ح - ب</div>
                 <div class="kotak-info">Akar Kata</div>
               </div>
-              <span class="tashrif-panah">→</span>
-              <div class="kotak-tashrif">
-                <div class="kotak-arab arab">صَحِبَ</div>
-                <div class="kotak-info">Madhi (Dia)</div>
-              </div>
-              <span class="tashrif-panah">→</span>
-              <div class="kotak-tashrif">
-                <div class="kotak-arab arab">يَصْحَبُ</div>
-                <div class="kotak-info">Mudhari' (Dia)</div>
-              </div>
-              <span class="tashrif-panah">→</span>
-              <div class="kotak-subyek-inline">
-                <div class="kotak-arab arab">صَـٰحِبَتِ</div>
-                <div class="kotak-info">Isim fa'il dalam ayat</div>
+              <span class="ti-judul">Tashrif istilahi (perubahan bentuk menurut jenis kata) — dibaca dari kanan</span>
+            </div>
+            <div class="tashrif-istilahi">
+              <div class="ti-sel"><div class="ti-label">Madhi</div><span class="ti-arab">صَحِبَ</span></div>
+              <div class="ti-sel"><div class="ti-label">Mudhari'</div><span class="ti-arab">يَصْحَبُ</span></div>
+              <div class="ti-sel"><div class="ti-label">Masdar*</div><span class="ti-arab">صُحْبَةً</span></div>
+              <div class="ti-sel dipakai"><div class="ti-label">Isim Fa'il</div><span class="ti-arab">صَاحِبٌ</span></div>
+              <div class="ti-sel"><div class="ti-label">Isim Maf'ul</div><span class="ti-arab">مَصْحُوبٌ</span></div>
+              <div class="ti-sel"><div class="ti-label">Amr</div><span class="ti-arab">اِصْحَبْ</span></div>
+              <div class="ti-sel"><div class="ti-label">Nahy</div><span class="ti-arab">لَا تَصْحَبْ</span></div>
+              <div class="ti-sel"><div class="ti-label">Isim Zaman</div><span class="ti-arab">مَصْحَبٌ</span></div>
+              <div class="ti-sel"><div class="ti-label">Isim Makan</div><span class="ti-arab">مَصْحَبٌ</span></div>
+              <div class="ti-sel kosong"><div class="ti-label">Isim Alat</div><span class="ti-arab">—</span></div>
+            </div>
+            <div class="ti-tambahan-judul">Turunan lain</div>
+            <div class="ti-tambahan">
+              <div class="ti-sel"><div class="ti-label">Isim Fa'il (perempuan)</div><span class="ti-arab">صَاحِبَةٌ</span></div>
+            </div>
+            <div class="kotak-subyek-baris">
+              <div class="kotak-subyek-full">
+                <span class="kotak-arab-inline arab">صَاحِبَتِ</span>
+                <span class="kotak-label">— bentuk yang dipakai dalam ayat (isim fa'il, perempuan, mudhaf, majrur)</span>
               </div>
             </div>
-            <div class="tashrif-keterangan-singkat">Isim fa'il perempuan dari fi'il tsulatsi mujarrad · Tashrif lengkap: <a href="https://conjugator.reverso.net/conjugation-arabic-verb-صحب.html" target="_blank" rel="noopener">Reverso Conjugator — صحب</a></div>
+            <div class="tashrif-keterangan">
+              <ul class="poin-list">
+            <li>* Masdar <span class="arab-istilah">صُحْبَةٌ</span> tercatat di kamus (<a href="https://arabiclexicon.hawramani.com/%d8%b5%d8%ad%d8%a8/" target="_blank" rel="noopener">kamus — صحب</a>). Isim zaman dan isim makan sesuai rumus; isim alat kosong.</li>
+            <li>Sel isim fa'il menampilkan bentuk laki-laki; kata di ayat ini bentuk perempuannya, ditampilkan di Turunan lain.</li>
+            <li>Tashrif lughawi (perubahan bentuk menurut pelaku) lengkap: <a href="https://conjugator.reverso.net/conjugation-arabic-verb-صحب.html" target="_blank" rel="noopener">Reverso Conjugator — صحب</a></li>
+          </ul>
+            </div>
           </div>
+        </td>
+      </tr>
+      <tr>
+        <td>Makna Leksikal</td>
+        <td>
+          <ul class="poin-list">
+            <li>Teman hidup, yaitu istri (Al-Jadwal: <em>az-zaujah</em>).</li>
+          </ul>
         </td>
       </tr>
       <tr>
         <td>Status I'rab</td>
         <td>
           <ul class="poin-list">
-            <li><strong>Majrur karena berakhiran kasrah</strong> — kasrah tanpa tanwin, sebab ia mudhaf.</li>
-            <li>Ia majrur karena di-'athaf-kan kepada <span class="arab-istilah">أَخِيهِ</span> yang majrur oleh harf jar <em>min</em> di ayat 34.</li>
+            <li>Mu'rab (berubah akhirnya): <strong>majrur</strong>, karena ma'thuf kepada <span class="arab-istilah">أَخِي</span> di ayat 34 (Ad-Da'as dkk.); tandanya kasrah yang tampak.</li>
+            <li>Ia mudhaf, karena itu tidak bertanwin.</li>
           </ul>
         </td>
       </tr>
       <tr>
         <td>Jumlah</td>
-        <td>Tunggal (mufrad).</td>
+        <td>Tunggal (mufrad); bentuk jamaknya <span class="arab-istilah">صَوَاحِبُ</span>.</td>
       </tr>
       <tr>
         <td>Gender</td>
-        <td>Perempuan (mu'annats) — ditandai ta' marbuthah.</td>
+        <td>Perempuan (mu'annats) — tandanya ta' marbuthah, yang ditulis ta' terbuka karena bersambung dengan dhamir; laki-lakinya <span class="arab-istilah">صَاحِبٌ</span>.</td>
       </tr>
       <tr>
         <td>Identitas</td>
-        <td>Ma'rifah karena idhafah — tertentu sebagai istri orang itu sendiri.</td>
+        <td>Ma'rifah (tertentu) karena di-idhafah-kan kepada dhamir.</td>
       </tr>
       <tr>
         <td>Peran Kata Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Berperan sebagai <strong>ma'thuf</strong> dan sekaligus <strong>mudhaf</strong>: kerabat keempat yang dijauhi.</li>
-            <li>Ibnu 'Asyur: dipilih kata yang menunjuk kedekatan dan kebersamaan, bukan sekadar status pernikahan — sehingga yang tergambar adalah lari dari pendamping yang paling setia.</li>
+            <li>Berperan sebagai <strong>ma'thuf</strong>: ikut menjadi yang ditinggalkan.</li>
           </ul>
         </td>
       </tr>
     </table>
     <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
-      Catatan penulisan <em>alif kecil berdiri sebagai penanda bacaan panjang</em> telah diterangkan pada Surah 'Abasa (80), ayat 17 — <a href="https://grammar-quran.com/080-17.html" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/080-17.html</a>
+      Isim fa'il: pembentukan, i'rab, dan fungsinya telah dibahas pada Surah Al-Fatihah (1), ayat 4 — <a href="https://grammar-quran.com/001-04.html#konsep-isim-fail" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/001-04.html#konsep-isim-fail</a>
     </div>
   </div>
-
-  <!-- KARTU 3 — ـهِۦ -->
+  <!-- KARTU 3 — morfem 3 -->
   <div class="kartu">
-    <div class="kartu-head warna-dhamir">
-      <div class="kh-left"><span class="badge badge-dhamir">DHAMIR MAJRUR · (80:36:3)</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">ـهِۦ</span></div>
-      <div class="kh-right"><span class="kartu-arti">-nya (orang itu)</span></div>
+    <div class="kartu-head warna-dhamir" id="k-80-36-3" data-akhir="asli">
+      <div class="kh-left"><span class="badge badge-dhamir">DHAMIR · MUDHAF ILAIH · (80:36:3)</span></div>
+      <div class="kh-center"><span class="kartu-arab-besar arab">هِ</span></div>
+      <div class="kh-right"><span class="kartu-arti">-nya (dia)</span></div>
     </div>
     <table class="kartu-tabel">
       <tr>
         <td>Jenis Kata</td>
         <td>
           <ul class="poin-list">
-            <li>Isim dhamir muttashil (kata ganti yang bersambung), untuk orang ketiga laki-laki tunggal.</li>
-            <li>Jamid — kata ganti tidak berakar kata dan tidak memiliki tashrif.</li>
-            <li>Marja'nya orang yang lari di ayat 34.</li>
+            <li>Isim dhamir muttashil — orang ketiga tunggal laki-laki; kembali kepada <span class="arab-istilah">الْمَرْءُ</span> di ayat 34.</li>
+            <li>Jamid — tidak memiliki tashrif.</li>
+            <li>Di nash ia ditulis bersambung dengan kata sebelumnya dalam satu kata grafis, tetapi ia morfem tersendiri.</li>
           </ul>
         </td>
       </tr>
@@ -622,41 +725,36 @@
         <td>Status I'rab</td>
         <td>
           <ul class="poin-list">
-            <li>Mabni kasrah — bentuknya tetap.</li>
-            <li><strong>Berstatus majrur</strong> sebagai mudhaf ilaih bagi <span class="arab-istilah">صَـٰحِبَتِ</span>.</li>
+            <li>Mabni (bentuknya tetap) atas kasrah, karena huruf sebelumnya berkasrah.</li>
+            <li>Berkedudukan <strong>jarr</strong> sebagai mudhaf ilaih.</li>
           </ul>
         </td>
       </tr>
       <tr>
         <td>Jumlah</td>
-        <td>Tunggal (mufrad).</td>
+        <td>Tunggal; bentuk jamaknya dhamir <span class="arab-istilah">هُمْ</span>.</td>
       </tr>
       <tr>
         <td>Gender</td>
-        <td>Laki-laki (mudzakkar).</td>
+        <td>Laki-laki (mudzakkar); pasangan perempuannya <span class="arab-istilah">هَا</span>.</td>
       </tr>
       <tr>
         <td>Identitas</td>
-        <td>Ma'rifah dengan sendirinya — kata ganti selalu menunjuk sesuatu yang sudah dikenal.</td>
+        <td>Ma'rifah (tertentu) dengan sendirinya.</td>
       </tr>
       <tr>
         <td>Peran Kata Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Berperan sebagai <strong>mudhaf ilaih</strong>: suami dari istri itu, yaitu orang yang lari.</li>
-            <li>Sesudahnya tertulis ya' kecil karena kata ganti ini diapit dua huruf berharakat — sama seperti pada <span class="arab-istilah">أُمِّهِۦ</span> di ayat 35.</li>
+            <li>Berperan sebagai <strong>mudhaf ilaih</strong>: istrinya sendiri.</li>
           </ul>
         </td>
       </tr>
     </table>
-    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
-      Catatan penulisan <em>ya' kecil sesudah kata ganti berkasrah</em> telah diterangkan pada Surah 'Abasa (80), ayat 24 — <a href="https://grammar-quran.com/080-24.html" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/080-24.html</a>
-    </div>
   </div>
-
-  <!-- KARTU 4 — وَ -->
+  <!-- KARTU 4 — morfem 4 -->
   <div class="kartu">
-    <div class="kartu-head warna-harf">
+    <div class="kartu-head warna-harf" id="k-80-36-4">
       <div class="kh-left"><span class="badge badge-harf">HARF 'ATHAF · (80:36:4)</span></div>
       <div class="kh-center"><span class="kartu-arab-besar arab">وَ</span></div>
       <div class="kh-right"><span class="kartu-arti">dan</span></div>
@@ -666,8 +764,9 @@
         <td>Jenis Kata</td>
         <td>
           <ul class="poin-list">
-            <li>Harf 'athaf — wawu penghubung setara.</li>
-            <li>Jamid — huruf tidak berakar kata dan tidak memiliki tashrif.</li>
+            <li>Harf 'athaf — wawu yang menggabungkan kata atau kalimat sesudahnya dengan <span class="arab-istilah">أَخِيهِ</span> di ayat 34 dalam satu hukum (Ad-Da'as dkk.: ma'thuf).</li>
+            <li>Jamid — huruf tidak dapat ditashrifkan.</li>
+            <li>Di nash ia ditulis bersambung dengan kata sesudahnya dalam satu kata grafis, tetapi ia morfem tersendiri.</li>
           </ul>
         </td>
       </tr>
@@ -675,17 +774,8 @@
         <td>Status I'rab</td>
         <td>
           <ul class="poin-list">
-            <li>Mabni fathah — bentuknya tetap.</li>
-            <li>Tidak memiliki kedudukan i'rab.</li>
-          </ul>
-        </td>
-      </tr>
-      <tr>
-        <td>Fungsi</td>
-        <td>
-          <ul class="poin-list">
-            <li>Ma'thuf 'alaih: <span class="arab-istilah">أَخِيهِ</span> di ayat 34.</li>
-            <li>Ma'thuf: <span class="arab-istilah">بَنِيهِ</span>.</li>
+            <li>Mabni (bentuknya tetap) atas fathah; tidak memiliki kedudukan i'rab.</li>
+            <li>Beramal secara 'athaf: yang sesudahnya mengikuti hukum yang sebelumnya.</li>
           </ul>
         </td>
       </tr>
@@ -693,17 +783,25 @@
         <td>Peran Kata Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Menyambungkan anak-anak kepada saudara — wawu terakhir dalam deret kerabat.</li>
+            <li>Menggabungkan <span class="arab-istilah">بَنِيهِ</span> kepada <span class="arab-istilah">أَخِيهِ</span>: ikut menjadi yang ditinggalkan lari.</li>
           </ul>
         </td>
       </tr>
     </table>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Jenis-jenis wawu telah dibahas pada Surah Al-Fatihah (1), ayat 5 — <a href="https://grammar-quran.com/001-05.html#konsep-jenis-wawu" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/001-05.html#konsep-jenis-wawu</a>
+    </div>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Wawu 'athaf telah dibahas pada Surah Al-Fatihah (1), ayat 5 — <a href="https://grammar-quran.com/001-05.html#konsep-wawu-athaf" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/001-05.html#konsep-wawu-athaf</a>
+    </div>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Huruf 'athaf: wawu, fa', tsumma, aw, dan lainnya telah dibahas pada Surah Al-Fatihah (1), ayat 5 — <a href="https://grammar-quran.com/001-05.html#konsep-huruf-athaf" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/001-05.html#konsep-huruf-athaf</a>
+    </div>
   </div>
-
-  <!-- KARTU 5 — بَنِي -->
+  <!-- KARTU 5 — morfem 5 -->
   <div class="kartu">
-    <div class="kartu-head warna-kata">
-      <div class="kh-left"><span class="badge badge-kata">ISIM · JAMAK · (80:36:5)</span></div>
+    <div class="kartu-head warna-kata" id="k-80-36-5" data-akhir="asli">
+      <div class="kh-left"><span class="badge badge-kata">ISIM JAMAK · MA'THUF · MUDHAF · (80:36:5)</span></div>
       <div class="kh-center"><span class="kartu-arab-besar arab">بَنِي</span></div>
       <div class="kh-right"><span class="kartu-arti">anak-anak</span></div>
     </div>
@@ -712,8 +810,17 @@
         <td>Jenis Kata</td>
         <td>
           <ul class="poin-list">
-            <li>Isim jamak dari <em>ibn</em> (anak laki-laki). Bentuk jamaknya mengikuti jamak mudzakkar salim, padahal bentuk tunggalnya berubah; karena itu ia disebut <strong>mulhaq</strong> (diikutkan) kepada jamak mudzakkar salim.</li>
-            <li>Jamid — nama hubungan kekerabatan; karena itu tanpa tashrif.</li>
+            <li>Isim — anak-anak; bentuk rafa'-nya <span class="arab-istilah">بَنُونَ</span>.</li>
+            <li>Mulhaq jamak mudzakkar salim: ber-i'rab seperti jamak mudzakkar salim, tetapi bentuk tunggalnya <span class="arab-istilah">اِبْنٌ</span> berubah ketika dijamakkan.</li>
+            <li>Jamid — nama hubungan keluarga; karena itu kartu ini tanpa grid tashrif.</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td>Makna Leksikal</td>
+        <td>
+          <ul class="poin-list">
+            <li>Anak-anak.</li>
           </ul>
         </td>
       </tr>
@@ -721,57 +828,55 @@
         <td>Status I'rab</td>
         <td>
           <ul class="poin-list">
-            <li><strong>Majrur karena berakhiran ya'</strong> — ya' menggantikan kasrah, sebagaimana jamak mudzakkar salim.</li>
-            <li>Nun jamaknya gugur karena ia disandarkan (mudhaf) kepada kata ganti sesudahnya.</li>
-            <li>Ia majrur karena di-'athaf-kan kepada <span class="arab-istilah">أَخِيهِ</span> di ayat 34.</li>
+            <li>Mu'rab (berubah akhirnya): <strong>majrur</strong>, karena ma'thuf kepada <span class="arab-istilah">أَخِي</span> di ayat 34 (Ad-Da'as dkk.); tandanya <strong>ya'</strong>.</li>
+            <li>Nun di ujungnya, pada <span class="arab-istilah">بَنِينَ</span>, gugur karena ia mudhaf.</li>
           </ul>
         </td>
       </tr>
       <tr>
         <td>Jumlah</td>
-        <td>Jamak (jam') — mulhaq jamak mudzakkar salim.</td>
+        <td>Jamak; bentuk tunggalnya <span class="arab-istilah">اِبْنٌ</span>.</td>
       </tr>
       <tr>
         <td>Gender</td>
-        <td>Laki-laki (mudzakkar) menurut lafazh.</td>
+        <td>Laki-laki (mudzakkar) menurut lafazh; jamak perempuannya <span class="arab-istilah">بَنَاتٌ</span>.</td>
       </tr>
       <tr>
         <td>Identitas</td>
-        <td>Ma'rifah karena idhafah — tertentu sebagai anak-anak orang itu sendiri.</td>
+        <td>Ma'rifah (tertentu) karena di-idhafah-kan kepada dhamir.</td>
       </tr>
       <tr>
         <td>Peran Kata Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Berperan sebagai <strong>ma'thuf</strong> dan sekaligus <strong>mudhaf</strong>: kerabat kelima, yang terakhir disebut.</li>
-            <li>Satu-satunya kerabat yang disebut dalam bentuk jamak — seluruh anak-anaknya, bukan seorang.</li>
+            <li>Berperan sebagai <strong>ma'thuf</strong> terakhir.</li>
+            <li>Ya' di sini tanda jamak, sedangkan ya' pada <span class="arab-istilah">أَبِي</span> di ayat 35 tanda jarr isim yang tunggal.</li>
           </ul>
         </td>
       </tr>
     </table>
-    <div class="rujukan-recall" style="margin:2px 14px 6px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
-      Kaidah <em>mulhaq bi jam' mudzakkar salim — kata yang i'rabnya diikutkan kepada jamak mudzakkar salim</em> telah dibahas lengkap pada Surah Al-Muthaffifin (83), ayat 6 — <a href="https://grammar-quran.com/083-06.html" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/083-06.html</a>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Mulhaq jamak mudzakkar salim telah dibahas pada Surah Al-Fatihah (1), ayat 2 — <a href="https://grammar-quran.com/001-02.html#konsep-mulhaq-jamak-mudzakkar-salim" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/001-02.html#konsep-mulhaq-jamak-mudzakkar-salim</a>
     </div>
     <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
-      Kaidah <em>nun jamak gugur karena idhafah</em> telah dibahas lengkap pada Surah Al-Muthaffifin (83), ayat 16 — <a href="https://grammar-quran.com/083-16.html" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/083-16.html</a>
+      Nun jamak mudzakkar salim gugur karena idhafah telah dibahas pada Surah Al-Muthaffifin (83), ayat 16 — <a href="https://grammar-quran.com/083-16.html#konsep-nun-jms-gugur-idhafah" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/083-16.html#konsep-nun-jms-gugur-idhafah</a>
     </div>
   </div>
-
-  <!-- KARTU 6 — ـهِ -->
+  <!-- KARTU 6 — morfem 6 -->
   <div class="kartu">
-    <div class="kartu-head warna-dhamir">
-      <div class="kh-left"><span class="badge badge-dhamir">DHAMIR MAJRUR · (80:36:6)</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">ـهِ</span></div>
-      <div class="kh-right"><span class="kartu-arti">-nya (orang itu)</span></div>
+    <div class="kartu-head warna-dhamir" id="k-80-36-6" data-akhir="asli">
+      <div class="kh-left"><span class="badge badge-dhamir">DHAMIR · MUDHAF ILAIH · (80:36:6)</span></div>
+      <div class="kh-center"><span class="kartu-arab-besar arab">هِ</span></div>
+      <div class="kh-right"><span class="kartu-arti">-nya (dia)</span></div>
     </div>
     <table class="kartu-tabel">
       <tr>
         <td>Jenis Kata</td>
         <td>
           <ul class="poin-list">
-            <li>Isim dhamir muttashil (kata ganti yang bersambung), untuk orang ketiga laki-laki tunggal.</li>
-            <li>Jamid — kata ganti tidak berakar kata dan tidak memiliki tashrif.</li>
-            <li>Berharakat kasrah karena huruf sebelumnya ya'; marja'nya orang yang lari di ayat 34.</li>
+            <li>Isim dhamir muttashil — orang ketiga tunggal laki-laki; kembali kepada <span class="arab-istilah">الْمَرْءُ</span> di ayat 34.</li>
+            <li>Jamid — tidak memiliki tashrif.</li>
+            <li>Di nash ia ditulis bersambung dengan kata sebelumnya dalam satu kata grafis, tetapi ia morfem tersendiri.</li>
           </ul>
         </td>
       </tr>
@@ -779,50 +884,32 @@
         <td>Status I'rab</td>
         <td>
           <ul class="poin-list">
-            <li>Mabni kasrah — bentuknya tetap.</li>
-            <li><strong>Berstatus majrur</strong> sebagai mudhaf ilaih bagi <span class="arab-istilah">بَنِي</span>.</li>
+            <li>Mabni (bentuknya tetap) atas kasrah, karena didahului ya' yang bersukun.</li>
+            <li>Berkedudukan <strong>jarr</strong> sebagai mudhaf ilaih.</li>
           </ul>
         </td>
       </tr>
       <tr>
         <td>Jumlah</td>
-        <td>Tunggal (mufrad).</td>
+        <td>Tunggal; bentuk jamaknya dhamir <span class="arab-istilah">هُمْ</span>.</td>
       </tr>
       <tr>
         <td>Gender</td>
-        <td>Laki-laki (mudzakkar).</td>
+        <td>Laki-laki (mudzakkar); pasangan perempuannya <span class="arab-istilah">هَا</span>.</td>
       </tr>
       <tr>
         <td>Identitas</td>
-        <td>Ma'rifah dengan sendirinya — kata ganti selalu menunjuk sesuatu yang sudah dikenal.</td>
+        <td>Ma'rifah (tertentu) dengan sendirinya.</td>
       </tr>
       <tr>
         <td>Peran Kata Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Berperan sebagai <strong>mudhaf ilaih</strong>: bapak dari anak-anak itu, yaitu orang yang lari.</li>
-            <li>Tanpa ya' kecil karena didahului ya' panjang — sama seperti pada <span class="arab-istilah">أَخِيهِ</span> dan <span class="arab-istilah">أَبِيهِ</span>.</li>
+            <li>Berperan sebagai <strong>mudhaf ilaih</strong>: anak-anaknya sendiri.</li>
           </ul>
         </td>
       </tr>
     </table>
-  </div>
-
-  <!-- PENUTUP DERET MA'THUF — HITUNG ULANG DARI NOL (V17-6I) -->
-  <div class="konsep-box" style="margin:6px 0 22px 0;">
-    <div class="konsep-label">Penutup Deret — Satu Ma'thuf 'Alaih, Empat Ma'thuf</div>
-    <div class="konsep-isi">
-      <p>Dengan <span class="arab-istilah">بَنِيهِ</span> deret kerabat yang dibuka di ayat 34 selesai. Dihitung ulang dari awal, seluruh anggotanya:</p>
-      <table class="konsep-tabel">
-        <tr><th>No.</th><th>Lafazh</th><th>Ayat</th><th>Kedudukan</th><th>Keterangan</th></tr>
-        <tr><td>1</td><td><span class="arab-istilah">أَخِيهِ</span></td><td>34</td><td>Majrur oleh <em>min</em> (ma'thuf 'alaih)</td><td>Saudara · majrur dengan ya' (al-asma' al-khamsah)</td></tr>
-        <tr><td>2</td><td><span class="arab-istilah">أُمِّهِۦ</span></td><td>35</td><td>Ma'thuf</td><td>Ibu · majrur dengan kasrah</td></tr>
-        <tr><td>3</td><td><span class="arab-istilah">أَبِيهِ</span></td><td>35</td><td>Ma'thuf</td><td>Bapak · majrur dengan ya' (al-asma' al-khamsah)</td></tr>
-        <tr><td>4</td><td><span class="arab-istilah">صَـٰحِبَتِهِۦ</span></td><td>36</td><td>Ma'thuf</td><td>Istri · majrur dengan kasrah</td></tr>
-        <tr><td>5</td><td><span class="arab-istilah">بَنِيهِ</span></td><td>36</td><td>Ma'thuf</td><td>Anak-anak · majrur dengan ya' (mulhaq jamak mudzakkar salim)</td></tr>
-      </table>
-      <p style="margin-top:10px;">Jumlahnya lima kerabat: satu ma'thuf 'alaih dan empat ma'thuf — sesuai dengan sebutan Ibnu 'Asyur, <em>lima kerabat</em>. Semuanya majrur, tetapi tandanya berbeda-beda: kasrah pada ibu dan istri, ya' pada saudara dan bapak karena keduanya termasuk al-asma' al-khamsah, dan ya' pada anak-anak karena ia mulhaq jamak mudzakkar salim. Lima kata, satu kedudukan, tiga sebab tanda i'rab.</p>
-    </div>
   </div>
 
   <!-- § 4 — ANALISIS TINGKAT 2 — FRASA -->
@@ -832,134 +919,72 @@
   </div>
 
   <div class="sub-section-header">
-    <div class="sub-judul-kalimat">Lima Frasa Pembentuk Ayat</div>
-    <div class="sub-terjemah-kalimat">Disusun mengikuti urutan pengikatan menurut kaidah nahwu, dari ikatan terdalam menuju gabungan ayat</div>
+    <div class="sub-judul-kalimat">Tiga Frasa — dari Dua Idhafah menuju Dua Ma'thuf</div>
+    <div class="sub-terjemah-kalimat">Disusun dari tingkat terdalam diagram menuju kalimat utuh</div>
   </div>
 
   <!-- FRASA 1 -->
   <div class="kartu">
-    <div class="kartu-head warna-frasa1">
-      <div class="kh-left"><span class="badge badge-frasa1">FRASA 1 · IDHAFAH</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">صَـٰحِبَتِهِۦ</span></div>
+    <div class="kartu-head warna-frasa1" id="f-80-36-1">
+      <div class="kh-left"><span class="badge badge-frasa1">FRASA 1 · IDHAFAH — MA'THUF</span></div>
+      <div class="kh-center"><span class="kartu-arab-besar arab">صَاحِبَتِهِ</span></div>
       <div class="kh-right"><span class="kartu-arti">istrinya</span></div>
     </div>
     <table class="kartu-tabel">
-      <tr>
-        <td>Struktur</td>
-        <td>Mudhaf <span class="arab-istilah">صَـٰحِبَتِ</span> beserta mudhaf ilaih <span class="arab-istilah">ـهِۦ</span>.</td>
-      </tr>
-      <tr>
-        <td>Makna Frasa</td>
-        <td>Istrinya — pendamping hidupnya.</td>
-      </tr>
-      <tr>
-        <td>Peran Frasa Dalam Ayat</td>
-        <td>Berstatus <strong>majrur</strong>; menjadi ma'thuf sesudah wawu pertama.</td>
-      </tr>
-    </table>
-  </div>
-
-  <!-- FRASA 2 -->
-  <div class="kartu">
-    <div class="kartu-head warna-frasa2">
-      <div class="kh-left"><span class="badge badge-frasa2">FRASA 2 · IDHAFAH</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">بَنِيهِ</span></div>
-      <div class="kh-right"><span class="kartu-arti">anak-anaknya</span></div>
-    </div>
-    <table class="kartu-tabel">
-      <tr>
-        <td>Struktur</td>
-        <td>Mudhaf <span class="arab-istilah">بَنِي</span> beserta mudhaf ilaih <span class="arab-istilah">ـهِ</span>.</td>
-      </tr>
-      <tr>
-        <td>Makna Frasa</td>
-        <td>Anak-anaknya.</td>
-      </tr>
-      <tr>
-        <td>Peran Frasa Dalam Ayat</td>
-        <td>Berstatus <strong>majrur</strong>; menjadi ma'thuf sesudah wawu kedua.</td>
-      </tr>
-    </table>
-  </div>
-
-  <!-- FRASA 3 -->
-  <div class="kartu">
-    <div class="kartu-head warna-frasa3">
-      <div class="kh-left"><span class="badge badge-frasa3">FRASA 3 · MA'THUF</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">وَصَـٰحِبَتِهِۦ</span></div>
-      <div class="kh-right"><span class="kartu-arti">dan istrinya</span></div>
-    </div>
-    <table class="kartu-tabel">
-      <tr>
-        <td>Struktur</td>
-        <td>Harf 'athaf <span class="arab-istilah">وَ</span> beserta ma'thufnya, yaitu Frasa 1.</td>
-      </tr>
-      <tr>
-        <td>Makna Frasa</td>
-        <td>Dan (dari) istrinya.</td>
-      </tr>
-      <tr>
-        <td>Peran Frasa Dalam Ayat</td>
-        <td>Di-'athaf-kan kepada <span class="arab-istilah">أَخِيهِ</span> di ayat 34.</td>
-      </tr>
-    </table>
-  </div>
-
-  <!-- FRASA 4 -->
-  <div class="kartu">
-    <div class="kartu-head warna-frasa4">
-      <div class="kh-left"><span class="badge badge-frasa4">FRASA 4 · MA'THUF</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">وَبَنِيهِ</span></div>
-      <div class="kh-right"><span class="kartu-arti">dan anak-anaknya</span></div>
-    </div>
-    <table class="kartu-tabel">
-      <tr>
-        <td>Struktur</td>
-        <td>Harf 'athaf <span class="arab-istilah">وَ</span> beserta ma'thufnya, yaitu Frasa 2.</td>
-      </tr>
-      <tr>
-        <td>Makna Frasa</td>
-        <td>Dan (dari) anak-anaknya.</td>
-      </tr>
-      <tr>
-        <td>Peran Frasa Dalam Ayat</td>
-        <td>Di-'athaf-kan kepada <span class="arab-istilah">أَخِيهِ</span> di ayat 34.</td>
-      </tr>
-    </table>
-  </div>
-
-  <!-- FRASA 5 -->
-  <div class="kartu">
-    <div class="kartu-head warna-frasa5">
-      <div class="kh-left"><span class="badge badge-frasa5">FRASA 5 · DUA MA'THUF</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">وَصَـٰحِبَتِهِۦ وَبَنِيهِ</span></div>
-      <div class="kh-right"><span class="kartu-arti">dan (dari) istrinya dan anak-anaknya</span></div>
-    </div>
-    <table class="kartu-tabel">
-      <tr>
-        <td>Struktur</td>
-        <td>Dua ma'thuf sederajat (Frasa 3 dan Frasa 4) yang sama-sama kembali kepada satu ma'thuf 'alaih; keduanya digabung tanpa morfem baru.</td>
-      </tr>
-      <tr>
-        <td>Makna Frasa</td>
-        <td>Dan (dari) istrinya dan anak-anaknya.</td>
-      </tr>
+      <tr><td>Struktur</td><td>Mudhaf <span class="arab-istilah">صَاحِبَتِ</span> dan mudhaf ilaih <span class="arab-istilah">هِ</span>.</td></tr>
+      <tr><td>Makna Frasa</td><td>Istrinya.</td></tr>
       <tr>
         <td>Peran Frasa Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Berstatus <strong>majrur</strong>, mengikuti <span class="arab-istilah">أَخِيهِ</span> yang majrur oleh harf jar <em>min</em> di ayat 34. Keduanya ikut berkaitan dengan fi'il <em>yafirru</em>.</li>
-            <li>Bukan kalimat lengkap. Karena itu puncak diagramnya tidak diberi kotak, dan diagram ditutup dengan blok rujukan ke ayat 34 — melintasi ayat 35.</li>
+            <li>Berkedudukan <strong>jarr</strong>, ma'thuf kepada <span class="arab-istilah">أَخِي</span> di ayat 34 (Ad-Da'as dkk.).</li>
           </ul>
         </td>
       </tr>
     </table>
-    <div class="iltifat-box" style="margin:10px 16px 14px 16px;">
-      <div class="iltifat-label">Puncak Urutan yang Naik Bertahap</div>
-      <div class="iltifat-isi">
-        <p>Deret kerabat ditutup dengan istri dan anak-anak — inti keluarga, orang-orang yang paling sering bersamanya. Ibnu 'Asyur menjelaskan bahwa urutan ini naik dari yang kuat ikatannya kepada yang lebih kuat lagi; maka lari dari istri dan anak-anak adalah gambaran paling puncak tentang kedahsyatan hari itu.</p>
-        <p>Pemilihan kata <em>shaahibah</em> menguatkan gambaran itu: yang dijauhi bukan istri yang jauh hatinya, melainkan pendamping yang dekat dan setia menyertai.</p>
-      </div>
+  </div>
+  <!-- FRASA 2 -->
+  <div class="kartu">
+    <div class="kartu-head warna-frasa2" id="f-80-36-2">
+      <div class="kh-left"><span class="badge badge-frasa2">FRASA 2 · IDHAFAH — MA'THUF</span></div>
+      <div class="kh-center"><span class="kartu-arab-besar arab">بَنِيهِ</span></div>
+      <div class="kh-right"><span class="kartu-arti">anak-anaknya</span></div>
+    </div>
+    <table class="kartu-tabel">
+      <tr><td>Struktur</td><td>Mudhaf <span class="arab-istilah">بَنِي</span> dan mudhaf ilaih <span class="arab-istilah">هِ</span>.</td></tr>
+      <tr><td>Makna Frasa</td><td>Anak-anaknya.</td></tr>
+      <tr>
+        <td>Peran Frasa Dalam Ayat</td>
+        <td>
+          <ul class="poin-list">
+            <li>Berkedudukan <strong>jarr</strong>, ma'thuf kepada <span class="arab-istilah">أَخِي</span> di ayat 34 (Ad-Da'as dkk.).</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <!-- FRASA 3 -->
+  <div class="kartu">
+    <div class="kartu-head warna-frasa3" id="f-80-36-3">
+      <div class="kh-left"><span class="badge badge-frasa3">FRASA 3 · 'ATHAF — MA'THUF 'ALA AKHIHI AYAT 34</span></div>
+      <div class="kh-center"><span class="kartu-arab-besar arab">وَصَاحِبَتِهِ وَبَنِيهِ</span></div>
+      <div class="kh-right"><span class="kartu-arti">dan (dari) istrinya dan anak-anaknya</span></div>
+    </div>
+    <table class="kartu-tabel">
+      <tr><td>Struktur</td><td>Wawu <span class="arab-istilah">وَ</span> dan ma'thuf-nya (Frasa 1), wawu <span class="arab-istilah">وَ</span> dan ma'thuf-nya (Frasa 2) — bergabung serentak.</td></tr>
+      <tr><td>Makna Frasa</td><td>Dan (dari) istrinya dan anak-anaknya.</td></tr>
+      <tr>
+        <td>Peran Frasa Dalam Ayat</td>
+        <td>
+          <ul class="poin-list">
+            <li>Berkedudukan <strong>jarr</strong>: keduanya ma'thuf kepada <span class="arab-istilah">أَخِي</span> di ayat 34, yang majrur oleh <em>min</em>.</li>
+            <li>Ayat ini tidak memuat subyek dan predikat, maka puncak diagram tidak diberi kotak; ada rujukan i'rab mundur ke ayat 34.</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Huruf 'athaf: wawu, fa', tsumma, aw, dan lainnya telah dibahas pada Surah Al-Fatihah (1), ayat 5 — <a href="https://grammar-quran.com/001-05.html#konsep-huruf-athaf" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/001-05.html#konsep-huruf-athaf</a>
     </div>
   </div>
 
@@ -970,119 +995,88 @@
   </div>
 
   <div class="sub-section-header">
-    <div class="sub-judul-kalimat">Diagram Dua Ma'thuf Beridhafah</div>
+    <div class="sub-judul-kalimat">Diagram Dua Ma'thuf Lintas Ayat</div>
     <div class="sub-arab-kalimat arab">وَصَـٰحِبَتِهِۦ وَبَنِيهِ</div>
-    <div class="sub-terjemah-kalimat">Enam morfem, tiga tingkat; dua idhafah, lalu masing-masing bersama wawunya, lalu keduanya menyambung ke saudaranya di ayat 34</div>
+    <div class="sub-terjemah-kalimat">Enam morfem, dua tingkat; puncak tanpa kotak dengan rujukan i'rab mundur ke ayat 34</div>
   </div>
 
   <div class="diagram-wrapper">
-    <svg viewBox="0 0 820 580" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;max-width:820px;width:100%;height:auto;font-family:'Lato',sans-serif;">
+    <svg viewBox="0 0 820 474" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;max-width:820px;width:100%;height:auto;font-family:'Lato',sans-serif;">
+      <text x="720" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0e7490" font-weight="700" direction="rtl">وَ</text>
+      <text x="720" y="63" text-anchor="middle" font-size="13" fill="#0e7490" font-weight="700">Wawu</text>
+      <text x="720" y="81" text-anchor="middle" font-size="12" fill="#888">'athaf</text>
+      <text x="605" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#1a472a" font-weight="700" direction="rtl">صَاحِبَتِ</text>
+      <text x="605" y="63" text-anchor="middle" font-size="13" fill="#1a472a" font-weight="700">Isim Fa'il</text>
+      <text x="605" y="81" text-anchor="middle" font-size="12" fill="#888">ma'thuf · mudhaf</text>
+      <text x="485" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0284c7" font-weight="700" direction="rtl">هِ</text>
+      <text x="485" y="63" text-anchor="middle" font-size="13" fill="#0284c7" font-weight="700">Dhamir</text>
+      <text x="485" y="81" text-anchor="middle" font-size="12" fill="#888">mudhaf ilaih</text>
+      <text x="360" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0e7490" font-weight="700" direction="rtl">وَ</text>
+      <text x="360" y="63" text-anchor="middle" font-size="13" fill="#0e7490" font-weight="700">Wawu</text>
+      <text x="360" y="81" text-anchor="middle" font-size="12" fill="#888">'athaf</text>
+      <text x="235" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#1a472a" font-weight="700" direction="rtl">بَنِي</text>
+      <text x="235" y="63" text-anchor="middle" font-size="13" fill="#1a472a" font-weight="700">Isim Jamak</text>
+      <text x="235" y="81" text-anchor="middle" font-size="12" fill="#888">ma'thuf · mudhaf</text>
+      <text x="110" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0284c7" font-weight="700" direction="rtl">هِ</text>
+      <text x="110" y="63" text-anchor="middle" font-size="13" fill="#0284c7" font-weight="700">Dhamir</text>
+      <text x="110" y="81" text-anchor="middle" font-size="12" fill="#888">mudhaf ilaih</text>
 
-      <!-- BARIS MORFEM (RTL: 740 - 610 - 480 - 345 - 210 - 80) -->
-      <text x="740" y="42" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0e7490" font-weight="700" direction="rtl">وَ</text>
-      <text x="740" y="63" text-anchor="middle" font-size="13" fill="#0e7490" font-weight="700">Harf 'Athaf</text>
-      <text x="740" y="81" text-anchor="middle" font-size="12" fill="#888">tanpa kedudukan</text>
-
-      <text x="610" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#1a472a" font-weight="700" direction="rtl">صَـٰحِبَتِ</text>
-      <text x="610" y="63" text-anchor="middle" font-size="13" fill="#1a472a" font-weight="700">Isim Fa'il</text>
-      <text x="610" y="81" text-anchor="middle" font-size="12" fill="#888">ma'thuf, majrur</text>
-
-      <text x="480" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0284c7" font-weight="700" direction="rtl">ـهِۦ</text>
-      <text x="480" y="63" text-anchor="middle" font-size="13" fill="#0284c7" font-weight="700">Dhamir</text>
-      <text x="480" y="81" text-anchor="middle" font-size="12" fill="#888">mudhaf ilaih</text>
-
-      <text x="345" y="42" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0e7490" font-weight="700" direction="rtl">وَ</text>
-      <text x="345" y="63" text-anchor="middle" font-size="13" fill="#0e7490" font-weight="700">Harf 'Athaf</text>
-      <text x="345" y="81" text-anchor="middle" font-size="12" fill="#888">tanpa kedudukan</text>
-
-      <text x="210" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#1a472a" font-weight="700" direction="rtl">بَنِي</text>
-      <text x="210" y="63" text-anchor="middle" font-size="13" fill="#1a472a" font-weight="700">Isim Jamak</text>
-      <text x="210" y="81" text-anchor="middle" font-size="12" fill="#888">ma'thuf, majrur</text>
-
-      <text x="80" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0284c7" font-weight="700" direction="rtl">ـهِ</text>
-      <text x="80" y="63" text-anchor="middle" font-size="13" fill="#0284c7" font-weight="700">Dhamir</text>
-      <text x="80" y="81" text-anchor="middle" font-size="12" fill="#888">mudhaf ilaih</text>
-
-      <!-- GARIS TURUN DARI BARIS MORFEM -->
-      <line x1="740" y1="88" x2="740" y2="218" stroke="#0e7490" stroke-width="1.2" stroke-dasharray="3,3"/>
-      <line x1="610" y1="88" x2="610" y2="108" stroke="#1a472a" stroke-width="2.2"/>
-      <line x1="480" y1="88" x2="480" y2="108" stroke="#0284c7" stroke-width="2.2"/>
-      <line x1="345" y1="88" x2="345" y2="218" stroke="#0e7490" stroke-width="1.2" stroke-dasharray="3,3"/>
-      <line x1="210" y1="88" x2="210" y2="108" stroke="#1a472a" stroke-width="2.2"/>
-      <line x1="80" y1="88" x2="80" y2="108" stroke="#0284c7" stroke-width="2.2"/>
-
-      <!-- TINGKAT PERTAMA (A) — IDHAFAH SHAHIBATIHI -->
-      <line x1="480" y1="108" x2="610" y2="108" stroke="#1a472a" stroke-width="2.2"/>
+      <!-- TINGKAT 1a — mudhaf dan mudhaf ilaih → ma'thuf pertama -->
+      <line x1="605" y1="88" x2="605" y2="108" stroke="#1a472a" stroke-width="2.2"/>
+      <line x1="485" y1="88" x2="485" y2="108" stroke="#0284c7" stroke-width="2.2"/>
+      <line x1="485" y1="108" x2="605" y2="108" stroke="#1a472a" stroke-width="2.2"/>
       <text x="545" y="104" text-anchor="middle" font-size="12" fill="#1a472a" font-style="italic">idhafah</text>
       <polygon points="539,108 551,108 545,119" fill="#1a472a"/>
       <line x1="545" y1="108" x2="545" y2="136" stroke="#1a472a" stroke-width="2.2"/>
       <text x="545" y="156" text-anchor="middle" font-size="13" fill="#1a472a" font-style="italic">Idhafah  >  Ma'thuf</text>
-      <text x="545" y="178" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="15" fill="#1a472a" font-weight="700" direction="rtl">صَـٰحِبَتِهِۦ</text>
+      <text x="545" y="178" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="15" fill="#1a472a" font-weight="700" direction="rtl">صَاحِبَتِهِ</text>
       <text x="545" y="196" text-anchor="middle" font-size="12" fill="#555">istrinya</text>
 
-      <!-- TINGKAT PERTAMA (B) — IDHAFAH BANIHI -->
-      <line x1="80" y1="108" x2="210" y2="108" stroke="#1a472a" stroke-width="2.2"/>
-      <text x="145" y="104" text-anchor="middle" font-size="12" fill="#1a472a" font-style="italic">idhafah</text>
-      <polygon points="139,108 151,108 145,119" fill="#1a472a"/>
-      <line x1="145" y1="108" x2="145" y2="136" stroke="#1a472a" stroke-width="2.2"/>
-      <text x="145" y="156" text-anchor="middle" font-size="13" fill="#1a472a" font-style="italic">Idhafah  >  Ma'thuf</text>
-      <text x="145" y="178" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="15" fill="#1a472a" font-weight="700" direction="rtl">بَنِيهِ</text>
-      <text x="145" y="196" text-anchor="middle" font-size="12" fill="#555">anak-anaknya</text>
+      <!-- TINGKAT 1b — mudhaf dan mudhaf ilaih → ma'thuf kedua -->
+      <line x1="235" y1="88" x2="235" y2="108" stroke="#1a472a" stroke-width="2.2"/>
+      <line x1="110" y1="88" x2="110" y2="108" stroke="#0284c7" stroke-width="2.2"/>
+      <line x1="110" y1="108" x2="235" y2="108" stroke="#1a472a" stroke-width="2.2"/>
+      <text x="172" y="104" text-anchor="middle" font-size="12" fill="#1a472a" font-style="italic">idhafah</text>
+      <polygon points="166,108 178,108 172,119" fill="#1a472a"/>
+      <line x1="172" y1="108" x2="172" y2="136" stroke="#1a472a" stroke-width="2.2"/>
+      <text x="172" y="156" text-anchor="middle" font-size="13" fill="#1a472a" font-style="italic">Idhafah  >  Ma'thuf</text>
+      <text x="172" y="178" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="15" fill="#1a472a" font-weight="700" direction="rtl">بَنِيهِ</text>
+      <text x="172" y="196" text-anchor="middle" font-size="12" fill="#555">anak-anaknya</text>
 
-      <!-- TINGKAT KEDUA (A) — WAWU DAN SHAHIBATIHI -->
-      <line x1="545" y1="202" x2="545" y2="218" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <line x1="545" y1="218" x2="740" y2="218" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <text x="642" y="214" text-anchor="middle" font-size="12" fill="#5b21b6" font-style="italic">wawu dan ma'thufnya</text>
-      <polygon points="636,218 648,218 642,229" fill="#5b21b6"/>
-      <line x1="642" y1="218" x2="642" y2="246" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <text x="642" y="266" text-anchor="middle" font-size="13" fill="#5b21b6" font-style="italic">'Athaf  >  Ma'thuf Pertama</text>
-      <text x="642" y="288" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="14" fill="#5b21b6" font-weight="700" direction="rtl">وَصَـٰحِبَتِهِۦ</text>
-      <text x="642" y="306" text-anchor="middle" font-size="12" fill="#555">dan istrinya</text>
+      <!-- TINGKAT 2 — dua wawu dan dua ma'thuf serentak (puncak tanpa kotak) -->
+      <line x1="720" y1="88" x2="720" y2="224" stroke="#0e7490" stroke-width="1.2" stroke-dasharray="3,3"/>
+      <line x1="545" y1="202" x2="545" y2="224" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <line x1="360" y1="88" x2="360" y2="224" stroke="#0e7490" stroke-width="1.2" stroke-dasharray="3,3"/>
+      <line x1="172" y1="202" x2="172" y2="224" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <line x1="172" y1="224" x2="720" y2="224" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <text x="640" y="220" text-anchor="middle" font-size="12" fill="#5b21b6" font-style="italic">'athaf dan ma'thuf</text>
+      <polygon points="440,224 452,224 446,235" fill="#5b21b6"/>
+      <line x1="446" y1="224" x2="446" y2="252" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <text x="446" y="272" text-anchor="middle" font-size="13" fill="#5b21b6" font-style="italic">'Athaf  >  Ma'thuf 'ala Akhihi Ayat 34</text>
+      <text x="446" y="294" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="15" fill="#5b21b6" font-weight="700" direction="rtl">وَصَـٰحِبَتِهِۦ وَبَنِيهِ</text>
+      <text x="446" y="312" text-anchor="middle" font-size="12" fill="#555">dan (dari) istrinya dan anak-anaknya</text>
 
-      <!-- TINGKAT KEDUA (B) — WAWU DAN BANIHI -->
-      <line x1="145" y1="202" x2="145" y2="218" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <line x1="145" y1="218" x2="345" y2="218" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <text x="245" y="214" text-anchor="middle" font-size="12" fill="#5b21b6" font-style="italic">wawu dan ma'thufnya</text>
-      <polygon points="239,218 251,218 245,229" fill="#5b21b6"/>
-      <line x1="245" y1="218" x2="245" y2="246" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <text x="245" y="266" text-anchor="middle" font-size="13" fill="#5b21b6" font-style="italic">'Athaf  >  Ma'thuf Kedua</text>
-      <text x="245" y="288" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="14" fill="#5b21b6" font-weight="700" direction="rtl">وَبَنِيهِ</text>
-      <text x="245" y="306" text-anchor="middle" font-size="12" fill="#555">dan anak-anaknya</text>
-
-      <!-- TINGKAT KETIGA — DUA MA'THUF SEDERAJAT (PUNCAK, BUKAN KALIMAT LENGKAP) -->
-      <line x1="245" y1="312" x2="245" y2="328" stroke="#92400e" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <line x1="642" y1="312" x2="642" y2="328" stroke="#92400e" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <line x1="245" y1="328" x2="642" y2="328" stroke="#92400e" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <text x="443" y="324" text-anchor="middle" font-size="12" fill="#92400e" font-style="italic">dua ma'thuf sederajat</text>
-      <polygon points="437,328 449,328 443,339" fill="#92400e"/>
-      <line x1="443" y1="328" x2="443" y2="356" stroke="#92400e" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <text x="443" y="376" text-anchor="middle" font-size="13" fill="#92400e" font-style="italic">Dua Ma'thuf  >  Mengikuti Saudaranya di Ayat 34</text>
-      <text x="443" y="398" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="14" fill="#92400e" font-weight="700" direction="rtl">وَصَـٰحِبَتِهِۦ وَبَنِيهِ</text>
-      <text x="443" y="416" text-anchor="middle" font-size="12" fill="#555">dan (dari) istrinya dan anak-anaknya</text>
-
-      <!-- RUJUKAN LINTAS AYAT — MUNDUR KE AYAT 34 (MELINTASI AYAT 35) -->
-      <line x1="443" y1="422" x2="443" y2="458" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4,3"/>
-      <line x1="230" y1="458" x2="443" y2="458" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4,3"/>
-      <polygon points="224,458 236,458 230,469" fill="#9ca3af"/>
-      <text x="230" y="486" text-anchor="middle" font-size="11" fill="#6b7280">Di-'athaf-kan kepada saudaranya di ayat 34,</text>
-      <text x="230" y="502" text-anchor="middle" font-size="11" fill="#6b7280">melintasi ayat 35 — majrur oleh harf jar min</text>
-      <text x="230" y="532" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="17" fill="#888" font-weight="700" direction="rtl">يَوْمَ يَفِرُّ ٱلْمَرْءُ مِنْ أَخِيهِ</text>
-      <text x="230" y="554" text-anchor="middle" font-size="11" fill="#aaa">pada hari ketika seseorang lari dari saudaranya</text>
+      <!-- RUJUKAN I'RAB — mundur ke ayat 34: ma'thuf 'alaih -->
+      <line x1="446" y1="318" x2="446" y2="354" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <polygon points="440,354 452,354 446,365" fill="#9ca3af"/>
+      <text x="446" y="390" text-anchor="middle" font-size="11" fill="#6b7280">Rujukan i'rab — ma'thuf 'alaih:</text>
+      <text x="446" y="406" text-anchor="middle" font-size="11" fill="#6b7280">majrur min di ayat 34</text>
+      <text x="446" y="434" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="17" fill="#888" font-weight="700" direction="rtl">أَخِيهِ</text>
+      <text x="446" y="456" text-anchor="middle" font-size="11" fill="#aaa">saudaranya (80:34)</text>
 
     </svg>
     <div class="diagram-legenda">
       <span class="legenda-label">Keterangan Garis</span>
-      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:2.2px solid #1a472a;"></span> Tingkat pertama — idhafah</span>
-      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.8px dashed #5b21b6;"></span> Tingkat kedua — wawu dan ma'thufnya</span>
-      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.8px dashed #92400e;"></span> Tingkat ketiga — dua ma'thuf sederajat</span>
+      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:2.2px solid #1a472a;"></span> Tingkat pertama — dua idhafah</span>
+      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.8px dashed #5b21b6;"></span> Puncak — dua ma'thuf</span>
       <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.2px dashed #0e7490;"></span> Garis turun huruf</span>
-      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.5px dashed #9ca3af;"></span> Rujukan ke ayat lain</span>
+      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.5px dashed #9ca3af;"></span> Rujukan i'rab ke ayat lain</span>
     </div>
-    <div class="hubungan-ayat-box">
-      <div class="hubungan-ayat-judul">Hubungan dengan Ayat Sebelumnya / Berikutnya</div>
+    <div class="hubungan-ayat-box" id="hubungan-abasa-ayat-36">
+      <div class="hubungan-ayat-judul">Hubungan dengan Ayat Sebelumnya dan Berikutnya</div>
       <div class="hubungan-ayat-isi">
-        <p>Ayat ini <strong>terikat kepada ayat 34</strong>, melintasi ayat 35: kedua katanya di-'athaf-kan kepada <span class="arab-istilah">أَخِيهِ</span> dalam jar-majrur <span class="arab-istilah">مِنْ أَخِيهِ</span>. Ayat 35 berada di antara keduanya sebagai ma'thuf yang sederajat, bukan sebagai pangkal. Karena itu blok rujukan di atas mengarah ke ayat 34.</p>
-        <p>Ayat 37 kemudian menyebut sebab larinya, dan sekaligus menjadi petunjuk paling jelas bagi jawab syarat ayat 33 yang dibuang: <span class="arab-istilah">لِكُلِّ ٱمْرِئٍ مِّنْهُمْ يَوْمَئِذٍ شَأْنٌ يُغْنِيهِ</span> — setiap orang dari mereka pada hari itu mempunyai urusan yang cukup menyibukkannya.</p>
+        <p><strong>Ke belakang:</strong> dua ma'thuf terakhir bagi <span class="arab-istilah">أَخِيهِ</span> di ayat 34.</p>
+        <p><strong>Ke depan:</strong> ayat 37 menerangkan mengapa ia lari: <span class="arab-istilah">لِكُلِّ ٱمْرِئٍ مِّنْهُمْ يَوْمَئِذٍ شَأْنٌ يُغْنِيهِ</span>.</p>
       </div>
     </div>
   </div>
@@ -1097,27 +1091,23 @@
     <table class="kartu-tabel">
       <tr>
         <td>Posisi Ayat</td>
-        <td>Ayat ketiga puluh enam dari 42 ayat, dan ayat keempat babak kelima surah (ayat 33 sampai 42).</td>
+        <td>
+          Ayat ketiga puluh enam dari 42 ayat; bagian terakhir surah (ayat 33–42).
+        </td>
       </tr>
       <tr>
         <td>Hubungan dengan Ayat Sebelumnya</td>
-        <td>Dua ma'thuf terakhir bagi <span class="arab-istilah">أَخِيهِ</span> di ayat 34; susunannya kembar dengan ayat 35.</td>
-      </tr>
-      <tr>
-        <td>Hubungan dengan Ayat Berikutnya</td>
-        <td>Ayat 37 menyebut sebab orang lari dari seluruh kerabat itu.</td>
+        <td>
+          Ma'thuf kepada majrur <em>min</em> di ayat 34.
+        </td>
       </tr>
       <tr>
         <td>Peran dalam Struktur Surah</td>
         <td>
           <ul class="poin-list">
-            <li>Menutup deret lima kerabat pada puncaknya: inti keluarga.</li>
+            <li>Menutup daftar lima kerabat dengan yang paling dekat di hati: istri dan anak-anak.</li>
           </ul>
         </td>
-      </tr>
-      <tr>
-        <td>Urutan Penyampaian</td>
-        <td>Lari dari saudara (ayat 34) → dari ibu dan bapak (ayat 35) → <strong>dari istri dan anak-anak</strong> (ayat ini) → setiap orang sibuk dengan urusannya (ayat 37).</td>
       </tr>
     </table>
   </div>
@@ -1131,33 +1121,22 @@
   <div class="tadabur-box">
     <div class="tadabur-head">
       <span class="badge-tadabur">RENUNGAN ①</span>
-      <span class="tadabur-judul">Teman Hidup yang Ditinggalkan</span>
+      <span class="tadabur-judul">Satu Kebaikan pun Berharga</span>
     </div>
     <div class="tadabur-isi">
-      <p>Istri disebut dengan kata yang berarti teman yang selalu menyertai. Di dunia, ia orang yang paling banyak berbagi suka dan duka. Pada hari itu, ia pun dijauhi.</p>
-      <p>Persahabatan dan pernikahan yang dibangun di atas takwa akan menjadi kebersamaan yang kekal; yang lain akan putus pada hari ketika setiap orang hanya memikirkan dirinya.</p>
+      <p>'Ikrimah (Ibnu Katsir): suami meminta satu kebaikan kepada istrinya, dan ia tidak sanggup memberikannya.</p>
+      <p>Pelajaran bagi kita: jangan meremehkan amal sekecil apa pun; pada hari itu satu kebaikan dicari dan tidak ada yang memberi.</p>
     </div>
   </div>
 
   <div class="tadabur-box">
     <div class="tadabur-head">
       <span class="badge-tadabur">RENUNGAN ②</span>
-      <span class="tadabur-judul">Anak-anak yang Dahulu Diperjuangkan</span>
+      <span class="tadabur-judul">Cinta yang Menyelamatkan</span>
     </div>
     <div class="tadabur-isi">
-      <p>Seorang ayah bekerja keras demi anak-anaknya, bahkan mengorbankan dirinya untuk mereka. Ayat ini menutup daftar kerabat dengan mereka: pada hari itu, ia lari dari anak-anaknya sendiri.</p>
-      <p>Maka bekal yang paling berharga bagi anak-anak bukanlah harta yang ditinggalkan, melainkan iman dan amal saleh yang ditanamkan — bekal yang tidak bergantung kepada siapa pun pada hari itu.</p>
-    </div>
-  </div>
-
-  <div class="tadabur-box">
-    <div class="tadabur-head">
-      <span class="badge-tadabur">RENUNGAN ③</span>
-      <span class="tadabur-judul">Lima Ikatan, Satu Hari</span>
-    </div>
-    <div class="tadabur-isi">
-      <p>Saudara, ibu, bapak, istri, anak-anak — lima ikatan yang menjadi sandaran seseorang sepanjang hidupnya. Tiga ayat cukup untuk menyebut semuanya, dan satu kata kerja cukup untuk memutuskan semuanya: <em>lari</em>.</p>
-      <p>Ayat-ayat ini mengajak setiap hamba bertanya pada dirinya: apa yang akan tetap bersamanya ketika semua ikatan itu terlepas? Jawabannya: amalnya sendiri.</p>
+      <p>Istri dan anak yang paling dicintai pun ditinggalkan karena dahsyatnya hari itu.</p>
+      <p>Pelajaran bagi kita: cinta kepada keluarga yang bermanfaat adalah yang mengajak mereka taat kepada Allah, bukan sekadar memenuhi keinginan dunianya.</p>
     </div>
   </div>
 
@@ -1166,9 +1145,9 @@
 </div>
 
 <footer>
-  <p style="max-width:680px;margin:0 auto 10px;line-height:1.7;color:rgba(255,255,255,.55);">Web ini dibangun mulai dari Surah 1 (Al-Fatihah), kemudian Surah 114 (An-Naas), naik ke Surah 113 (Al-Falaq), dan seterusnya menuju Surah Al-Baqarah. Penjelasan kaidah tata bahasa diuraikan secara lengkap pada analisis surat-surat yang dibahas di awal. Sebuah kaidah nahwu yang telah dijelaskan pada analisis awal tidak diuraikan ulang secara terperinci bila ditemukan pada surat berikutnya.</p>
-  <p style="max-width:680px;margin:0 auto 14px;line-height:1.7;color:rgba(255,255,255,.55);">Analisis tata bahasa pada web ini tentu tidak sempurna. Jika Anda menemukan kesalahan atau ketidak-akuratan, mohon beritahukan kepada kami melalui email: <a href="mailto:ythowloves@gmail.com">ythowloves@gmail.com</a>.</p>
-  <p>grammar-quran.com &middot; Analisis Gramatikal Al-Qur'an &middot; <a href="index.html">Beranda</a></p>
+  <p style="max-width:680px;margin:0 auto 10px;line-height:1.7;color:rgba(255,255,255,.55);">Web ini dibangun mulai dari Surah 1 (Al-Fatihah), kemudian Surah 114 (An-Naas), naik ke Surah 113 (Al-Falaq), dan seterusnya menuju Surah Al-Baqarah.</p>
+  <p style="max-width:680px;margin:0 auto 10px;line-height:1.7;color:rgba(255,255,255,.55);">Penjelasan kaidah gramatikal diuraikan bertahap dari ayat yang dibangun di awal. Kaidah gramatikal yang telah dijelaskan pada analisis awal tidak diuraikan ulang bila ditemukan pada ayat atau surat berikutnya.</p>
+  <p style="max-width:680px;margin:0 auto 10px;line-height:1.7;color:rgba(255,255,255,.55);">Analisis yang dibangun pada web ini tentu tidak sempurna. Jika Anda menemukan kesalahan atau ketidak-akuratan, mohon beritahukan kepada kami melalui email: <a href="mailto:ythowloves@gmail.com">ythowloves@gmail.com</a>.</p>
   <!-- V18-0F ③ — atribusi nash Tanzil, COPY LITERAL; tautan wajib hidup -->
   <p style="margin-top:8px;font-size:11px;color:rgba(255,255,255,.45);">Teks Al-Qur'an: Tanzil Quran Text (Uthmani, v1.1) &copy; Tanzil Project &middot; CC BY 3.0 &middot; <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a></p>
 </footer>
@@ -1261,7 +1240,14 @@
     }
     function cariSurahTetanggaSemua(nomor, arah) {
       if (typeof SURAH_DATA === 'undefined') return null;
-      return SURAH_DATA.find(s => s.nomor === nomor + arah) || null;
+      // V18-4A — navigasi antarsurah (ralat Iwoth 1 Nov 2026):
+      //   tombol kiri ayat 1          → ayat terakhir surah nomor−1
+      //   tombol kanan ayat terakhir  → ayat 1 surah nomor+1
+      // Pengecualian: 001-01 kiri tidak ada · 001-07 kanan → 114-01 · 114-06 kanan → 001-01.
+      let tujuan = nomor + arah;
+      if (nomor === 1) tujuan = (arah === 1) ? 114 : 0;
+      if (nomor === 114 && arah === 1) tujuan = 1;
+      return SURAH_DATA.find(s => s.nomor === tujuan) || null;
     }
 
     let prevTarget = null, nextTarget = null;

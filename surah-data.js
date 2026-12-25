@@ -90,7 +90,7 @@ const SURAH_DATA = [
     jumlahAyat: 42,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Siapa yang layak didahulukan dalam dakwah, hakikat manusia, dan hari ketika setiap orang sendirian bersama amalnya. Dibuka dengan satu wajah yang bermuka masam, ditutup dengan wajah-wajah pada hari kiamat."
+    keterangan: "Surah ke-80 · 42 ayat · teguran kepada Nabi ﷺ tentang orang buta yang datang dengan rasa takut dan orang yang merasa dirinya cukup (1–10) + kemuliaan Al-Qur'an: peringatan di lembaran yang ditinggikan dan disucikan, di tangan para malaikat yang mulia (11–16) + asal-usul manusia: dari nuthfah, ditakdirkan, dimudahkan jalannya, dimatikan, dikubur, lalu dibangkitkan (17–23) + nikmat makanan: air dicurahkan, bumi dibelah, delapan hasil bumi untuk manusia dan ternaknya (24–32) + hari kiamat: suara yang memekakkan, seseorang lari dari saudara, ibu, bapak, istri, dan anak-anaknya, lalu dua golongan wajah (33–42) · konsep: masdar mu'awwal, la'alla dan fa' sababiyyah, amma tafshiliyyah, na't lintas ayat, ma ta'ajjubiyyah, badal dengan mengulang harf jar, lamma jazimah, lam amr, maf'ul muthlaq, isim jins jam'i, maf'ul li-ajlih, jawab idza yang dibuang, al-asma' al-khamsah, khabar muqaddam, mubtada' nakirah untuk pembagian, khabar berbilang, jamak taksir berwazan fa'alah"
   },
   {
     nomor: 81,

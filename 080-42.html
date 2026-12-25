@@ -60,13 +60,13 @@
     .arab { font-family: var(--font-arab); direction: rtl; }
 
     header { background: var(--hijau-gelap); color: white; padding: 0 24px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
-    .header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
+    .header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 6px 0; }   /* V18.2 — tinggi menyesuaikan judul yang diperbesar */
 
     .header-info { display: flex; flex-direction: column; flex-shrink: 0; text-decoration: none; justify-content: center; gap: 0; }
-    .header-info .hi-label { font-size: 0.60rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--emas); margin-bottom: 3px; }
+    .header-info .hi-label { font-size: 0.90rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--emas); margin-bottom: 3px; }
     .header-info .hi-surah { font-size: 0.90rem; font-weight: 700; color: white; display: flex; align-items: baseline; gap: 10px; }
     .header-info .hi-surah .arab-surah { font-family: var(--font-arab); font-size: 0.98rem; color: var(--emas); direction: rtl; vertical-align: baseline; }
-    .header-info .hi-ayat { font-size: 0.78rem; font-weight: 400; color: rgba(255,255,255,0.85); margin-top: 4px; }
+    .header-info .hi-ayat { font-size: 0.78rem; font-weight: 400; color: rgba(255,255,255,0.85); margin-top: 4px; max-width: 300px; line-height: 1.35; }   /* V18.2 M2 — boleh turun baris, tidak menabrak navigasi */
 
     .nav-dropdowns { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .dropdown-wrapper { display: flex; flex-direction: column; gap: 3px; }
@@ -108,7 +108,7 @@
     .section-header.khatimah .sub-judul { color: #d8b4fe; }
 
     /* Sub-section header untuk diagram per kalimat */
-    .sub-section-header { margin: 24px 0 12px; padding: 8px 14px; background: #f0f7f2; border-left: 4px solid var(--hijau-gelap); border-radius: 4px; }
+    .sub-section-header { margin: 24px 0 12px; padding: 8px 14px; background: #f0f7f2; border-left: 4px solid var(--hijau-gelap); border-radius: 4px; text-align: center; }   /* V18.2 M4 — rata tengah */
     .sub-section-header .sub-judul-kalimat { font-size: 13px; font-weight: 700; color: var(--hijau-gelap); }
     .sub-section-header .sub-arab-kalimat { font-family: var(--font-arab); font-size: 22px; color: var(--hijau-gelap); direction: rtl; margin-top: 4px; }
     .sub-section-header .sub-terjemah-kalimat { font-size: 11px; color: #666; font-style: italic; margin-top: 2px; }
@@ -403,7 +403,62 @@
       .kartu-tabel td:first-child { width: 36%; font-size: 11px; }
       .sub-section-header .sub-arab-kalimat { font-size: 18px; }
     }
-    /* ——— POLA 83 · CSS KHATIMAH SURAH 4-KOMPONEN (ayat khatmil) ——— */
+    /* ══ V18.0 — tambahan kerangka (dari TEMPLATE-AYAT V18.0) ══ */
+    .nowrap-waqaf { white-space: nowrap; }
+    .kotak-arab, .kotak-arab-inline, .kartu-arab-besar { padding-bottom: .45em; }
+    /* ══ 079 — KARTU FI'IL & ISIM MUSYTAQ BARU (MASUKAN-079 M6–M12) ══
+       Baris "Pola dan Makna Wazan" + grid tashrif istilahi 10 sel.
+       Tautan baris wazan menuju 000-01-wazan.html#<anchor>. */
+    .tautan-wazan { color: #c2410c; font-weight: 700; text-decoration: underline; }
+    .ti-judul { font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #9a3412; }
+    .tashrif-istilahi { display: grid; grid-template-columns: repeat(5, 1fr); direction: rtl; border: 1px solid #fed7aa; border-radius: 6px; overflow: hidden; background: white; margin-bottom: 12px; }
+    .ti-sel { direction: ltr; text-align: center; padding: 6px 4px 8px; border-left: 1px solid #fde7c9; border-bottom: 1px solid #fde7c9; }
+    .ti-label { font-size: 10.5px; color: #888; font-weight: 700; letter-spacing: .2px; }
+    .ti-arab { font-family: var(--font-arab); font-size: 22px; color: #9a3412; direction: rtl; line-height: 1.6; display: block; }
+    .ti-sel.dipakai { background: #fff3e0; box-shadow: inset 0 0 0 2px #c2410c; }
+    .ti-sel.dipakai .ti-arab { color: #c2410c; font-weight: 700; }
+    .ti-sel.kosong .ti-arab { color: #c4b5a5; font-family: var(--font-latin); font-size: 18px; }
+    .ti-tambahan-judul { font-size: 10.5px; color: #9a3412; font-weight: 700; letter-spacing: .3px; margin: 0 0 6px; text-align: right; }
+    .ti-tambahan { display: grid; grid-template-columns: repeat(5, 1fr); direction: rtl; margin: -4px 0 12px; }
+    .ti-tambahan .ti-sel { border: 1px solid #fed7aa; border-radius: 6px; background: white; }
+    @media (max-width: 680px) {
+      .tashrif-istilahi, .ti-tambahan { grid-template-columns: repeat(2, 1fr); }
+    }
+    /* ══ 079 — ANCHOR KOTAK & KARTU (MASUKAN-079 M17) ══
+       id permanen pada kepala kartu (k-S-A-N kata, f-S-A-N frasa) dan kotak bernama (konsep-…, iltifat-…, tanda-…).
+       scroll-margin agar sasaran tidak tertutup header sticky; :target memberi bingkai penanda. */
+    .kartu-head[id], .konsep-box[id], .iltifat-box[id], .tanda-nash-box[id] { scroll-margin-top: 90px; }
+    .konsep-box:target, .iltifat-box:target, .tanda-nash-box:target, .kartu-head:target { outline: 3px solid #c2410c; outline-offset: 3px; }
+    @media (max-width: 680px) {
+      /* V18-1H · V18-2O — header tidak sticky di ponsel */
+      header { position: static; }
+      .kartu-head[id], .konsep-box[id], .iltifat-box[id], .tanda-nash-box[id] { scroll-margin-top: 12px; }
+    }
+    /* ══ CALON V18.3 — pilot retrofit 001 Al-Fatihah (27 Oktober 2026) ══
+       ① M9 I-1b: lafazh taqdir di kepala kartu frasa — unsur SAUDARA .kartu-arab-besar
+          (bukan di dalamnya; BONUS 13), berkurung siku, kelabu = simpul taqdir SVG, ±75%.
+       ② M10 ③: blok video (hanya 001 dan 108–114), ikon play dengan CSS, tanpa elemen grafik vektor. */
+    .kartu-head .kh-center { flex-wrap: wrap; gap: 2px 12px; }
+    .kartu-head .kh-center:has(.taqdir-kepala) { direction: rtl; }   /* urutan DOM = urutan baca: taqdir muqaddam ditulis sebelum nash, mu'akhkhar sesudahnya */
+    .taqdir-kepala { font-family: var(--font-arab); font-size: 30px; color: #9ca3af; direction: rtl; line-height: 1.6; padding-bottom: .45em; }
+    .section-header.video { background: #7f1d1d; }
+    .section-header.video .sub-judul { color: #fecaca; }
+    .video-section { margin: 8px 0 12px; }
+    .video-link { display: block; max-width: 680px; margin: 0 auto; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,.15); text-decoration: none; border: 1px solid var(--border); transition: transform .2s, box-shadow .2s; }
+    .video-link:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,.22); }
+    .video-thumb { position: relative; background: #000; line-height: 0; }
+    .video-thumb img { width: 100%; display: block; opacity: .92; }
+    .video-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 72px; height: 72px; background: rgba(220,38,38,.92); border-radius: 50%; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+    .video-play::after { content: ''; position: absolute; top: 50%; left: 54%; transform: translate(-50%,-50%); border-style: solid; border-width: 13px 0 13px 22px; border-color: transparent transparent transparent white; }
+    .video-domain { position: absolute; bottom: 10px; right: 12px; background: rgba(0,0,0,.75); color: white; font-size: 11px; line-height: 1.4; padding: 3px 8px; border-radius: 4px; }
+    .video-bar { background: #7f1d1d; padding: 14px 18px; display: flex; align-items: center; gap: 14px; }
+    .video-icon { flex-shrink: 0; width: 40px; height: 40px; background: #dc2626; border-radius: 8px; position: relative; }
+    .video-icon::after { content: ''; position: absolute; top: 50%; left: 55%; transform: translate(-50%,-50%); border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent white; }
+    .video-info { flex: 1; min-width: 0; }
+    .video-title { font-size: 13.5px; font-weight: 700; color: white; line-height: 1.5; }
+    .video-btn { flex-shrink: 0; background: var(--emas); color: #1a1a1a; font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 6px; white-space: nowrap; }
+    @media (max-width: 680px) { .taqdir-kepala { font-size: 27px; } }
+      /* ——— POLA 83 · CSS KHATIMAH SURAH 4-KOMPONEN (ayat khatmil) ——— */
     .khatimah-box-gelap { background: linear-gradient(135deg,#1a2332,#0f172a); color: #e2e8f0; border-radius: 12px; padding: 24px 28px; margin-bottom: 20px; }
     .khatimah-baris { display: flex; align-items: flex-start; gap: 12px; background: rgba(255,255,255,0.05); border-radius: 8px; padding: 11px 14px; margin-bottom: 9px; }
     .khatimah-baris.akhir { background: #fef3c7; border: 2px solid #d97706; color: #3f2d0a; }
@@ -427,12 +482,12 @@
     .syukur-box { background: #ecfdf5; border-left: 5px solid #166534; border-radius: 0 10px 10px 0; padding: 20px 24px; margin: 18px 0; font-size: 13.5px; line-height: 1.85; color: #14532d; }
     .syukur-box p { margin-bottom: 10px; }
     .syukur-tanda { display: block; text-align: right; margin-top: 14px; font-size: 12px; font-weight: 700; color: #166534; }
-  </style>
-  </style>
+</style>
 </head>
 
 <body>
 
+<!-- ╔══ COPY LITERAL — HEADER STICKY ══╗ -->
 <header>
   <div class="header-inner">
     <a href="index.html" class="header-info">
@@ -441,10 +496,10 @@
         Surah 'Abasa
         <span class="arab-surah">عبس</span>
       </span>
-      <span class="hi-ayat">Ayat 42 &nbsp;·&nbsp; (80:42) — Penutup Surah: Merekalah Orang Kafir lagi Durhaka</span>
+      <span class="hi-ayat">Ayat 42 &nbsp;·&nbsp; (80:42) — 'Abasa — Orang-Orang Kafir Lagi Durhaka</span>
     </a>
     <div class="nav-dropdowns">
-      <a id="hdr-prev" class="nav-btn-hdr" href="#" title="Ayat sebelumnya">←</a>
+      <a id="hdr-prev" class="nav-btn-hdr" href="080-41.html" title="Ayat sebelumnya">← Ayat 41</a>
       <div class="dropdown-wrapper">
         <label for="dd-surah">Pilih Surah</label>
         <select id="dd-surah"><option value="">— Pilih Surah —</option></select>
@@ -454,18 +509,18 @@
         <select id="dd-ayat" disabled><option value="">— Pilih Ayat —</option></select>
       </div>
       <button class="btn-go" onclick="navigasiKeAyat()">Buka</button>
-      <a id="hdr-next" class="nav-btn-hdr edge" href="index.html" title="Beranda (akhir surah)">⌂</a>
+      <a id="hdr-next" class="nav-btn-hdr edge" href="081-01.html" title="Surah berikutnya: At-Takwir 1">At-Takwir 1 →</a>
     </div>
     <a href="index.html" class="nav-home">⌂ Beranda</a>
   </div>
 </header>
+<!-- ╚══ END COPY LITERAL — HEADER STICKY ══╝ -->
 
 <div class="container">
 
-
   <!-- § 1 — AYAT LENGKAP -->
   <div class="ayat-box">
-    <div class="label-kecil" id="label-ayat-box">Surah 'Abasa — Ayat 42 (Penutup Surah)</div>
+    <div class="label-kecil" id="label-ayat-box">Surah 'Abasa — Ayat 42</div>
     <div class="teks-ayat arab">أُو۟لَـٰٓئِكَ هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ</div>
     <div class="terjemahan">Mereka itulah orang-orang kafir lagi durhaka.</div>
   </div>
@@ -474,9 +529,8 @@
   <div class="konteks-box">
     <div class="konteks-judul">Catatan Konteks:</div>
     <div class="konteks-isi">
-      <p>Inilah <strong>ayat penutup surah</strong>. Ayat 40 dan 41 menggambarkan wajah-wajah yang tertutup debu dan diliputi kegelapan, tanpa menyebut siapa pemiliknya. Ayat ini menyebutnya dengan tegas: <em>mereka itulah</em> orang-orang kafir lagi durhaka.</p>
-      <p>As-Sa'di menerangkan: mereka yang bersifat demikian adalah orang-orang yang kafir terhadap nikmat Allah, mendustakan ayat-ayat Allah, dan berani melanggar larangan-larangan-Nya. Ibnu Katsir: kafir hatinya, durhaka amalnya — dan ia menutup tafsir surah ini di sini.</p>
-      <p>Ad-Da'as menyebut kalimat ini <strong>berdiri sendiri</strong> (musta'nafah): ia tidak bersandar secara i'rab kepada ayat sebelumnya. Hubungannya dengan ayat 40–41 adalah hubungan makna, melalui kata isyarat di awalnya.</p>
+      <p>Penutup surah: siapa pemilik wajah-wajah di ayat 40–41. Ad-Da'as dkk.: <em>ula'ika</em> mubtada'; <em>hum</em> dhamir fashl; <em>al-kafarah al-fajarah</em> dua khabar; kalimatnya musta'nafah.</p>
+      <p>Ibnu Katsir: kafir hati mereka dan durhaka perbuatan mereka, seperti firman Allah tentang kaum Nuh: <span class="arab-istilah">وَلَا يَلِدُوٓا۟ إِلَّا فَاجِرًا كَفَّارًا</span> (Nuh: 27). As-Sa'di: mereka mengingkari nikmat Allah, mendustakan ayat-ayat-Nya, dan berani melanggar larangan-Nya.</p>
     </div>
   </div>
 
@@ -487,16 +541,16 @@
   </div>
 
   <div class="sub-section-header">
-    <div class="sub-judul-kalimat">Penutup Surah: Identitas Golongan Kedua — Empat Morfem</div>
+    <div class="sub-judul-kalimat">Dua Khabar dengan Dhamir Fashl — Empat Morfem</div>
     <div class="sub-arab-kalimat arab">أُو۟لَـٰٓئِكَ هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ</div>
-    <div class="sub-terjemah-kalimat">Mereka itulah orang-orang kafir lagi durhaka</div>
+    <div class="sub-terjemah-kalimat">Mereka itulah orang-orang kafir lagi durhaka.</div>
   </div>
 
-  <!-- KARTU 1 — أُو۟لَـٰٓئِكَ -->
+  <!-- KARTU 1 — morfem 1 -->
   <div class="kartu">
-    <div class="kartu-head warna-kata">
-      <div class="kh-left"><span class="badge badge-kata">ISIM ISYARAH · (80:42:1)</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">أُو۟لَـٰٓئِكَ</span></div>
+    <div class="kartu-head warna-kata" id="k-80-42-1">
+      <div class="kh-left"><span class="badge badge-kata">ISIM ISYARAH · MUBTADA' · (80:42:1)</span></div>
+      <div class="kh-center"><span class="kartu-arab-besar arab">أُولَائِكَ</span></div>
       <div class="kh-right"><span class="kartu-arti">mereka itu</span></div>
     </div>
     <table class="kartu-tabel">
@@ -504,9 +558,9 @@
         <td>Jenis Kata</td>
         <td>
           <ul class="poin-list">
-            <li>Isim isyarah (kata tunjuk) untuk jamak yang <strong>jauh</strong>.</li>
-            <li>Kaf di ujungnya adalah harf khithab (huruf sapaan), bukan kata ganti; karena itu ia tidak dipisah menjadi morfem tersendiri.</li>
-            <li>Jamid — tidak berakar kata dan tidak memiliki tashrif.</li>
+            <li>Isim isyarah (kata tunjuk) untuk jamak yang jauh; kaf di ujungnya huruf khithab (penanda lawan bicara), bukan dhamir.</li>
+            <li>Jamid dan mabni — tidak ditashrifkan.</li>
+            <li>Di nash ia ditulis dengan wawu yang tidak dibaca; bentuk umumnya <span class="arab-istilah">أُولَائِكَ</span>.</li>
           </ul>
         </td>
       </tr>
@@ -514,65 +568,54 @@
         <td>Status I'rab</td>
         <td>
           <ul class="poin-list">
-            <li>Mabni kasrah — bentuknya tetap.</li>
-            <li>Ad-Da'as: <strong>mubtada'</strong> (subyek); karena mabni, ia <strong>berstatus marfu'</strong> pada kedudukannya.</li>
+            <li>Mabni (bentuknya tetap) atas kasrah pada hamzah; kaf khithab tidak memiliki kedudukan i'rab.</li>
+            <li>Berkedudukan <strong>rafa'</strong> sebagai <strong>mubtada'</strong> (Ad-Da'as dkk.: "mubtada'").</li>
           </ul>
         </td>
       </tr>
       <tr>
         <td>Jumlah</td>
-        <td>Jamak (jam').</td>
+        <td>Jamak; bentuk tunggalnya <span class="arab-istilah">ذَٰلِكَ</span>.</td>
       </tr>
       <tr>
         <td>Gender</td>
-        <td>Laki-laki (mudzakkar) menurut kaidah lafazh — mencakup laki-laki dan perempuan.</td>
+        <td>Satu bentuk untuk laki-laki dan perempuan.</td>
       </tr>
       <tr>
         <td>Identitas</td>
-        <td>Ma'rifah dengan sendirinya — kata tunjuk selalu menunjuk sesuatu yang tertentu.</td>
+        <td>Ma'rifah karena isim isyarah.</td>
       </tr>
       <tr>
         <td>Peran Kata Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Berperan sebagai <strong>subyek</strong> kalimat ismiyyah.</li>
-            <li>Yang ditunjuk adalah pemilik wajah-wajah di ayat 40–41. As-Sa'di: <em>mereka yang bersifat demikian</em>.</li>
-            <li>Ibnu 'Asyur: kata isyarat ini menambah kejelasan dan memasyhurkan buruknya keadaan mereka.</li>
+            <li>Berperan sebagai <strong>subyek</strong>: menunjuk pemilik wajah-wajah di ayat 40.</li>
+            <li>Kata tunjuk jauh dipakai untuk menjauhkan kedudukan mereka.</li>
           </ul>
         </td>
       </tr>
     </table>
-    <div class="tanda-nash-box" style="margin:10px 16px 14px 16px;">
-      <div class="tanda-nash-judul">Tanda Nash: Sifir — Huruf yang Ditulis tetapi Tidak Dibaca</div>
-      <div class="tanda-nash-isi">
-        <p>Perhatikan lingkaran kecil di atas wawu pada kata <span class="arab-istilah">أُو۟لَـٰٓئِكَ</span>. Tanda ini disebut <strong>sifir</strong> (nol). Ia menandai huruf yang <strong>tertulis di mushaf tetapi tidak dibaca</strong>, baik ketika berhenti maupun ketika menyambung. Kata ini dibaca <em>ulaa'ika</em>, tanpa bunyi wawu. Pada huruf cetak tertentu bentuknya mirip sukun; bedanya, sukun menandai huruf yang <em>dibaca mati</em>, sedangkan sifir menandai huruf yang <em>tidak dibaca sama sekali</em>.</p>
-        <p>Sifir adalah tanda penulisan dan tajwid, <strong>bukan tanda i'rab</strong>. Wawu itu tidak memiliki kedudukan apa pun dalam analisis nahwu, dan tidak mengubah apa pun dari kedudukan kata ini sebagai mubtada'.</p>
-        <p>Kata ini juga memuat dua tanda lain yang sudah dikenal di surah ini: <strong>alif kecil</strong> sesudah lam, yang dibaca panjang, dan <strong>maddah</strong> di atasnya, karena sesudahnya ada hamzah. Penopang mendatar di bawah alif kecil itu adalah tatweel dari naskah sumber, bukan huruf.</p>
-      </div>
-    </div>
-    <div class="rujukan-recall" style="margin:2px 14px 6px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
-      Kaidah <em>isim isyarah untuk jamak yang jauh, beserta kaf khithab-nya</em> telah dibahas lengkap pada Surah Al-Balad (90), ayat 18 — <a href="https://grammar-quran.com/090-18.html" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/090-18.html</a>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Isim isyarah jauh dzalika telah dibahas pada Surah Al-Ma'un (107), ayat 2 — <a href="https://grammar-quran.com/107-02.html#konsep-isim-isyarah-dzalika" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/107-02.html#konsep-isim-isyarah-dzalika</a>
     </div>
     <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
-      Catatan <em>maddah yang lahir karena hamzah sesudahnya</em> telah diterangkan pada Surah 'Abasa (80), ayat 7 — <a href="https://grammar-quran.com/080-07.html" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/080-07.html</a>
+      Isim isyarah jamak ula'ika telah dibahas pada Surah Al-Bayyinah (98), ayat 7 — <a href="https://grammar-quran.com/098-07.html#k-98-7-5" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/098-07.html#k-98-7-5</a>
     </div>
   </div>
-
-  <!-- KARTU 2 — هُمُ -->
+  <!-- KARTU 2 — morfem 2 -->
   <div class="kartu">
-    <div class="kartu-head warna-dhamir">
+    <div class="kartu-head warna-dhamir" id="k-80-42-2">
       <div class="kh-left"><span class="badge badge-dhamir">DHAMIR FASHL · (80:42:2)</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">هُمُ</span></div>
-      <div class="kh-right"><span class="kartu-arti">mereka (itulah)</span></div>
+      <div class="kh-center"><span class="kartu-arab-besar arab">هُمْ</span></div>
+      <div class="kh-right"><span class="kartu-arti">mereka</span></div>
     </div>
     <table class="kartu-tabel">
       <tr>
         <td>Jenis Kata</td>
         <td>
           <ul class="poin-list">
-            <li>Isim dhamir munfashil (kata ganti yang berdiri sendiri), untuk orang ketiga laki-laki jamak.</li>
-            <li>Di ayat ini ia berfungsi sebagai <strong>dhamir fashl</strong>: kata ganti pemisah dan penegas di antara mubtada' dan khabar.</li>
-            <li>Jamid — kata ganti tidak berakar kata dan tidak memiliki tashrif.</li>
+            <li>Dhamir munfashil (kata ganti yang berdiri sendiri) — orang ketiga jamak laki-laki; di sini <strong>dhamir fashl</strong> (Ad-Da'as dkk.: "dhamiru fashl").</li>
+            <li>Jamid dan mabni — tidak ditashrifkan.</li>
           </ul>
         </td>
       </tr>
@@ -580,51 +623,58 @@
         <td>Status I'rab</td>
         <td>
           <ul class="poin-list">
-            <li>Mabni sukun pada asalnya; mim-nya berharakat dhammah karena bertemu sukun lam ta'rif sesudahnya.</li>
-            <li>Ad-Da'as: <strong>dhamir fashl</strong> — tidak memiliki kedudukan i'rab.</li>
+            <li>Mabni (bentuknya tetap) atas sukun.</li>
+            <li>Sebagai dhamir fashl ia tidak memiliki kedudukan i'rab; ia hanya memisahkan mubtada' dari khabarnya.</li>
           </ul>
+          <div class="konsep-box" id="khilaf-kedudukan-hum-ayat-42" style="margin-top:10px;">
+            <div class="konsep-label">Khilaf dalam QS 'Abasa</div>
+            <div class="konsep-label"><em>Hum</em>: Dhamir Fashl, Mubtada' Kedua, atau Badal?</div>
+            <div class="konsep-isi">
+<ul class="poin-list">
+            <li><strong>1. Dhamir fashl — dipakai di sini.</strong> Ad-Da'as dkk. dan Al-Jadwal; juga disebut Ad-Darwisy dan An-Nahhas. <span class="arab-istilah">هُمْ</span> tidak memiliki kedudukan i'rab; <span class="arab-istilah">الْكَفَرَةُ</span> dan <span class="arab-istilah">الْفَجَرَةُ</span> dua khabar bagi <span class="arab-istilah">أُولَائِكَ</span>.</li>
+            <li><strong>2. Mubtada' kedua.</strong> Dibolehkan Ad-Darwisy dan An-Nahhas. Menurut Ad-Darwisy, kedua kata itu menjadi dua khabar bagi <span class="arab-istilah">هُمْ</span>, dan kalimat <span class="arab-istilah">هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ</span> seluruhnya berkedudukan rafa' sebagai khabar bagi <span class="arab-istilah">أُولَائِكَ</span>.</li>
+            <li><strong>3. Badal dari isim isyarah.</strong> As-Samin Al-Halabi membolehkannya pada susunan yang sama: <span class="arab-istilah">وَأُو۟لَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ</span> (Al-Baqarah: 5). Ini perbandingan susunan; sumber i'rab yang dirujuk halaman ini tidak menyebutnya untuk ayat 42.</li>
+          </ul>
+<p><strong>Halaman ini memakai yang pertama,</strong> dan diagram mengikutinya. Pada pendapat pertama dan kedua maknanya sama: penegasan bahwa merekalah yang kafir lagi durhaka. Perbedaannya pada susunan khabar: dua kata, atau sebuah jumlah ismiyyah.</p>
+            </div>
+          </div>
         </td>
       </tr>
       <tr>
         <td>Jumlah</td>
-        <td>Jamak (jam').</td>
+        <td>Jamak; bentuk tunggalnya <span class="arab-istilah">هُوَ</span>.</td>
       </tr>
       <tr>
         <td>Gender</td>
-        <td>Laki-laki (mudzakkar) — mencakup laki-laki dan perempuan.</td>
+        <td>Laki-laki (mudzakkar); pasangan perempuannya <span class="arab-istilah">هُنَّ</span>.</td>
       </tr>
       <tr>
         <td>Identitas</td>
-        <td>Ma'rifah dengan sendirinya — kata ganti selalu menunjuk sesuatu yang sudah dikenal.</td>
+        <td>Ma'rifah (tertentu) dengan sendirinya.</td>
       </tr>
       <tr>
         <td>Peran Kata Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Menegaskan bahwa kata sesudahnya adalah <strong>khabar</strong>, bukan sifat bagi kata tunjuk.</li>
-            <li>Ibnu 'Asyur: dhamir fashl di sini untuk <strong>penegasan</strong> — merekalah, bukan selain mereka.</li>
+            <li>Menegaskan bahwa sesudahnya adalah khabar, bukan sifat, dan mengkhususkan khabar itu bagi mubtada': merekalah, bukan golongan yang wajahnya berseri.</li>
+            <li>Ad-Darwisy juga membolehkannya sebagai mubtada' kedua, dengan <span class="arab-istilah">الْكَفَرَةُ</span> dan <span class="arab-istilah">الْفَجَرَةُ</span> dua khabarnya — lihat kotak khilaf.</li>
+            <li>Di nash mim-nya berdhammah untuk menghindari bertemunya dua sukun; asalnya sukun.</li>
           </ul>
         </td>
       </tr>
     </table>
-    <div class="iltifat-box" style="margin:10px 16px 14px 16px;">
-      <div class="iltifat-label">Mengapa Perlu Dhamir Fashl — dan Pendapat Lain</div>
-      <div class="iltifat-isi">
-        <p>Tanpa <span class="arab-istilah">هُمُ</span>, susunan <em>ulaa'ika al-kafaratu</em> dapat dipahami dua cara: <em>mereka itu orang-orang kafir</em> (kalimat utuh), atau <em>orang-orang kafir itu …</em> (frasa yang masih menunggu predikat), karena kata ber-ال sesudah kata tunjuk dapat menjadi sifat atau pengganti baginya. Dhamir fashl memutus kemungkinan kedua: sesudahnya pasti khabar. Karena itu ia lazim muncul ketika <strong>khabarnya ma'rifah</strong>, seperti di ayat ini.</p>
-        <p>Selain memisahkan, ia juga <strong>menegaskan dan membatasi</strong>: kekafiran dan kedurhakaan itu melekat pada mereka.</p>
-        <p>Ada pula ahli nahwu yang menjadikan <span class="arab-istilah">هُمُ</span> <strong>mubtada' kedua</strong>, dengan <em>al-kafaratu al-fajaratu</em> sebagai khabarnya, lalu kalimat kecil itu menjadi khabar bagi <span class="arab-istilah">أُو۟لَـٰٓئِكَ</span>. Pendapat itu dipilih pada analisis Surah Al-Balad ayat 19. Di ayat ini, halaman mengikuti Ad-Da'as dan Ibnu 'Asyur: dhamir fashl.</p>
-      </div>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Dhamir fashl telah dibahas pada Surah Al-Kawtsar (108), ayat 3 — <a href="https://grammar-quran.com/108-03.html#konsep-dhamir-fashl" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/108-03.html#konsep-dhamir-fashl</a>
     </div>
     <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
-      Kaidah <em>dhamir munfashil sebagai mubtada' kedua atau dhamir fashl</em> telah dibahas lengkap pada Surah Al-Balad (90), ayat 19 — <a href="https://grammar-quran.com/090-19.html" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/090-19.html</a>
+      Dhamir fashl atau mubtada' kedua telah dibahas pada Surah Al-Kawtsar (108), ayat 3 — <a href="https://grammar-quran.com/108-03.html#khilaf-huwa-fashl-mubtada" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/108-03.html#khilaf-huwa-fashl-mubtada</a>
     </div>
   </div>
-
-  <!-- KARTU 3 — ٱلْكَفَرَةُ -->
+  <!-- KARTU 3 — morfem 3 -->
   <div class="kartu">
-    <div class="kartu-head warna-kata">
-      <div class="kh-left"><span class="badge badge-kata">ISIM · JAMAK TAKSIR · (80:42:3)</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">ٱلْكَفَرَةُ</span></div>
+    <div class="kartu-head warna-kata" id="k-80-42-3">
+      <div class="kh-left"><span class="badge badge-kata">ISIM FA'IL JAMAK · KHABAR · (80:42:3)</span></div>
+      <div class="kh-center"><span class="kartu-arab-besar arab">الْكَفَرَةُ</span></div>
       <div class="kh-right"><span class="kartu-arti">orang-orang kafir</span></div>
     </div>
     <table class="kartu-tabel">
@@ -632,9 +682,32 @@
         <td>Jenis Kata</td>
         <td>
           <ul class="poin-list">
-            <li>Isim — jamak taksir dari <em>kaafir</em>, berpola <em>fa'alah</em>.</li>
-            <li>Musytaq — jamak dari isim fa'il, karena itu memiliki tashrif.</li>
-            <li>Ta' marbuthah di ujungnya bagian dari pola jamak, bukan tanda perempuan.</li>
+            <li>Isim fa'il (kata benda pelaku perbuatan) dari fi'il <span class="arab-istilah">كَفَرَ – يَكْفُرُ</span> — yang mengingkari.</li>
+            <li>Bentuk jamak taksir berwazan <span class="arab-istilah">فَعَلَةٌ</span>.</li>
+            <li>Tsulatsi mujarrad (tiga huruf asli tanpa tambahan), musytaq — karena itu memiliki tashrif.</li>
+          </ul>
+          <div class="konsep-box" id="konsep-jamak-wazan-faalah" style="margin-top:10px;">
+            <div class="konsep-label">Konsep Gramatikal dalam QS 'Abasa</div>
+            <div class="konsep-label">Jamak Taksir Berwazan Fa'alah: Empat Kata dalam Satu Surah</div>
+            <div class="konsep-isi">
+<p><span class="arab-istilah">فَعَلَةٌ</span> adalah wazan jamak taksir bagi isim fa'il yang menyebut orang atau malaikat yang berakal.</p>
+<ul class="poin-list">
+            <li><strong>1. Yang dijamakkan.</strong> Isim fa'il berwazan <span class="arab-istilah">فَاعِلٌ</span>, menjadi sifat bagi laki-laki yang berakal, dan huruf akhirnya bukan huruf 'illat: <span class="arab-istilah">كَافِرٌ</span> menjadi <span class="arab-istilah">كَفَرَةٌ</span>, <span class="arab-istilah">فَاجِرٌ</span> menjadi <span class="arab-istilah">فَجَرَةٌ</span>.</li>
+            <li><strong>2. Ta' marbuthah-nya bukan tanda perempuan.</strong> Ia bagian dari bentuk jamak; maknanya tetap jamak laki-laki, seperti tampak pada <span class="arab-istilah">هُمْ</span> yang mendahuluinya di ayat ini.</li>
+            <li><strong>3. Bukan satu-satunya jamak.</strong> Kata yang sama dapat memiliki jamak lain: <span class="arab-istilah">كَافِرٌ</span> juga dijamakkan menjadi <span class="arab-istilah">كَافِرُونَ</span> dan <span class="arab-istilah">كُفَّارٌ</span>; <span class="arab-istilah">فَاجِرٌ</span> menjadi <span class="arab-istilah">فُجَّارٌ</span>.</li>
+            <li><strong>4. Bila huruf akhirnya huruf 'illat,</strong> wazannya berubah menjadi <span class="arab-istilah">فُعَلَةٌ</span>: <span class="arab-istilah">قَاضٍ</span> menjadi <span class="arab-istilah">قُضَاةٌ</span>.</li>
+          </ul>
+<p><strong>Di surah ini</strong> wazan ini dipakai empat kali, dua untuk masing-masing pihak: malaikat yang membawa Al-Qur'an, <span class="arab-istilah">سَفَرَةٍ</span> (ayat 15) dan <span class="arab-istilah">بَرَرَةٍ</span> (ayat 16); lalu manusia yang mengingkarinya, <span class="arab-istilah">الْكَفَرَةُ</span> dan <span class="arab-istilah">الْفَجَرَةُ</span> di ayat penutup.</p>
+            </div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td>Pola dan Makna Wazan</td>
+        <td>
+          <ul class="poin-list">
+            <li>Fi'ilnya berwazan <span class="arab-istilah">فَعَلَ – يَفْعُلُ</span> — <strong>mujarrad bab nashara</strong>: <span class="arab-istilah">كَفَرَ – يَكْفُرُ</span>.</li>
+            <li>Tabel seluruh wazan beserta ciri maknanya: <a class="tautan-wazan" href="000-01-wazan.html#mujarrad-nashara" target="_blank" rel="noopener">Tabel Wazan Fi'il — mujarrad bab nashara</a></li>
           </ul>
         </td>
       </tr>
@@ -647,76 +720,112 @@
                 <div class="kotak-arab arab">ك - ف - ر</div>
                 <div class="kotak-info">Akar Kata</div>
               </div>
-              <span class="tashrif-panah">→</span>
-              <div class="kotak-tashrif">
-                <div class="kotak-arab arab">كَفَرَ</div>
-                <div class="kotak-info">Madhi (Dia)</div>
-              </div>
-              <span class="tashrif-panah">→</span>
-              <div class="kotak-tashrif">
-                <div class="kotak-arab arab">يَكْفُرُ</div>
-                <div class="kotak-info">Mudhari' (Dia)</div>
-              </div>
-              <span class="tashrif-panah">→</span>
-              <div class="kotak-subyek-inline">
-                <div class="kotak-arab arab">ٱلْكَفَرَةُ</div>
-                <div class="kotak-info">Jamak isim fa'il dalam ayat</div>
+              <span class="ti-judul">Tashrif istilahi (perubahan bentuk menurut jenis kata) — dibaca dari kanan</span>
+            </div>
+            <div class="tashrif-istilahi">
+              <div class="ti-sel"><div class="ti-label">Madhi</div><span class="ti-arab">كَفَرَ</span></div>
+              <div class="ti-sel"><div class="ti-label">Mudhari'</div><span class="ti-arab">يَكْفُرُ</span></div>
+              <div class="ti-sel"><div class="ti-label">Masdar*</div><span class="ti-arab">كُفْرًا</span></div>
+              <div class="ti-sel dipakai"><div class="ti-label">Isim Fa'il</div><span class="ti-arab">كَافِرٌ</span></div>
+              <div class="ti-sel"><div class="ti-label">Isim Maf'ul</div><span class="ti-arab">مَكْفُورٌ</span></div>
+              <div class="ti-sel"><div class="ti-label">Amr</div><span class="ti-arab">اُكْفُرْ</span></div>
+              <div class="ti-sel"><div class="ti-label">Nahy</div><span class="ti-arab">لَا تَكْفُرْ</span></div>
+              <div class="ti-sel"><div class="ti-label">Isim Zaman</div><span class="ti-arab">مَكْفَرٌ</span></div>
+              <div class="ti-sel"><div class="ti-label">Isim Makan</div><span class="ti-arab">مَكْفَرٌ</span></div>
+              <div class="ti-sel kosong"><div class="ti-label">Isim Alat</div><span class="ti-arab">—</span></div>
+            </div>
+            <div class="ti-tambahan-judul">Turunan lain</div>
+            <div class="ti-tambahan">
+              <div class="ti-sel"><div class="ti-label">Jamak isim fa'il</div><span class="ti-arab">كَفَرَةٌ</span></div>
+            </div>
+            <div class="kotak-subyek-baris">
+              <div class="kotak-subyek-full">
+                <span class="kotak-arab-inline arab">الْكَفَرَةُ</span>
+                <span class="kotak-label">— bentuk yang dipakai dalam ayat (jamak taksir, ma'rifah, marfu') — ditampilkan di Turunan lain</span>
               </div>
             </div>
-            <div class="tashrif-keterangan-singkat">Isim fa'il <em>kaafir</em> dari fi'il tsulatsi mujarrad, dijamakkan dengan pola fa'alah · Tashrif lengkap: <a href="https://conjugator.reverso.net/conjugation-arabic-verb-كفر.html" target="_blank" rel="noopener">Reverso Conjugator — كفر</a></div>
+            <div class="tashrif-keterangan">
+              <ul class="poin-list">
+            <li>* Masdar sama'i <span class="arab-istilah">كُفْرٌ</span> dan <span class="arab-istilah">كُفْرَانٌ</span> (<a href="https://arabiclexicon.hawramani.com/%d9%83%d9%81%d8%b1/" target="_blank" rel="noopener">kamus — كفر</a>). Isim maf'ul dipakai bersama harf jar; isim zaman dan isim makan sesuai rumus; isim alat tidak dibentuk.</li>
+            <li>Sel isim fa'il menampilkan bentuk tunggal; kata di ayat ini jamak taksirnya, berwazan <span class="arab-istilah">فَعَلَةٌ</span>.</li>
+            <li>Tashrif lughawi (perubahan bentuk menurut pelaku) lengkap: <a href="https://conjugator.reverso.net/conjugation-arabic-verb-كفر.html" target="_blank" rel="noopener">Reverso Conjugator — كفر</a></li>
+          </ul>
+            </div>
           </div>
+        </td>
+      </tr>
+      <tr>
+        <td>Makna Leksikal</td>
+        <td>
+          <ul class="poin-list">
+            <li>Yang kafir. As-Sa'di: mengingkari nikmat Allah dan mendustakan ayat-ayat-Nya.</li>
+          </ul>
         </td>
       </tr>
       <tr>
         <td>Status I'rab</td>
         <td>
           <ul class="poin-list">
-            <li><strong>Marfu' karena diakhiri dhammah.</strong></li>
-            <li>Ad-Da'as: <strong>khabar</strong> (predikat) bagi <span class="arab-istilah">أُو۟لَـٰٓئِكَ</span> — yang pertama dari dua khabar.</li>
+            <li>Mu'rab (berubah akhirnya): <strong>marfu'</strong> sebagai <strong>khabar</strong> (Ad-Da'as dkk.); tandanya dhammah yang tampak.</li>
           </ul>
         </td>
       </tr>
       <tr>
         <td>Jumlah</td>
-        <td>Jamak (jam') — jamak taksir.</td>
+        <td>Jamak (jamak taksir); bentuk tunggalnya <span class="arab-istilah">كَافِرٌ</span>.</td>
       </tr>
       <tr>
         <td>Gender</td>
-        <td>Laki-laki (mudzakkar) — jamak bagi yang berakal; ta' marbuthahnya bagian dari pola.</td>
+        <td>Laki-laki (mudzakkar) menurut lafazh; ta' marbuthah di ujungnya bagian dari wazan jamak, bukan tanda perempuan.</td>
       </tr>
       <tr>
         <td>Identitas</td>
-        <td>Ma'rifah karena diawali ال — golongan yang sudah digambarkan wajahnya.</td>
+        <td>Ma'rifah (tertentu) dengan <em>al</em>.</td>
       </tr>
       <tr>
         <td>Peran Kata Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Berperan sebagai <strong>predikat pertama</strong>: siapa mereka.</li>
-            <li>Ibnu Katsir: kafir <em>hatinya</em>.</li>
+            <li>Berperan sebagai <strong>predikat</strong> pertama: keadaan hati mereka (Ibnu Katsir).</li>
+            <li>Seakar dengan <span class="arab-istilah">أَكْفَرَ</span> di ayat 17: yang diseru karena kekufurannya kini disebut golongannya.</li>
           </ul>
         </td>
       </tr>
     </table>
     <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
-      Kaidah <em>jamak taksir berpola fa'alah dari isim fa'il berpola faa'il</em> telah dibahas lengkap pada Surah 'Abasa (80), ayat 15 — <a href="https://grammar-quran.com/080-15.html" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/080-15.html</a>
+      Jamak taksir dan i'rabnya telah dibahas pada Surah An-Naas (114), ayat 5 — <a href="https://grammar-quran.com/114-05.html#konsep-jamak-taksir" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/114-05.html#konsep-jamak-taksir</a>
+    </div>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Isim fa'il: pembentukan, i'rab, dan fungsinya telah dibahas pada Surah Al-Fatihah (1), ayat 4 — <a href="https://grammar-quran.com/001-04.html#konsep-isim-fail" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/001-04.html#konsep-isim-fail</a>
+    </div>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Satu mubtada' dengan beberapa khabar (<em>ta'addudul-khabar</em>) telah dibahas pada Surah Al-Ikhlas (112), ayat 1 — <a href="https://grammar-quran.com/112-01.html#konsep-khabar-berbilang" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/112-01.html#konsep-khabar-berbilang</a>
     </div>
   </div>
-
-  <!-- KARTU 4 — ٱلْفَجَرَةُ -->
+  <!-- KARTU 4 — morfem 4 -->
   <div class="kartu">
-    <div class="kartu-head warna-kata">
-      <div class="kh-left"><span class="badge badge-kata">ISIM · JAMAK TAKSIR · (80:42:4)</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">ٱلْفَجَرَةُ</span></div>
-      <div class="kh-right"><span class="kartu-arti">orang-orang durhaka</span></div>
+    <div class="kartu-head warna-kata" id="k-80-42-4">
+      <div class="kh-left"><span class="badge badge-kata">ISIM FA'IL JAMAK · KHABAR KEDUA · (80:42:4)</span></div>
+      <div class="kh-center"><span class="kartu-arab-besar arab">الْفَجَرَةُ</span></div>
+      <div class="kh-right"><span class="kartu-arti">yang durhaka</span></div>
     </div>
     <table class="kartu-tabel">
       <tr>
         <td>Jenis Kata</td>
         <td>
           <ul class="poin-list">
-            <li>Isim — jamak taksir dari <em>faajir</em>, berpola <em>fa'alah</em>, sama dengan kata sebelumnya.</li>
-            <li>Musytaq — jamak dari isim fa'il, karena itu memiliki tashrif.</li>
+            <li>Isim fa'il (kata benda pelaku perbuatan) dari fi'il <span class="arab-istilah">فَجَرَ – يَفْجُرُ</span> — yang durhaka, yang berbuat dosa.</li>
+            <li>Bentuk jamak taksir berwazan <span class="arab-istilah">فَعَلَةٌ</span>.</li>
+            <li>Tsulatsi mujarrad (tiga huruf asli tanpa tambahan), musytaq — karena itu memiliki tashrif.</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td>Pola dan Makna Wazan</td>
+        <td>
+          <ul class="poin-list">
+            <li>Fi'ilnya berwazan <span class="arab-istilah">فَعَلَ – يَفْعُلُ</span> — <strong>mujarrad bab nashara</strong>: <span class="arab-istilah">فَجَرَ – يَفْجُرُ</span>.</li>
+            <li>Tabel seluruh wazan beserta ciri maknanya: <a class="tautan-wazan" href="000-01-wazan.html#mujarrad-nashara" target="_blank" rel="noopener">Tabel Wazan Fi'il — mujarrad bab nashara</a></li>
           </ul>
         </td>
       </tr>
@@ -729,67 +838,80 @@
                 <div class="kotak-arab arab">ف - ج - ر</div>
                 <div class="kotak-info">Akar Kata</div>
               </div>
-              <span class="tashrif-panah">→</span>
-              <div class="kotak-tashrif">
-                <div class="kotak-arab arab">فَجَرَ</div>
-                <div class="kotak-info">Madhi (Dia)</div>
-              </div>
-              <span class="tashrif-panah">→</span>
-              <div class="kotak-tashrif">
-                <div class="kotak-arab arab">يَفْجُرُ</div>
-                <div class="kotak-info">Mudhari' (Dia)</div>
-              </div>
-              <span class="tashrif-panah">→</span>
-              <div class="kotak-subyek-inline">
-                <div class="kotak-arab arab">ٱلْفَجَرَةُ</div>
-                <div class="kotak-info">Jamak isim fa'il dalam ayat</div>
+              <span class="ti-judul">Tashrif istilahi (perubahan bentuk menurut jenis kata) — dibaca dari kanan</span>
+            </div>
+            <div class="tashrif-istilahi">
+              <div class="ti-sel"><div class="ti-label">Madhi</div><span class="ti-arab">فَجَرَ</span></div>
+              <div class="ti-sel"><div class="ti-label">Mudhari'</div><span class="ti-arab">يَفْجُرُ</span></div>
+              <div class="ti-sel"><div class="ti-label">Masdar*</div><span class="ti-arab">فُجُورًا</span></div>
+              <div class="ti-sel dipakai"><div class="ti-label">Isim Fa'il</div><span class="ti-arab">فَاجِرٌ</span></div>
+              <div class="ti-sel kosong"><div class="ti-label">Isim Maf'ul</div><span class="ti-arab">—</span></div>
+              <div class="ti-sel"><div class="ti-label">Amr</div><span class="ti-arab">اُفْجُرْ</span></div>
+              <div class="ti-sel"><div class="ti-label">Nahy</div><span class="ti-arab">لَا تَفْجُرْ</span></div>
+              <div class="ti-sel"><div class="ti-label">Isim Zaman</div><span class="ti-arab">مَفْجَرٌ</span></div>
+              <div class="ti-sel"><div class="ti-label">Isim Makan</div><span class="ti-arab">مَفْجَرٌ</span></div>
+              <div class="ti-sel kosong"><div class="ti-label">Isim Alat</div><span class="ti-arab">—</span></div>
+            </div>
+            <div class="ti-tambahan-judul">Turunan lain</div>
+            <div class="ti-tambahan">
+              <div class="ti-sel"><div class="ti-label">Jamak isim fa'il</div><span class="ti-arab">فَجَرَةٌ</span></div>
+            </div>
+            <div class="kotak-subyek-baris">
+              <div class="kotak-subyek-full">
+                <span class="kotak-arab-inline arab">الْفَجَرَةُ</span>
+                <span class="kotak-label">— bentuk yang dipakai dalam ayat (jamak taksir, ma'rifah, marfu') — ditampilkan di Turunan lain</span>
               </div>
             </div>
-            <div class="tashrif-keterangan-singkat">Isim fa'il <em>faajir</em> dari fi'il tsulatsi mujarrad, dijamakkan dengan pola fa'alah · Tashrif lengkap: <a href="https://conjugator.reverso.net/conjugation-arabic-verb-فجر.html" target="_blank" rel="noopener">Reverso Conjugator — فجر</a></div>
+            <div class="tashrif-keterangan">
+              <ul class="poin-list">
+            <li>* Masdar sama'i <span class="arab-istilah">فُجُورٌ</span> untuk makna durhaka (<a href="https://arabiclexicon.hawramani.com/%d9%81%d8%ac%d8%b1/" target="_blank" rel="noopener">kamus — فجر</a>). Dalam makna ini fi'ilnya lazim, maka isim maf'ul dan isim alat kosong; isim zaman dan isim makan sesuai rumus.</li>
+            <li>Sel isim fa'il menampilkan bentuk tunggal; kata di ayat ini jamak taksirnya, berwazan <span class="arab-istilah">فَعَلَةٌ</span>.</li>
+            <li>Tashrif lughawi (perubahan bentuk menurut pelaku) lengkap: <a href="https://conjugator.reverso.net/conjugation-arabic-verb-فجر.html" target="_blank" rel="noopener">Reverso Conjugator — فجر</a></li>
+          </ul>
+            </div>
           </div>
+        </td>
+      </tr>
+      <tr>
+        <td>Makna Leksikal</td>
+        <td>
+          <ul class="poin-list">
+            <li>Yang durhaka. Al-Qurthubi: yang berdusta atas nama Allah, dan dikatakan: yang fasik; asalnya bermakna condong dari kebenaran.</li>
+          </ul>
         </td>
       </tr>
       <tr>
         <td>Status I'rab</td>
         <td>
           <ul class="poin-list">
-            <li><strong>Marfu' karena diakhiri dhammah.</strong></li>
-            <li>Ad-Da'as: <strong>khabar</strong> (predikat) kedua bagi <span class="arab-istilah">أُو۟لَـٰٓئِكَ</span>.</li>
+            <li>Mu'rab (berubah akhirnya): <strong>marfu'</strong> sebagai <strong>khabar kedua</strong> (Ad-Da'as dkk.); tandanya dhammah yang tampak.</li>
           </ul>
         </td>
       </tr>
       <tr>
         <td>Jumlah</td>
-        <td>Jamak (jam') — jamak taksir.</td>
+        <td>Jamak (jamak taksir); bentuk tunggalnya <span class="arab-istilah">فَاجِرٌ</span>.</td>
       </tr>
       <tr>
         <td>Gender</td>
-        <td>Laki-laki (mudzakkar) — jamak bagi yang berakal; ta' marbuthahnya bagian dari pola.</td>
+        <td>Laki-laki (mudzakkar) menurut lafazh; ta' marbuthah di ujungnya bagian dari wazan jamak, bukan tanda perempuan.</td>
       </tr>
       <tr>
         <td>Identitas</td>
-        <td>Ma'rifah karena diawali ال.</td>
+        <td>Ma'rifah (tertentu) dengan <em>al</em>.</td>
       </tr>
       <tr>
         <td>Peran Kata Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Berperan sebagai <strong>predikat kedua</strong>, tanpa wawu.</li>
-            <li>Ibnu Katsir: durhaka <em>amalnya</em>. Ibnu Katsir menyandingkannya dengan <span class="arab-istilah">وَلَا يَلِدُوٓا۟ إِلَّا فَاجِرًا كَفَّارًا</span> (Nuh: 27).</li>
+            <li>Berperan sebagai <strong>predikat</strong> kedua: keadaan perbuatan mereka (Ibnu Katsir).</li>
+            <li>Dua khabar tanpa huruf 'athaf: kedua sifat berkumpul pada orang yang sama.</li>
           </ul>
         </td>
       </tr>
     </table>
-    <div class="iltifat-box" style="margin:10px 16px 14px 16px;">
-      <div class="iltifat-label">Urutan dan Tiadanya Wawu</div>
-      <div class="iltifat-isi">
-        <p>Ibnu 'Asyur menerangkan dua hal pada pasangan kata ini:</p>
-        <ul class="poin-list">
-          <li><strong>Kafir didahulukan</strong> karena kekafiran lebih berat daripada kedurhakaan. Yang paling pokok disebut lebih dahulu.</li>
-          <li><strong>Tanpa wawu</strong> di antara keduanya menunjukkan bahwa mereka <strong>menghimpun keduanya sekaligus</strong>: kafir dalam keyakinan, durhaka dalam perbuatan — satu golongan dengan dua sifat, bukan dua golongan.</li>
-        </ul>
-        <p>Ibnu Katsir merumuskannya dengan ringkas: kafir hatinya, durhaka amalnya.</p>
-      </div>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Jamak taksir dan i'rabnya telah dibahas pada Surah An-Naas (114), ayat 5 — <a href="https://grammar-quran.com/114-05.html#konsep-jamak-taksir" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/114-05.html#konsep-jamak-taksir</a>
     </div>
   </div>
 
@@ -800,72 +922,36 @@
   </div>
 
   <div class="sub-section-header">
-    <div class="sub-judul-kalimat">Tiga Frasa Pembentuk Ayat</div>
-    <div class="sub-terjemah-kalimat">Disusun mengikuti urutan pengikatan menurut kaidah nahwu, dari ikatan terdalam menuju kalimat utuh</div>
+    <div class="sub-judul-kalimat">Satu Frasa — Mubtada', Dhamir Fashl, dan Dua Khabar</div>
+    <div class="sub-terjemah-kalimat">Disusun dari tingkat terdalam diagram menuju kalimat utuh</div>
   </div>
 
   <!-- FRASA 1 -->
   <div class="kartu">
-    <div class="kartu-head warna-frasa1">
-      <div class="kh-left"><span class="badge badge-frasa1">FRASA 1 · KHABAR BERBILANG</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">ٱلْكَفَرَةُ ٱلْفَجَرَةُ</span></div>
-      <div class="kh-right"><span class="kartu-arti">orang-orang kafir lagi durhaka</span></div>
-    </div>
-    <table class="kartu-tabel">
-      <tr><td>Struktur</td><td>Dua isim berurutan tanpa wawu: <span class="arab-istilah">ٱلْكَفَرَةُ</span> dan <span class="arab-istilah">ٱلْفَجَرَةُ</span>.</td></tr>
-      <tr><td>Makna Frasa</td><td>Orang-orang kafir lagi durhaka.</td></tr>
-      <tr><td>Peran Frasa Dalam Ayat</td><td>Berstatus <strong>marfu'</strong> sebagai <strong>dua khabar</strong> bagi <span class="arab-istilah">أُو۟لَـٰٓئِكَ</span> (Ad-Da'as: <em>khabaraan</em>).</td></tr>
-    </table>
-  </div>
-
-  <!-- FRASA 2 -->
-  <div class="kartu">
-    <div class="kartu-head warna-frasa2">
-      <div class="kh-left"><span class="badge badge-frasa2">FRASA 2 · FASHL DAN KHABAR</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ</span></div>
-      <div class="kh-right"><span class="kartu-arti">merekalah orang-orang kafir lagi durhaka</span></div>
-    </div>
-    <table class="kartu-tabel">
-      <tr><td>Struktur</td><td>Dhamir fashl <span class="arab-istilah">هُمُ</span> beserta khabar yang ditegaskannya, yaitu Frasa 1.</td></tr>
-      <tr><td>Makna Frasa</td><td>Merekalah — bukan selain mereka — orang-orang kafir lagi durhaka.</td></tr>
-      <tr><td>Peran Frasa Dalam Ayat</td><td>Predikat yang telah ditegaskan. Dhamir fashl tidak menambah kedudukan i'rab; ia hanya memisahkan dan menegaskan.</td></tr>
-    </table>
-  </div>
-
-  <!-- FRASA 3 -->
-  <div class="kartu">
-    <div class="kartu-head warna-frasa3">
-      <div class="kh-left"><span class="badge badge-frasa3">FRASA 3 · KALIMAT KAMILAH</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">أُو۟لَـٰٓئِكَ هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ</span></div>
+    <div class="kartu-head warna-frasa1" id="f-80-42-1">
+      <div class="kh-left"><span class="badge badge-frasa1">FRASA 1 · MUBTADA', FASHL, DAN DUA KHABAR — MUSTA'NAFAH</span></div>
+      <div class="kh-center"><span class="kartu-arab-besar arab">أُولَائِكَ هُمُ الْكَفَرَةُ الْفَجَرَةُ</span></div>
       <div class="kh-right"><span class="kartu-arti">mereka itulah orang-orang kafir lagi durhaka</span></div>
     </div>
     <table class="kartu-tabel">
-      <tr><td>Struktur</td><td>Mubtada' <span class="arab-istilah">أُو۟لَـٰٓئِكَ</span> beserta khabarnya yang ditegaskan, yaitu Frasa 2.</td></tr>
+      <tr><td>Struktur</td><td>Mubtada' <span class="arab-istilah">أُولَائِكَ</span>, dhamir fashl <span class="arab-istilah">هُمْ</span>, khabar pertama <span class="arab-istilah">الْكَفَرَةُ</span>, dan khabar kedua <span class="arab-istilah">الْفَجَرَةُ</span> — bergabung serentak.</td></tr>
       <tr><td>Makna Frasa</td><td>Mereka itulah orang-orang kafir lagi durhaka.</td></tr>
       <tr>
         <td>Peran Frasa Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Kalimat utuh ayat ini — karena itu puncak diagramnya diberi kotak.</li>
-            <li>Ad-Da'as: kalimat yang <strong>berdiri sendiri</strong>. Ia tidak memiliki pasangan i'rab di ayat lain, sehingga diagramnya tidak memuat blok rujukan i'rab.</li>
-            <li>Hubungan <em>maknanya</em> dengan ayat 40–41 dibawa oleh kata isyarat: yang ditunjuk adalah pemilik wajah-wajah itu.</li>
+            <li>Kalimat baru (musta'nafah); tidak memiliki kedudukan i'rab (Ad-Da'as dkk.).</li>
+            <li>Dhamir fashl dan khabar yang ma'rifah menunjukkan pengkhususan: merekalah yang benar-benar kafir lagi durhaka.</li>
+            <li>Jumlah ismiyyah yang utuh, maka puncak diagram diberi kotak.</li>
           </ul>
         </td>
       </tr>
     </table>
-    <div class="konsep-box" style="margin:10px 16px 14px 16px;">
-      <div class="konsep-label">Satu Pola untuk Dua Golongan</div>
-      <div class="konsep-isi">
-        <p>Pola jamak <em>fa'alah</em> dari isim fa'il <em>faa'il</em> muncul empat kali di surah ini, untuk dua golongan yang berlawanan:</p>
-        <table class="konsep-tabel">
-          <tr><th style="width:22%;">Lafazh</th><th style="width:14%;">Ayat</th><th style="width:22%;">Mufradnya</th><th>Golongan</th></tr>
-          <tr><td><span class="arab-istilah">سَفَرَةٍ</span></td><td>15</td><td><em>saafir</em></td><td>Para malaikat utusan, penulis wahyu</td></tr>
-          <tr><td><span class="arab-istilah">بَرَرَةٍ</span></td><td>16</td><td><em>baarr</em></td><td>Para malaikat yang taat dan berbakti</td></tr>
-          <tr><td><span class="arab-istilah">ٱلْكَفَرَةُ</span></td><td>42</td><td><em>kaafir</em></td><td>Orang-orang yang kafir</td></tr>
-          <tr><td><span class="arab-istilah">ٱلْفَجَرَةُ</span></td><td>42</td><td><em>faajir</em></td><td>Orang-orang yang durhaka</td></tr>
-        </table>
-        <p>Di tengah surah, pola ini menyifati para malaikat mulia yang membawa wahyu. Di akhir surah, pola yang sama menyifati orang-orang yang mengingkari wahyu itu. Kedua pasangan sama-sama datang <strong>berdua tanpa wawu</strong>.</p>
-      </div>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Dhamir fashl telah dibahas pada Surah Al-Kawtsar (108), ayat 3 — <a href="https://grammar-quran.com/108-03.html#konsep-dhamir-fashl" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/108-03.html#konsep-dhamir-fashl</a>
+    </div>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Satu mubtada' dengan beberapa khabar (<em>ta'addudul-khabar</em>) telah dibahas pada Surah Al-Ikhlas (112), ayat 1 — <a href="https://grammar-quran.com/112-01.html#konsep-khabar-berbilang" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/112-01.html#konsep-khabar-berbilang</a>
     </div>
   </div>
 
@@ -876,92 +962,51 @@
   </div>
 
   <div class="sub-section-header">
-    <div class="sub-judul-kalimat">Diagram Mubtada', Dhamir Fashl, dan Dua Khabar</div>
+    <div class="sub-judul-kalimat">Diagram Dua Khabar dengan Dhamir Fashl</div>
     <div class="sub-arab-kalimat arab">أُو۟لَـٰٓئِكَ هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ</div>
-    <div class="sub-terjemah-kalimat">Empat morfem, tiga tingkat; dua khabar bergabung, dhamir fashl menegaskannya, lalu bertemu mubtada'; puncaknya berkotak</div>
+    <div class="sub-terjemah-kalimat">Empat morfem, satu tingkat; puncak berkotak</div>
   </div>
 
   <div class="diagram-wrapper">
-    <svg viewBox="0 0 820 600" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;max-width:820px;width:100%;height:auto;font-family:'Lato',sans-serif;">
+    <svg viewBox="0 0 820 236" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;max-width:820px;width:100%;height:auto;font-family:'Lato',sans-serif;">
+      <text x="660" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#1a472a" font-weight="700" direction="rtl">أُولَائِكَ</text>
+      <text x="660" y="63" text-anchor="middle" font-size="13" fill="#1a472a" font-weight="700">Isim Isyarah</text>
+      <text x="660" y="81" text-anchor="middle" font-size="12" fill="#888">mubtada'</text>
+      <text x="520" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0284c7" font-weight="700" direction="rtl">هُمُ</text>
+      <text x="520" y="63" text-anchor="middle" font-size="13" fill="#0284c7" font-weight="700">Dhamir</text>
+      <text x="520" y="81" text-anchor="middle" font-size="12" fill="#888">fashl</text>
+      <text x="370" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#1a472a" font-weight="700" direction="rtl">الْكَفَرَةُ</text>
+      <text x="370" y="63" text-anchor="middle" font-size="13" fill="#1a472a" font-weight="700">Isim Fa'il Jamak</text>
+      <text x="370" y="81" text-anchor="middle" font-size="12" fill="#888">khabar</text>
+      <text x="200" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#1a472a" font-weight="700" direction="rtl">الْفَجَرَةُ</text>
+      <text x="200" y="63" text-anchor="middle" font-size="13" fill="#1a472a" font-weight="700">Isim Fa'il Jamak</text>
+      <text x="200" y="81" text-anchor="middle" font-size="12" fill="#888">khabar kedua</text>
 
-      <!-- BARIS MORFEM (RTL: 700 - 490 - 280 - 80) -->
-      <text x="700" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#1a472a" font-weight="700" direction="rtl">أُو۟لَـٰٓئِكَ</text>
-      <text x="700" y="63" text-anchor="middle" font-size="13" fill="#1a472a" font-weight="700">Isim Isyarah</text>
-      <text x="700" y="81" text-anchor="middle" font-size="12" fill="#888">mubtada'</text>
-
-      <text x="490" y="42" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0284c7" font-weight="700" direction="rtl">هُمُ</text>
-      <text x="490" y="63" text-anchor="middle" font-size="13" fill="#0284c7" font-weight="700">Dhamir Fashl</text>
-      <text x="490" y="81" text-anchor="middle" font-size="12" fill="#888">tanpa kedudukan i'rab</text>
-
-      <text x="280" y="42" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#1a472a" font-weight="700" direction="rtl">ٱلْكَفَرَةُ</text>
-      <text x="280" y="63" text-anchor="middle" font-size="13" fill="#1a472a" font-weight="700">Isim</text>
-      <text x="280" y="81" text-anchor="middle" font-size="12" fill="#888">khabar pertama</text>
-
-      <text x="80" y="42" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#1a472a" font-weight="700" direction="rtl">ٱلْفَجَرَةُ</text>
-      <text x="80" y="63" text-anchor="middle" font-size="13" fill="#1a472a" font-weight="700">Isim</text>
-      <text x="80" y="81" text-anchor="middle" font-size="12" fill="#888">khabar kedua</text>
-
-      <!-- GARIS TURUN DARI BARIS MORFEM -->
-      <line x1="700" y1="88" x2="700" y2="328" stroke="#1a472a" stroke-width="2.2"/>
-      <line x1="490" y1="88" x2="490" y2="218" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3,3"/>
-      <line x1="280" y1="88" x2="280" y2="108" stroke="#1a472a" stroke-width="2.2"/>
-      <line x1="80" y1="88" x2="80" y2="108" stroke="#1a472a" stroke-width="2.2"/>
-
-      <!-- TINGKAT PERTAMA — DUA KHABAR BERURUTAN -->
-      <line x1="80" y1="108" x2="280" y2="108" stroke="#1a472a" stroke-width="2.2"/>
-      <text x="180" y="104" text-anchor="middle" font-size="12" fill="#1a472a" font-style="italic">dua khabar tanpa wawu</text>
-      <polygon points="174,108 186,108 180,119" fill="#1a472a"/>
-      <line x1="180" y1="108" x2="180" y2="136" stroke="#1a472a" stroke-width="2.2"/>
-      <text x="180" y="156" text-anchor="middle" font-size="13" fill="#1a472a" font-style="italic">Khabar Berbilang  >  Predikat</text>
-      <text x="180" y="178" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="15" fill="#1a472a" font-weight="700" direction="rtl">ٱلْكَفَرَةُ ٱلْفَجَرَةُ</text>
-      <text x="180" y="196" text-anchor="middle" font-size="12" fill="#555">orang-orang kafir lagi durhaka</text>
-
-      <!-- TINGKAT KEDUA — DHAMIR FASHL MENEGASKAN KHABAR -->
-      <line x1="180" y1="202" x2="180" y2="218" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <line x1="180" y1="218" x2="490" y2="218" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <text x="390" y="214" text-anchor="middle" font-size="12" fill="#5b21b6" font-style="italic">fashl menegaskan khabar</text>
-      <polygon points="329,218 341,218 335,229" fill="#5b21b6"/>
-      <line x1="335" y1="218" x2="335" y2="246" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <text x="335" y="266" text-anchor="middle" font-size="13" fill="#5b21b6" font-style="italic">Fashl dan Khabar  >  Predikat Tertegaskan</text>
-      <text x="335" y="288" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="14" fill="#5b21b6" font-weight="700" direction="rtl">هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ</text>
-      <text x="335" y="306" text-anchor="middle" font-size="12" fill="#555">merekalah orang-orang kafir lagi durhaka</text>
-
-      <!-- TINGKAT KETIGA — KALIMAT KAMILAH -->
-      <line x1="335" y1="312" x2="335" y2="328" stroke="#1e3a8a" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <line x1="335" y1="328" x2="700" y2="328" stroke="#1e3a8a" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <text x="610" y="324" text-anchor="middle" font-size="12" fill="#1e3a8a" font-style="italic">mubtada' dan khabarnya</text>
-      <polygon points="511,328 523,328 517,339" fill="#1e3a8a"/>
-      <line x1="517" y1="328" x2="517" y2="356" stroke="#1e3a8a" stroke-width="1.8" stroke-dasharray="5,3"/>
-
-      <rect x="297" y="356" width="440" height="84" rx="6" fill="#f0f7f2" stroke="#1a472a" stroke-width="1.5"/>
-      <text x="517" y="378" text-anchor="middle" font-size="10" fill="#1e3a8a" font-weight="700" letter-spacing="1">JUMLAH ISMIYYAH  >  KALIMAT KAMILAH</text>
-      <text x="517" y="404" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="15" fill="#1a472a" font-weight="700" direction="rtl">أُو۟لَـٰٓئِكَ هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ</text>
-      <text x="517" y="426" text-anchor="middle" font-size="11" fill="#555">mereka itulah orang-orang kafir lagi durhaka</text>
-
-      <!-- HUBUNGAN MAKNA LINTAS AYAT (BUKAN I'RAB) — MUNDUR KE AYAT 40 -->
-      <line x1="517" y1="440" x2="517" y2="476" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="1,4"/>
-      <line x1="230" y1="476" x2="517" y2="476" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="1,4"/>
-      <line x1="230" y1="476" x2="230" y2="486" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="1,4"/>
-      <circle cx="230" cy="490" r="4" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
-      <text x="230" y="512" text-anchor="middle" font-size="11" fill="#6b7280" font-style="italic">Kata isyarat menunjuk pemilik wajah ayat 40–41 —</text>
-      <text x="230" y="528" text-anchor="middle" font-size="11" fill="#6b7280" font-style="italic">hubungan makna, bukan i'rab</text>
-      <text x="230" y="556" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="17" fill="#888" font-weight="700" direction="rtl">وَوُجُوهٌ يَوْمَئِذٍ عَلَيْهَا غَبَرَةٌ</text>
-      <text x="230" y="578" text-anchor="middle" font-size="11" fill="#aaa">dan banyak wajah pada hari itu tertutup debu</text>
+      <!-- TINGKAT 1 — mubtada', fashl, dan dua khabar serentak: puncak berkotak -->
+      <line x1="660" y1="88" x2="660" y2="108" stroke="#1a472a" stroke-width="2.2"/>
+      <line x1="520" y1="88" x2="520" y2="108" stroke="#0284c7" stroke-width="2.2"/>
+      <line x1="370" y1="88" x2="370" y2="108" stroke="#1a472a" stroke-width="2.2"/>
+      <line x1="200" y1="88" x2="200" y2="108" stroke="#1a472a" stroke-width="2.2"/>
+      <line x1="200" y1="108" x2="660" y2="108" stroke="#1a472a" stroke-width="2.2"/>
+      <text x="590" y="104" text-anchor="middle" font-size="12" fill="#1a472a" font-style="italic">mubtada', khabar</text>
+      <polygon points="424,108 436,108 430,119" fill="#1a472a"/>
+      <line x1="430" y1="108" x2="430" y2="136" stroke="#1a472a" stroke-width="2.2"/>
+      <rect x="220" y="136" width="420" height="84" rx="6" fill="#f0f7f2" stroke="#1a472a" stroke-width="1.5"/>
+      <text x="430" y="158" text-anchor="middle" font-size="10" fill="#1a472a" font-weight="700" letter-spacing="1">JUMLAH ISMIYYAH  >  MUSTA'NAFAH</text>
+      <text x="430" y="184" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="17" fill="#1a472a" font-weight="700" direction="rtl">أُو۟لَـٰٓئِكَ هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ</text>
+      <text x="430" y="206" text-anchor="middle" font-size="11" fill="#555">mereka itulah orang-orang kafir lagi durhaka</text>
 
     </svg>
     <div class="diagram-legenda">
       <span class="legenda-label">Keterangan Garis</span>
-      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:2.2px solid #1a472a;"></span> Tingkat pertama — dua khabar</span>
-      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.8px dashed #5b21b6;"></span> Tingkat kedua — dhamir fashl dan khabar</span>
-      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.8px dashed #1e3a8a;"></span> Kalimat utuh ayat</span>
-      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.2px dashed #0284c7;"></span> Garis turun kata tanpa kedudukan i'rab</span>
-      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:2px dotted #9ca3af;"></span> Hubungan makna antar-ayat (balaghah), bukan i'rab</span>
+      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:2.2px solid #1a472a;"></span> Puncak — kalimat nominal</span>
     </div>
-    <div class="hubungan-ayat-box">
-      <div class="hubungan-ayat-judul">Hubungan dengan Ayat Sebelumnya</div>
+    <div class="hubungan-ayat-box" id="hubungan-abasa-ayat-42">
+      <div class="hubungan-ayat-judul">Hubungan dengan Ayat Sebelumnya dan Awal Surah</div>
       <div class="hubungan-ayat-isi">
-        <p>Ayat ini <strong>berdiri sendiri</strong> secara i'rab, karena itu diagram di atas tidak memuat blok rujukan i'rab. Hubungan <strong>maknanya</strong> mengarah ke ayat 40–41: kata isyarat <span class="arab-istilah">أُو۟لَـٰٓئِكَ</span> menunjuk pemilik wajah-wajah yang tertutup debu dan diliputi kegelapan.</p>
-        <p>Inilah ayat terakhir Surah 'Abasa. Rangkuman seluruh surah ada pada bagian Khatimah di bawah.</p>
+        <p><strong>Ke belakang:</strong> menjawab siapa pemilik wajah-wajah yang berdebu dan gelap di ayat 40–41.</p>
+        <p><strong>Ke awal surah:</strong> surah dibuka dengan seorang buta yang datang dengan rasa takut dan seorang yang merasa cukup; ditutup dengan dua akhir: wajah yang berseri dan wajah yang gelap.</p>
+        <p><strong>Ke surah berikutnya:</strong> At-Takwir membuka gambaran hari kiamat yang lebih rinci.</p>
       </div>
     </div>
   </div>
@@ -976,28 +1021,23 @@
     <table class="kartu-tabel">
       <tr>
         <td>Posisi Ayat</td>
-        <td>Ayat keempat puluh dua — ayat terakhir surah, dan penutup babak kelima (ayat 33 sampai 42).</td>
+        <td>
+          Ayat keempat puluh dua, ayat terakhir surah; penutup bagian terakhir (ayat 33–42).
+        </td>
       </tr>
       <tr>
         <td>Hubungan dengan Ayat Sebelumnya</td>
-        <td>Menyebut identitas golongan kedua yang wajahnya digambarkan di ayat 40–41.</td>
-      </tr>
-      <tr>
-        <td>Hubungan dengan Ayat Berikutnya</td>
-        <td>Tidak ada — surah ditutup di sini.</td>
+        <td>
+          Kalimat baru yang menyebut nama golongan kedua.
+        </td>
       </tr>
       <tr>
         <td>Peran dalam Struktur Surah</td>
         <td>
           <ul class="poin-list">
-            <li>Golongan pertama (ayat 38–39) tidak disebut namanya; golongan kedua disebut dengan tegas dan ditegaskan lagi dengan dhamir fashl.</li>
-            <li>Menutup surah dengan dua sifat yang memadukan keyakinan dan amal: kafir dan durhaka.</li>
+            <li>Menutup surah dengan sebab celakanya: kekufuran di hati dan kedurhakaan dalam perbuatan.</li>
           </ul>
         </td>
-      </tr>
-      <tr>
-        <td>Urutan Penyampaian</td>
-        <td>Wajah yang bercahaya (ayat 38) → tertawa dan bergembira (ayat 39) → wajah yang tertutup debu (ayat 40) → diliputi kegelapan (ayat 41) → <strong>mereka itulah orang kafir lagi durhaka</strong> (ayat ini).</td>
       </tr>
     </table>
   </div>
@@ -1011,38 +1051,27 @@
   <div class="tadabur-box">
     <div class="tadabur-head">
       <span class="badge-tadabur">RENUNGAN ①</span>
-      <span class="tadabur-judul">Hati dan Amal</span>
+      <span class="tadabur-judul">Hati dan Perbuatan</span>
     </div>
     <div class="tadabur-isi">
-      <p>Ibnu Katsir merumuskan dua kata penutup surah ini dengan ringkas: kafir hatinya, durhaka amalnya. Kerusakan di dalam melahirkan kerusakan di luar.</p>
-      <p>Maka perbaikan pun dimulai dari dalam. Iman yang lurus di hati akan tampak pada amal; dan amal yang baik akan tampak pada wajah pada hari itu.</p>
+      <p>Ibnu Katsir: kafir hati mereka dan durhaka perbuatan mereka.</p>
+      <p>Pelajaran bagi kita: iman pun mencakup keduanya; perbaiki keyakinan di hati, dan buktikan dengan amal.</p>
     </div>
   </div>
 
   <div class="tadabur-box">
     <div class="tadabur-head">
       <span class="badge-tadabur">RENUNGAN ②</span>
-      <span class="tadabur-judul">Disebut dengan Tegas</span>
+      <span class="tadabur-judul">Akhir dari Merasa Cukup</span>
     </div>
     <div class="tadabur-isi">
-      <p>Golongan yang wajahnya bercahaya tidak disebut namanya; cukup keadaannya yang digambarkan. Golongan yang wajahnya gelap disebut dengan tegas, dengan kata tunjuk dan kata ganti penegas: <em>mereka itulah</em>.</p>
-      <p>Penegasan itu adalah peringatan bagi setiap pendengar: sifat-sifat itu jelas batasnya. Siapa pun yang tidak ingin termasuk di dalamnya hendaknya menjauhi kekafiran dalam keyakinan dan kedurhakaan dalam perbuatan.</p>
+      <p>As-Sa'di: mereka mengingkari nikmat Allah dan berani melanggar larangan-Nya.</p>
+      <p>Pelajaran bagi kita: mensyukuri nikmat dan membenarkan ayat-ayat Allah menjauhkan kita dari golongan ini.</p>
     </div>
   </div>
 
-  <div class="tadabur-box">
-    <div class="tadabur-head">
-      <span class="badge-tadabur">RENUNGAN ③</span>
-      <span class="tadabur-judul">Doa dari Kalangan Penghuni A'raf</span>
-    </div>
-    <div class="tadabur-isi">
-      <p>Ketika pandangan penghuni A'raf dipalingkan ke arah penghuni neraka, mereka berdoa:</p>
-      <span class="arab-kutip">رَبَّنَا لَا تَجْعَلْنَا مَعَ ٱلْقَوْمِ ٱلظَّـٰلِمِينَ</span>
-      <p>&ldquo;Ya Rabb kami, janganlah Engkau jadikan kami bersama orang-orang yang zalim.&rdquo; (Al-A'raf: 47). Doa yang pantas dipanjatkan setiap kali membaca akhir surah ini.</p>
-    </div>
-  </div>
 
-  <!-- § 8 — KHATIMAH SURAH (4 KOMPONEN) -->
+  <!-- § 8 — KHATIMAH SURAH -->
   <div class="section-header khatimah">
     <div class="judul">Khatimah Surah 'Abasa</div>
     <div class="sub-judul">Rangkuman, struktur, konsep kumulatif, dan penutup surah</div>
@@ -1057,83 +1086,75 @@
     <div class="khatimah-isi">
       <table class="khatimah-tabel">
         <tr><th>Nomor Surah</th><td>80</td></tr>
-        <tr><th>Nama</th><td><span class="arab-istilah">عبس</span> — 'Abasa (Ia Bermuka Masam)</td></tr>
-        <tr><th>Jumlah Ayat</th><td>42 ayat</td></tr>
-        <tr><th>Golongan</th><td>Makkiyah</td></tr>
-        <tr><th>Asal Nama</th><td>Diambil dari kata <span class="arab-istilah">عَبَسَ</span> pada ayat pertama</td></tr>
+        <tr><th>Nama</th><td>'Abasa (Dia bermuka masam) — dari fi'il pada ayat pertama</td></tr>
+        <tr><th>Jumlah Ayat</th><td>42 ayat — seratus tiga puluh tiga kata menurut nash yang dipakai situs ini</td></tr>
+        <tr><th>Golongan</th><td>Makkiyyah menurut seluruh ulama (Al-Qurthubi: "fi qaulil-jami'"). Awalnya turun tentang Ibnu Ummi Maktum, sahabat yang buta (HR. At-Tirmidzi 3331 dari 'Aisyah; Al-Albani: sanadnya shahih).</td></tr>
+        <tr><th>Kandungan</th><td>Teguran kepada Nabi &#65018; agar orang yang datang dengan rasa takut didahulukan; kemuliaan Al-Qur'an di lembaran yang ditinggikan dan di tangan para malaikat; asal-usul manusia dari nuthfah sampai dikubur dan dibangkitkan; nikmat makanan yang ditumbuhkan dari bumi; dan hari kiamat, ketika seseorang lari dari keluarganya dan manusia terbagi menjadi dua golongan wajah</td></tr>
       </table>
-
-      <p><strong>Tema sentral.</strong> Surah ini dibuka dengan teguran yang lembut tentang <strong>siapa yang layak didahulukan</strong> dalam dakwah: orang yang datang mencari dengan rasa takut, bukan orang yang merasa tidak butuh. Lalu ia melebar menjadi pelajaran tentang <strong>hakikat manusia</strong> — asal-usulnya yang hina, nikmat yang terus mengalir kepadanya, dan hari ketika ia akan sendirian bersama amalnya.</p>
-
-      <p><strong>Struktur retoris — lima babak.</strong></p>
+      <p><strong>Tema sentral.</strong> Al-Qur'an adalah peringatan yang mulia bagi siapa yang menghendaki; yang mengukur manusia bukan kedudukannya, melainkan sambutannya terhadap peringatan itu — dan ukuran itu tampak pada wajahnya di hari kiamat.</p>
+      <p><strong>Struktur — lima bagian.</strong></p>
       <table class="khatimah-tabel">
-        <tr><th>Babak</th><th>Ayat</th><th>Isi</th></tr>
-        <tr><td>I — Teguran</td><td>1 &ndash; 10</td><td>Bermuka masam kepada orang buta; perincian dua tamu: yang merasa cukup dan yang datang dengan takut</td></tr>
-        <tr><td>II — Kedudukan Al-Qur'an</td><td>11 &ndash; 16</td><td>Ia peringatan, tertulis di lembaran mulia, di tangan para malaikat yang mulia lagi berbakti</td></tr>
-        <tr><td>III — Manusia yang Kufur</td><td>17 &ndash; 23</td><td>Kutukan dan takjub atas kekafirannya; enam tahapan hidupnya dari setetes mani sampai dibangkitkan</td></tr>
-        <tr><td>IV — Makanan</td><td>24 &ndash; 32</td><td>Perintah memperhatikan makanan: air, tanah yang terbelah, dan delapan hasil bumi</td></tr>
-        <tr><td>V — Hari Kiamat</td><td>33 &ndash; 42</td><td>Suara yang memekakkan, lari dari kerabat, lalu dua golongan wajah</td></tr>
+        <tr><th>Bagian</th><th>Ayat</th><th>Isi</th></tr>
+        <tr><td>I — Teguran tentang dua orang</td><td>1–10</td><td>Orang buta yang datang dengan rasa takut dan orang yang merasa dirinya cukup; siapa yang layak didahulukan</td></tr>
+        <tr><td>II — Kemuliaan Al-Qur'an</td><td>11–16</td><td>Peringatan di lembaran yang dimuliakan, ditinggikan, dan disucikan, di tangan para malaikat yang mulia lagi berbakti</td></tr>
+        <tr><td>III — Asal-usul manusia</td><td>17–23</td><td>Dari nuthfah, ditakdirkan, dimudahkan jalannya, dimatikan, dikubur, lalu dibangkitkan; ia belum menunaikan perintah-Nya</td></tr>
+        <tr><td>IV — Nikmat makanan</td><td>24–32</td><td>Air dicurahkan, bumi dibelah, lalu ditumbuhkan delapan hasil bumi untuk manusia dan ternaknya</td></tr>
+        <tr><td>V — Hari kiamat</td><td>33–42</td><td>Suara yang memekakkan, larinya seseorang dari lima kerabatnya, urusan yang menyibukkan, dan dua golongan wajah</td></tr>
       </table>
-
-      <p><strong>Lingkaran tematik.</strong> Surah ini dibuka dengan <strong>satu wajah</strong> yang bermuka masam — <span class="arab-istilah">عَبَسَ</span> — dan ditutup dengan <strong>wajah-wajah</strong> pada hari kiamat: sebagian bercahaya, sebagian tertutup debu. Wajah di dunia menampakkan keadaan hati sesaat; wajah di akhirat menampakkan hasil seluruh hidup.</p>
-
-      <p><strong>Dua lingkaran yang lebih kecil.</strong> Pertama, akar <span class="arab-istilah">غ - ن - ي</span>: pada ayat 5 ada orang yang <em>merasa tidak butuh</em>, <span class="arab-istilah">ٱسْتَغْنَىٰ</span>; pada ayat 37 setiap orang mendapati urusan yang <em>cukup menyibukkannya</em>, <span class="arab-istilah">يُغْنِيهِ</span>. Yang merasa cukup di dunia akan disibukkan oleh dirinya sendiri di akhirat. Kedua, pola jamak <em>fa'alah</em>: di tengah surah ia menyifati para malaikat pembawa wahyu (<span class="arab-istilah">سَفَرَةٍ</span>, <span class="arab-istilah">بَرَرَةٍ</span>), di akhir surah ia menyifati para pengingkarnya (<span class="arab-istilah">ٱلْكَفَرَةُ</span>, <span class="arab-istilah">ٱلْفَجَرَةُ</span>).</p>
+      <p><strong>Ringkasan tafsir.</strong> Surah dibuka dengan teguran yang lembut: Nabi &#65018; bermuka masam dan berpaling ketika seorang buta datang bertanya, sedangkan beliau sedang mengajak seorang pembesar. Allah &#65019; menerangkan bahwa orang yang datang dengan bersegera dan takut lebih layak diperhatikan, dan bahwa beliau tidak menanggung dosa orang yang tidak mau menyucikan diri. Al-Qur'an adalah peringatan yang mulia, tertulis di lembaran yang ditinggikan dan disucikan; siapa yang menghendaki, ia mengingatnya. Lalu manusia yang kufur dikecam: dari apa ia diciptakan? Dari nuthfah; Allah menentukannya, memudahkan jalannya, mematikannya, menguburkannya, dan akan membangkitkannya. Ia diajak memperhatikan makanannya: air yang dicurahkan, bumi yang dibelah, biji-bijian, anggur, sayuran, zaitun, kurma, kebun yang lebat, buah-buahan, dan rerumputan. Semua kesenangan itu berujung pada satu suara; pada hari itu seseorang lari dari saudara, ibu, bapak, istri, dan anak-anaknya, karena setiap orang sibuk dengan urusannya. Wajah-wajah pun terbagi: ada yang berseri dan bergembira, ada yang tertutup debu dan kegelapan — merekalah orang-orang kafir lagi durhaka (Ibnu Katsir, As-Sa'di).</p>
     </div>
   </div>
 
   <!-- KOMPONEN 2 — CATATAN STRUKTUR SURAH -->
   <div class="khatimah-box-gelap">
     <div class="khatimah-judul" style="color:#fbbf24;font-size:14px;margin-bottom:14px;">KOMPONEN ② — Catatan Struktur Surah: Empat Puluh Dua Ayat</div>
-
-    <div class="khatimah-baris"><span class="khatimah-nomor">1</span><span class="khatimah-teks"><span class="khatimah-arab arab">عَبَسَ وَتَوَلَّىٰٓ</span><span class="khatimah-fungsi">Pembuka surah — dua fi'il madhi; teguran dengan kata ganti orang ketiga</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">2</span><span class="khatimah-teks"><span class="khatimah-arab arab">أَن جَآءَهُ ٱلْأَعْمَىٰ</span><span class="khatimah-fungsi">Sebab teguran — orang buta disebut dengan sifatnya, bukan namanya</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">3</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَمَا يُدْرِيكَ لَعَلَّهُۥ يَزَّكَّىٰٓ</span><span class="khatimah-fungsi">Peralihan kepada sapaan langsung; harapan dengan <em>la'alla</em></span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">4</span><span class="khatimah-teks"><span class="khatimah-arab arab">أَوْ يَذَّكَّرُ فَتَنفَعَهُ ٱلذِّكْرَىٰٓ</span><span class="khatimah-fungsi">Kemungkinan kedua, disambung <em>aw</em> — lalu peringatan itu bermanfaat baginya</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">5</span><span class="khatimah-teks"><span class="khatimah-arab arab">أَمَّا مَنِ ٱسْتَغْنَىٰ</span><span class="khatimah-fungsi">Pembuka perincian — <em>ammaa</em> dan isim maushul; subyek yang menunggu predikat</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">6</span><span class="khatimah-teks"><span class="khatimah-arab arab">فَأَنتَ لَهُۥ تَصَدَّىٰ</span><span class="khatimah-fungsi">Jawab cabang pertama — subyek didahulukan atas predikat fi'liyyah</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">7</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَمَا عَلَيْكَ أَلَّا يَزَّكَّىٰ</span><span class="khatimah-fungsi">Kalimat hal — <em>an</em> dan <em>laa</em> melebur; hidayah taufiq milik Allah</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">8</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَأَمَّا مَن جَآءَكَ يَسْعَىٰ</span><span class="khatimah-fungsi">Cabang kedua perincian — orang yang datang bergegas</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">9</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَهُوَ يَخْشَىٰ</span><span class="khatimah-fungsi">Hal bagi pelaku hal sebelumnya — ia datang dalam keadaan takut</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">10</span><span class="khatimah-teks"><span class="khatimah-arab arab">فَأَنتَ عَنْهُ تَلَهَّىٰ</span><span class="khatimah-fungsi">Jawab cabang kedua — kembar ayat 6, dibedakan satu harf jar</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">11</span><span class="khatimah-teks"><span class="khatimah-arab arab">كَلَّآ إِنَّهَا تَذْكِرَةٌ</span><span class="khatimah-fungsi">Pembuka babak kedua — <em>kallaa</em>; khabar berupa masdar untuk menyangatkan</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">12</span><span class="khatimah-teks"><span class="khatimah-arab arab">فَمَن شَآءَ ذَكَرَهُۥ</span><span class="khatimah-fungsi">Kalimat sisipan — <em>man</em> syarthiyyah, berbeda dari <em>man</em> maushul di ayat 5 dan 8</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">13</span><span class="khatimah-teks"><span class="khatimah-arab arab">فِى صُحُفٍ مُّكَرَّمَةٍ</span><span class="khatimah-fungsi">Sifat bagi peringatan itu — deret sifat dimulai</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">14</span><span class="khatimah-teks"><span class="khatimah-arab arab">مَّرْفُوعَةٍ مُّطَهَّرَةٍۭ</span><span class="khatimah-fungsi">Sifat kedua dan ketiga tanpa wawu; tanwin yang berubah karena huruf sesudahnya</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">15</span><span class="khatimah-teks"><span class="khatimah-arab arab">بِأَيْدِى سَفَرَةٍ</span><span class="khatimah-fungsi">Sifat keempat — jamak berpola <em>fa'alah</em> pertama dalam surah</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">16</span><span class="khatimah-teks"><span class="khatimah-arab arab">كِرَامٍۭ بَرَرَةٍ</span><span class="khatimah-fungsi">Dua sifat bagi para malaikat — penutup deret tujuh sifat</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">17</span><span class="khatimah-teks"><span class="khatimah-arab arab">قُتِلَ ٱلْإِنسَـٰنُ مَآ أَكْفَرَهُۥ</span><span class="khatimah-fungsi">Pembuka babak ketiga — doa celaka dari Allah dan bentuk takjub</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">18</span><span class="khatimah-teks"><span class="khatimah-arab arab">مِنْ أَىِّ شَىْءٍ خَلَقَهُۥ</span><span class="khatimah-fungsi">Pertanyaan yang merendahkan — menjawab pertanyaan tersirat ayat 17</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">19</span><span class="khatimah-teks"><span class="khatimah-arab arab">مِن نُّطْفَةٍ خَلَقَهُۥ فَقَدَّرَهُۥ</span><span class="khatimah-fungsi">Pengganti bagi kalimat ayat 18 — tahapan pertama dan kedua</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">20</span><span class="khatimah-teks"><span class="khatimah-arab arab">ثُمَّ ٱلسَّبِيلَ يَسَّرَهُۥ</span><span class="khatimah-fungsi">Obyek didahulukan, fi'ilnya sibuk dengan kata ganti — tahapan ketiga</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">21</span><span class="khatimah-teks"><span class="khatimah-arab arab">ثُمَّ أَمَاتَهُۥ فَأَقْبَرَهُۥ</span><span class="khatimah-fungsi">Kematian dan kubur — tahapan keempat dan kelima</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">22</span><span class="khatimah-teks"><span class="khatimah-arab arab">ثُمَّ إِذَا شَآءَ أَنشَرَهُۥ</span><span class="khatimah-fungsi">Kebangkitan dengan <em>idzaa</em> syarthiyyah — tahapan keenam</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">23</span><span class="khatimah-teks"><span class="khatimah-arab arab">كَلَّا لَمَّا يَقْضِ مَآ أَمَرَهُۥ</span><span class="khatimah-fungsi">Penutup babak ketiga — <em>lammaa</em> yang menjazmkan: belum menunaikan</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">24</span><span class="khatimah-teks"><span class="khatimah-arab arab">فَلْيَنظُرِ ٱلْإِنسَـٰنُ إِلَىٰ طَعَامِهِۦٓ</span><span class="khatimah-fungsi">Pembuka babak keempat — lam amr; melihat dengan perenungan</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">25</span><span class="khatimah-teks"><span class="khatimah-arab arab">أَنَّا صَبَبْنَا ٱلْمَآءَ صَبًّا</span><span class="khatimah-fungsi">Tahap pertama makanan — air dicurahkan, ditegaskan dengan masdar</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">26</span><span class="khatimah-teks"><span class="khatimah-arab arab">ثُمَّ شَقَقْنَا ٱلْأَرْضَ شَقًّا</span><span class="khatimah-fungsi">Tahap kedua — kembar ayat 25, disambung <em>tsumma</em></span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">27</span><span class="khatimah-teks"><span class="khatimah-arab arab">فَأَنۢبَتْنَا فِيهَا حَبًّا</span><span class="khatimah-fungsi">Tahap ketiga — obyek pertama deret hasil bumi</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">28</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَعِنَبًا وَقَضْبًا</span><span class="khatimah-fungsi">Hasil bumi kedua dan ketiga — disambung wawu</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">29</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَزَيْتُونًا وَنَخْلًا</span><span class="khatimah-fungsi">Hasil bumi keempat dan kelima</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">30</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَحَدَآئِقَ غُلْبًا</span><span class="khatimah-fungsi">Hasil bumi keenam — satu-satunya yang diberi sifat</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">31</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَفَـٰكِهَةً وَأَبًّا</span><span class="khatimah-fungsi">Hasil bumi ketujuh dan kedelapan — penutup deret</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">32</span><span class="khatimah-teks"><span class="khatimah-arab arab">مَّتَـٰعًا لَّكُمْ وَلِأَنْعَـٰمِكُمْ</span><span class="khatimah-fungsi">Tujuan seluruhnya — kesenangan bagi manusia dan ternaknya</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">33</span><span class="khatimah-teks"><span class="khatimah-arab arab">فَإِذَا جَآءَتِ ٱلصَّآخَّةُ</span><span class="khatimah-fungsi">Pembuka babak kelima — syarat yang jawabnya dibuang untuk menakutkan</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">34</span><span class="khatimah-teks"><span class="khatimah-arab arab">يَوْمَ يَفِرُّ ٱلْمَرْءُ مِنْ أَخِيهِ</span><span class="khatimah-fungsi">Pengganti bagi <em>idzaa</em> — satu waktu disebut dua kali</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">35</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَأُمِّهِۦ وَأَبِيهِ</span><span class="khatimah-fungsi">Kerabat kedua dan ketiga — disambung wawu</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">36</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَصَـٰحِبَتِهِۦ وَبَنِيهِ</span><span class="khatimah-fungsi">Kerabat keempat dan kelima — urutan yang makin dekat</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">37</span><span class="khatimah-teks"><span class="khatimah-arab arab">لِكُلِّ ٱمْرِئٍ مِّنْهُمْ يَوْمَئِذٍ شَأْنٌ يُغْنِيهِ</span><span class="khatimah-fungsi">Keadaan setiap orang pada hari itu — predikat didahulukan; urusan yang menyibukkan</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">38</span><span class="khatimah-teks"><span class="khatimah-arab arab">وُجُوهٌ يَوْمَئِذٍ مُّسْفِرَةٌ</span><span class="khatimah-fungsi">Golongan pertama — mubtada' nakirah untuk pembagian</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">39</span><span class="khatimah-teks"><span class="khatimah-arab arab">ضَاحِكَةٌ مُّسْتَبْشِرَةٌ</span><span class="khatimah-fungsi">Khabar kedua dan ketiga bagi wajah-wajah yang bercahaya</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">40</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَوُجُوهٌ يَوْمَئِذٍ عَلَيْهَا غَبَرَةٌ</span><span class="khatimah-fungsi">Golongan kedua — kalimat kecil menjadi khabar kalimat besar</span></span></div>
-    <div class="khatimah-baris"><span class="khatimah-nomor">41</span><span class="khatimah-teks"><span class="khatimah-arab arab">تَرْهَقُهَا قَتَرَةٌ</span><span class="khatimah-fungsi">Khabar kedua berupa kalimat fi'liyyah</span></span></div>
-    <div class="khatimah-baris akhir"><span class="khatimah-nomor">42</span><span class="khatimah-teks"><span class="khatimah-arab arab">أُو۟لَـٰٓئِكَ هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ</span><span class="khatimah-fungsi">Penutup surah — kata isyarat, dhamir fashl, dan dua khabar tanpa wawu</span></span></div>
-
+  <div class="khatimah-baris"><span class="khatimah-nomor">1</span><span class="khatimah-teks"><span class="khatimah-arab arab">عَبَسَ وَتَوَلَّىٰٓ</span><span class="khatimah-fungsi">Dua fi'il madhi dengan satu pelaku; wawu 'athaf</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">2</span><span class="khatimah-teks"><span class="khatimah-arab arab">أَن جَآءَهُ ٱلْأَعْمَىٰ</span><span class="khatimah-fungsi">Masdar mu'awwal an + madhi: sebab perbuatan di ayat 1</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">3</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَمَا يُدْرِيكَ لَعَلَّهُۥ يَزَّكَّىٰٓ</span><span class="khatimah-fungsi">Ma istifham mubtada'; la'alla dan kalimatnya</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">4</span><span class="khatimah-teks"><span class="khatimah-arab arab">أَوْ يَذَّكَّرُ فَتَنفَعَهُ ٱلذِّكْرَىٰٓ</span><span class="khatimah-fungsi">Ma'thuf dengan aw; fa' sababiyyah dan mudhari' manshub</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">5</span><span class="khatimah-teks"><span class="khatimah-arab arab">أَمَّا مَنِ ٱسْتَغْنَىٰ</span><span class="khatimah-fungsi">Amma tafshiliyyah; man maushul mubtada'</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">6</span><span class="khatimah-teks"><span class="khatimah-arab arab">فَأَنتَ لَهُۥ تَصَدَّىٰ</span><span class="khatimah-fungsi">Fa' rabithah; kalimat khabar bagi man</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">7</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَمَا عَلَيْكَ أَلَّا يَزَّكَّىٰ</span><span class="khatimah-fungsi">Kalimat hal; ma nafiyah, khabar muqaddam, masdar mu'awwal mubtada' (khilaf ma nafiyah atau istifham)</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">8</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَأَمَّا مَن جَآءَكَ يَسْعَىٰ</span><span class="khatimah-fungsi">Amma kedua; man maushul dan kalimat hal</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">9</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَهُوَ يَخْشَىٰ</span><span class="khatimah-fungsi">Wawu hal; mubtada' dan khabar fi'liyyah</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">10</span><span class="khatimah-teks"><span class="khatimah-arab arab">فَأَنتَ عَنْهُ تَلَهَّىٰ</span><span class="khatimah-fungsi">Khabar bagi man di ayat 8; fi'il dengan satu ta' dibuang</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">11</span><span class="khatimah-teks"><span class="khatimah-arab arab">كَلَّآ إِنَّهَا تَذْكِرَةٌ</span><span class="khatimah-fungsi">Kalla; inna, isim, dan khabarnya</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">12</span><span class="khatimah-teks"><span class="khatimah-arab arab">فَمَن شَآءَ ذَكَرَهُۥ</span><span class="khatimah-fungsi">Man syarthiyyah mubtada'; kalimat sisipan</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">13</span><span class="khatimah-teks"><span class="khatimah-arab arab">فِى صُحُفٍ مُّكَرَّمَةٍ</span><span class="khatimah-fungsi">Jar-majrur na't bagi tadzkirah (khilaf na't, khabar kedua, atau hal)</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">14</span><span class="khatimah-teks"><span class="khatimah-arab arab">مَّرْفُوعَةٍ مُّطَهَّرَةٍۭ</span><span class="khatimah-fungsi">Dua na't bagi shuhuf</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">15</span><span class="khatimah-teks"><span class="khatimah-arab arab">بِأَيْدِى سَفَرَةٍ</span><span class="khatimah-fungsi">Jar-majrur na't bagi shuhuf; idhafah</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">16</span><span class="khatimah-teks"><span class="khatimah-arab arab">كِرَامٍۭ بَرَرَةٍ</span><span class="khatimah-fungsi">Dua na't bagi safarah</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">17</span><span class="khatimah-teks"><span class="khatimah-arab arab">قُتِلَ ٱلْإِنسَـٰنُ مَآ أَكْفَرَهُۥ</span><span class="khatimah-fungsi">Fi'il majhul bermakna doa; ma ta'ajjubiyyah</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">18</span><span class="khatimah-teks"><span class="khatimah-arab arab">مِنْ أَىِّ شَىْءٍ خَلَقَهُۥ</span><span class="khatimah-fungsi">Istifham dengan ayy; jar-majrur didahulukan</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">19</span><span class="khatimah-teks"><span class="khatimah-arab arab">مِن نُّطْفَةٍ خَلَقَهُۥ فَقَدَّرَهُۥ</span><span class="khatimah-fungsi">Badal dari ayat 18 dengan mengulang harf jar; ma'thuf dengan fa'</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">20</span><span class="khatimah-teks"><span class="khatimah-arab arab">ثُمَّ ٱلسَّبِيلَ يَسَّرَهُۥ</span><span class="khatimah-fungsi">Tsumma; isim manshub dengan fi'il yang dibuang dan ditafsirkan</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">21</span><span class="khatimah-teks"><span class="khatimah-arab arab">ثُمَّ أَمَاتَهُۥ فَأَقْبَرَهُۥ</span><span class="khatimah-fungsi">Dua fi'il ma'thuf dengan tsumma dan fa'</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">22</span><span class="khatimah-teks"><span class="khatimah-arab arab">ثُمَّ إِذَا شَآءَ أَنشَرَهُۥ</span><span class="khatimah-fungsi">Idza syarthiyyah dan jawabnya</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">23</span><span class="khatimah-teks"><span class="khatimah-arab arab">كَلَّا لَمَّا يَقْضِ مَآ أَمَرَهُۥ</span><span class="khatimah-fungsi">Kalla; lamma jazimah; ma maushul maf'ul bih</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">24</span><span class="khatimah-teks"><span class="khatimah-arab arab">فَلْيَنظُرِ ٱلْإِنسَـٰنُ إِلَىٰ طَعَامِهِۦٓ</span><span class="khatimah-fungsi">Lam amr dan mudhari' majzum</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">25</span><span class="khatimah-teks"><span class="khatimah-arab arab">أَنَّا صَبَبْنَا ٱلْمَآءَ صَبًّا</span><span class="khatimah-fungsi">Anna dan kalimatnya: masdar mu'awwal badal; maf'ul muthlaq</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">26</span><span class="khatimah-teks"><span class="khatimah-arab arab">ثُمَّ شَقَقْنَا ٱلْأَرْضَ شَقًّا</span><span class="khatimah-fungsi">Ma'thuf dengan tsumma; maf'ul muthlaq</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">27</span><span class="khatimah-teks"><span class="khatimah-arab arab">فَأَنۢبَتْنَا فِيهَا حَبًّا</span><span class="khatimah-fungsi">Ma'thuf dengan fa'; maf'ul bih; isim jins jam'i</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">28</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَعِنَبًا وَقَضْبًا</span><span class="khatimah-fungsi">Dua ma'thuf kepada habban</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">29</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَزَيْتُونًا وَنَخْلًا</span><span class="khatimah-fungsi">Dua ma'thuf kepada habban</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">30</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَحَدَآئِقَ غُلْبًا</span><span class="khatimah-fungsi">Ma'thuf ghairu munsharif dengan na't</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">31</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَفَـٰكِهَةً وَأَبًّا</span><span class="khatimah-fungsi">Dua ma'thuf kepada habban</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">32</span><span class="khatimah-teks"><span class="khatimah-arab arab">مَّتَـٰعًا لَّكُمْ وَلِأَنْعَـٰمِكُمْ</span><span class="khatimah-fungsi">Maf'ul li-ajlih dengan dua jar-majrur (khilaf maf'ul li-ajlih atau maf'ul muthlaq)</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">33</span><span class="khatimah-teks"><span class="khatimah-arab arab">فَإِذَا جَآءَتِ ٱلصَّآخَّةُ</span><span class="khatimah-fungsi">Idza syarthiyyah; jawabnya dibuang (khilaf taqdirnya)</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">34</span><span class="khatimah-teks"><span class="khatimah-arab arab">يَوْمَ يَفِرُّ ٱلْمَرْءُ مِنْ أَخِيهِ</span><span class="khatimah-fungsi">Yauma badal dari idza; al-asma' al-khamsah</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">35</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَأُمِّهِۦ وَأَبِيهِ</span><span class="khatimah-fungsi">Dua ma'thuf kepada akhihi</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">36</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَصَـٰحِبَتِهِۦ وَبَنِيهِ</span><span class="khatimah-fungsi">Dua ma'thuf kepada akhihi; mulhaq jamak mudzakkar salim</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">37</span><span class="khatimah-teks"><span class="khatimah-arab arab">لِكُلِّ ٱمْرِئٍ مِّنْهُمْ يَوْمَئِذٍ شَأْنٌ يُغْنِيهِ</span><span class="khatimah-fungsi">Khabar muqaddam; mubtada' mu'akhkhar dengan na't berupa kalimat</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">38</span><span class="khatimah-teks"><span class="khatimah-arab arab">وُجُوهٌ يَوْمَئِذٍ مُّسْفِرَةٌ</span><span class="khatimah-fungsi">Mubtada' nakirah untuk pembagian; khabar pertama (khilaf letak khabar)</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">39</span><span class="khatimah-teks"><span class="khatimah-arab arab">ضَاحِكَةٌ مُّسْتَبْشِرَةٌ</span><span class="khatimah-fungsi">Khabar kedua dan ketiga bagi wujuh</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">40</span><span class="khatimah-teks"><span class="khatimah-arab arab">وَوُجُوهٌ يَوْمَئِذٍ عَلَيْهَا غَبَرَةٌ</span><span class="khatimah-fungsi">Mubtada' dengan khabar berupa kalimat nominal (khilaf khabar atau na't)</span></span></div>
+  <div class="khatimah-baris"><span class="khatimah-nomor">41</span><span class="khatimah-teks"><span class="khatimah-arab arab">تَرْهَقُهَا قَتَرَةٌ</span><span class="khatimah-fungsi">Khabar kedua; maf'ul bih didahulukan atas fa'il</span></span></div>
+  <div class="khatimah-baris akhir"><span class="khatimah-nomor">42</span><span class="khatimah-teks"><span class="khatimah-arab arab">أُو۟لَـٰٓئِكَ هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ</span><span class="khatimah-fungsi">Mubtada', dhamir fashl, dan dua khabar</span></span></div>
     <div class="khatimah-catatan">
-      <p><strong>Empat keunikan susunan Surah 'Abasa:</strong></p>
-      <p><strong>Pertama — teguran yang tidak menyebut nama.</strong> Ayat 1 dan 2 berbicara dengan kata ganti orang ketiga, lalu ayat 3 beralih kepada sapaan langsung. Yang ditegur tidak disebut namanya, dan yang dibela pun hanya disebut dengan sifatnya: orang buta.</p>
-      <p><strong>Kedua — dua pasang perincian yang sejajar.</strong> Ayat 5–10 membagi tamu menjadi dua: yang merasa cukup dan yang datang dengan takut. Ayat 38–42 membagi manusia menjadi dua: yang wajahnya bercahaya dan yang wajahnya gelap. Surah dibuka dan ditutup dengan pembagian dua golongan.</p>
-      <p><strong>Ketiga — deret yang panjang.</strong> Tujuh sifat bagi lembaran dan pembawanya (13–16), enam tahapan hidup manusia (19–22), delapan hasil bumi (27–31), dan lima kerabat yang ditinggal lari (34–36). Setiap deret disusun dengan penyambung yang dipilih: tanpa wawu untuk sifat, <em>fa</em> dan <em>tsumma</em> untuk tahapan, wawu untuk hasil bumi dan kerabat.</p>
-      <p><strong>Keempat — jawab yang dibuang.</strong> Syarat di ayat 33 tidak diberi jawab yang tertulis. Ayat 34–37 menggambarkan apa yang terjadi, dan pembaca dibiarkan merasakan sendiri dahsyatnya. Pembuangan ini adalah bagian dari pesan.</p>
+      <p><strong>Tiga keunikan susunan Surah 'Abasa:</strong></p>
+      <p><strong>Pertama — dari orang ketiga kepada lawan bicara.</strong> Teguran dimulai dengan "dia bermuka masam", bukan "engkau", lalu di ayat 3 beralih kepada <em>engkau</em>. Peralihan ini melembutkan teguran sekaligus mendekatkannya.</p>
+      <p><strong>Kedua — satu fi'il untuk sederet kata.</strong> <em>Anbatna</em> di ayat 27 menashabkan kata-kata sampai ayat 31, dan <em>yafirru</em> di ayat 34 mencakup lima kerabat sampai ayat 36. Dua daftar yang dirangkai wawu: yang satu daftar nikmat, yang lain daftar orang yang ditinggalkan.</p>
+      <p><strong>Ketiga — wazan yang sama untuk dua pihak.</strong> Malaikat pembawa Al-Qur'an disebut <em>safarah</em> dan <em>bararah</em>; manusia yang mengingkarinya disebut <em>kafarah</em> dan <em>fajarah</em>. Keempatnya jamak berwazan <em>fa'alah</em>.</p>
     </div>
   </div>
 
@@ -1144,54 +1165,45 @@
       <span class="khatimah-judul">Konsep Gramatikal Surah 'Abasa</span>
     </div>
     <div class="khatimah-isi">
-      <p>Berikut konsep-konsep pokok yang dipetik dari surah ini, dikelompokkan menurut tiga bidang.</p>
-
+      <p>Berikut konsep-konsep pokok yang dibahas pada surah ini, dikelompokkan menurut tiga bidang.</p>
       <div class="kum-judul-nahwu">Nahwu dan Sharf — Susunan Kata dan Kalimat</div>
       <table class="konsep-kum-tabel">
         <tr><th>Konsep</th><th>Ayat</th><th>Keterangan</th></tr>
-        <tr><td>Wazan fa'ala – yaf'ilu</td><td>1</td><td>Kasrah pada huruf kedua mudhari'</td></tr>
-        <tr><td>Wazan af'al untuk sifat musyabbahah</td><td>2</td><td>Sifat yang menetap pada diri, seperti buta</td></tr>
-        <tr><td><em>La'alla</em> — huruf harapan</td><td>3</td><td>Saudara <em>inna</em> yang bermakna tarajji</td></tr>
-        <tr><td>Idgham ta' pada wazan tafa''ala</td><td>3</td><td>Ta' melebur ke huruf sesudahnya</td></tr>
-        <tr><td>Wazan fi'laa</td><td>4</td><td>Isim berakhir alif maqshurah</td></tr>
-        <tr><td>Pengikat khabar berupa kalimat bertingkat</td><td>6 · 40</td><td>Kata ganti yang kembali kepada mubtada'</td></tr>
-        <tr><td><em>An</em> dan <em>laa</em> yang melebur</td><td>7</td><td>Dibedakan dari <em>an</em> yang diringankan</td></tr>
-        <tr><td>Wazan fa'ala – yaf'alu karena huruf tenggorokan</td><td>8</td><td>Fathah pada mudhari' bila 'ain atau lam fi'ilnya huruf halqi</td></tr>
-        <tr><td>Hal bagi pelaku hal sebelumnya</td><td>9</td><td>Kalimat hal yang bertumpuk</td></tr>
-        <tr><td>Masdar berpola taf'ilah</td><td>11</td><td>Dari fi'il berwazan fa''ala</td></tr>
-        <tr><td>Membedakan <em>man</em> syarthiyyah dan <em>man</em> maushul</td><td>5 · 8 · 12</td><td>Satu lafazh, dua fungsi</td></tr>
-        <tr><td>Jamak berpola fa'alah dari isim fa'il</td><td>15 · 16 · 42</td><td>Satu pola untuk malaikat dan untuk pengingkar</td></tr>
-        <tr><td>Jamak berpola af'ul dari akar berhuruf 'illah</td><td>15</td><td>Ya' di ujungnya mengikuti keadaan i'rab</td></tr>
-        <tr><td>Bentuk takjub <em>maa af'alahu</em></td><td>17</td><td>Fi'il jamid untuk menyatakan heran</td></tr>
-        <tr><td>Isytighal</td><td>20</td><td>Obyek didahulukan, fi'ilnya sibuk dengan kata ganti</td></tr>
-        <tr><td><em>Lammaa</em> yang menjazmkan</td><td>23</td><td>Bermakna <em>belum</em>, berbeda dari <em>lam</em></td></tr>
-        <tr><td>Maf'ul li-ajlih berupa masdar</td><td>32</td><td>Tujuan dari seluruh nikmat makanan</td></tr>
-        <tr><td>Jawab syarat yang dibuang</td><td>33</td><td>Ditunjukkan oleh ayat-ayat sesudahnya</td></tr>
-        <tr><td>Badal berupa keterangan waktu</td><td>34</td><td><em>Yauma</em> menggantikan <em>idzaa</em></td></tr>
-        <tr><td>Satu mubtada' dengan beberapa khabar</td><td>38 · 39 · 40 · 41 · 42</td><td>Tanpa wawu; berupa kata, kalimat ismiyyah, atau kalimat fi'liyyah</td></tr>
-        <tr><td>Dhamir fashl</td><td>42</td><td>Pemisah dan penegas di antara mubtada' dan khabar ma'rifah</td></tr>
+        <tr><td>Masdar mu'awwal</td><td>2 · 7 · 25</td><td>Sebab, mubtada' mu'akhkhar, dan badal</td></tr>
+        <tr><td>La'alla dan fa' sababiyyah</td><td>3–4</td><td>Mudhari' manshub dengan an yang tersembunyi</td></tr>
+        <tr><td>Amma tafshiliyyah dan fa' rabithah</td><td>5–6 · 8–10</td><td>Merinci dua orang</td></tr>
+        <tr><td>Na't lintas ayat</td><td>13–16</td><td>Sifat bagi tadzkirah, shuhuf, dan safarah</td></tr>
+        <tr><td>Ma ta'ajjubiyyah</td><td>17</td><td>Ma akfarahu</td></tr>
+        <tr><td>Badal dengan mengulang harf jar</td><td>19</td><td>Min nuthfah dari min ayyi syai'</td></tr>
+        <tr><td>Lamma jazimah</td><td>23</td><td>Belum: penafian yang bersambung</td></tr>
+        <tr><td>Lam amr</td><td>24</td><td>Perintah untuk orang ketiga</td></tr>
+        <tr><td>Maf'ul muthlaq</td><td>25–26</td><td>Shabban, syaqqan</td></tr>
+        <tr><td>Isim jins jam'i</td><td>27–29</td><td>Habb, 'inab, zaitun, nakhl</td></tr>
+        <tr><td>Maf'ul li-ajlih</td><td>32</td><td>Mata'an</td></tr>
+        <tr><td>Idza syarthiyyah</td><td>22 · 33</td><td>Dengan jawab yang disebut dan yang dibuang</td></tr>
+        <tr><td>Al-asma' al-khamsah dan mulhaq jamak</td><td>34–36</td><td>Akhihi, abihi, banihi: majrur dengan ya'</td></tr>
+        <tr><td>Khabar yang didahulukan</td><td>7 · 37 · 40</td><td>Mubtada' sesudahnya</td></tr>
+        <tr><td>Mubtada' nakirah untuk pembagian</td><td>38 · 40</td><td>Wujuh … wa wujuh</td></tr>
+        <tr><td>Khabar berbilang</td><td>38–39 · 40–42</td><td>Satu mubtada', beberapa khabar</td></tr>
+        <tr><td>Jamak taksir berwazan fa'alah</td><td>15–16 · 42</td><td>Safarah, bararah, kafarah, fajarah</td></tr>
       </table>
-
       <div class="kum-judul-balaghah">Balaghah — Keindahan dan Faedah Susunan</div>
       <table class="konsep-kum-tabel">
         <tr><th>Konsep</th><th>Ayat</th><th>Keterangan</th></tr>
-        <tr><td>Pembukaan dengan fi'il madhi</td><td>1</td><td>Langsung kepada peristiwa yang ditegur</td></tr>
-        <tr><td>Teguran dengan kata ganti orang ketiga</td><td>1 · 2</td><td>Kelembutan dalam menegur</td></tr>
-        <tr><td>Penamaan dengan sifat</td><td>2</td><td>Sifat buta menjadi alasan ia layak didahulukan</td></tr>
-        <tr><td>Subyek didahulukan atas predikat fi'liyyah</td><td>6 · 10</td><td>Penguatan dan pengkhususan</td></tr>
-        <tr><td>Perbandingan berpasangan</td><td>5 &ndash; 10 · 38 &ndash; 42</td><td>Dua golongan yang berhadapan</td></tr>
-        <tr><td>Khabar berupa masdar untuk menyangatkan</td><td>11</td><td>Ia adalah peringatan itu sendiri</td></tr>
-        <tr><td>Maf'ul kehendak yang dibuang</td><td>12</td><td>Sudah jelas dari jawabnya</td></tr>
-        <tr><td>Pembuangan jawab untuk menakutkan</td><td>33</td><td>Membiarkan pendengar membayangkan dahsyatnya</td></tr>
-        <tr><td>Urutan kerabat yang makin dekat</td><td>34 &ndash; 36</td><td>Dari saudara sampai anak-anak</td></tr>
-        <tr><td>Lingkaran surah</td><td>1 &harr; 42</td><td>Dibuka dengan satu wajah, ditutup dengan wajah-wajah</td></tr>
+        <tr><td>Iltifat</td><td>1–3 · 32</td><td>Dari orang ketiga kepada lawan bicara</td></tr>
+        <tr><td>Mendahulukan jar-majrur</td><td>6 · 10</td><td>Penekanan pada siapa perhatian diberikan</td></tr>
+        <tr><td>Tanya jawab</td><td>18–19</td><td>Pertanyaan yang dijawab sendiri untuk mengingatkan asal manusia</td></tr>
+        <tr><td>Jawab yang dibuang</td><td>33</td><td>Dibiarkan dipahami dari ayat-ayat sesudahnya</td></tr>
+        <tr><td>Muqabalah dua golongan</td><td>5–10 · 38–41</td><td>Dua orang di dunia, dua golongan wajah di akhirat</td></tr>
       </table>
-
       <div class="kum-judul-nahwu">Tauhid — Pokok Keyakinan</div>
       <table class="konsep-kum-tabel">
         <tr><th>Konsep</th><th>Ayat</th><th>Keterangan</th></tr>
-        <tr><td><em>La'alla</em> yang datang dari Allah</td><td>3</td><td>Bukan keraguan, melainkan pengajaran kepada hamba</td></tr>
-        <tr><td>Hidayah taufiq hanya milik Allah</td><td>7</td><td>Rasul hanya menyampaikan; yang memberi petunjuk adalah Allah</td></tr>
+        <tr><td>Kejujuran Rasul dalam menyampaikan wahyu</td><td>1–10</td><td>Teguran kepada beliau pun disampaikan</td></tr>
+        <tr><td>Iman kepada kitab dan malaikat</td><td>11–16</td><td>Al-Qur'an di tangan para malaikat yang mulia</td></tr>
+        <tr><td>Rububiyyah: mencipta, menakdirkan, mematikan, membangkitkan</td><td>18–22</td><td>Semuanya perbuatan Allah</td></tr>
+        <tr><td>Rububiyyah: memberi rezeki</td><td>25–32</td><td>Dalil bahwa Dia-lah yang berhak disembah</td></tr>
+        <tr><td>Iman kepada hari kiamat</td><td>33–42</td><td>Setiap orang sendirian bersama amalnya</td></tr>
       </table>
     </div>
   </div>
@@ -1203,43 +1215,35 @@
       <span class="khatimah-judul">Tadabur Khatmil Surah</span>
     </div>
     <div class="khatimah-isi">
-      <p><strong>Surah ini dibuka dengan sebuah wajah, dan ditutup dengan wajah-wajah.</strong> Di awal, satu wajah bermuka masam karena kedatangan seorang buta yang mencari ilmu. Di akhir, wajah-wajah pada hari kiamat terbagi dua: bercahaya atau tertutup debu.</p>
-
-      <p>Di antara keduanya, surah ini menunjukkan apa yang membuat wajah itu kelak bercahaya. Bukan kedudukan dan bukan kekayaan — orang yang merasa cukup justru ditegur di awal surah. Yang dimuliakan adalah orang yang datang dengan bergegas dan takut kepada Allah; yang disebut di tengah surah adalah para malaikat yang mulia lagi berbakti; dan yang tertawa di akhir surah adalah mereka yang bergembira atas kemuliaan dari Allah.</p>
-
-      <p><strong>Ayat lain menggambarkan hari yang sama:</strong></p>
-      <span class="arab-kutip">يَوْمَ تَبْيَضُّ وُجُوهٌ وَتَسْوَدُّ وُجُوهٌ</span>
-      <p>&ldquo;Pada hari ketika ada wajah yang putih berseri, dan ada wajah yang hitam muram.&rdquo; (Ali 'Imran: 106)</p>
-
-      <p>Maka setiap pembaca surah ini sepatutnya bertanya kepada dirinya: kepada siapa aku bermuka manis hari ini, dan dari siapa aku berpaling? Sebab wajah hari ini adalah benih bagi wajah pada hari itu.</p>
-
+      <p><strong>Dari satu wajah yang masam di dunia, kepada wajah-wajah di hari kiamat.</strong> Surah ini mengajari kita cara menimbang manusia: bukan dengan kedudukan dan hartanya, tetapi dengan sambutannya terhadap peringatan Allah. Lalu ia mengingatkan dari mana kita berasal, siapa yang memberi kita makan, dan ke mana kita kembali. Pada akhirnya setiap orang datang sendirian; saudara, orang tua, istri, dan anak tidak dapat menolong. Yang tersisa adalah iman di hati dan amal yang pernah dikerjakan.</p>
+      <p><strong>Pelajaran yang dipetik:</strong></p>
+      <ul class="poin-list">
+        <li>Dahulukan orang yang datang mencari ilmu dengan sungguh-sungguh, siapa pun dia.</li>
+        <li>Muliakan Al-Qur'an sebagaimana Allah memuliakannya, dan ambillah peringatan darinya.</li>
+        <li>Ingat asal penciptaan kita, supaya tidak sombong dan tidak kufur nikmat.</li>
+        <li>Perhatikan makanan di hadapan kita: di dalamnya ada dalil kekuasaan Allah dan alasan untuk bersyukur.</li>
+        <li>Tunaikan hak keluarga sekarang, dan siapkan amal untuk hari ketika setiap orang sibuk dengan dirinya.</li>
+      </ul>
       <div class="doa-box">
-        <div class="doa-arab arab">رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ ٱلْوَهَّابُ</div>
-        <div class="doa-terjemah">&ldquo;Ya Rabb kami, janganlah Engkau condongkan hati kami kepada kesesatan setelah Engkau berikan petunjuk kepada kami, dan karuniakanlah kepada kami rahmat dari sisi-Mu. Sesungguhnya Engkaulah Maha Pemberi.&rdquo; (Ali 'Imran: 8)</div>
+        <div class="doa-arab arab">رَبِّ أَوْزِعْنِىٓ أَنْ أَشْكُرَ نِعْمَتَكَ ٱلَّتِىٓ أَنْعَمْتَ عَلَىَّ وَعَلَىٰ وَٰلِدَىَّ وَأَنْ أَعْمَلَ صَـٰلِحًا تَرْضَىٰهُ وَأَصْلِحْ لِى فِى ذُرِّيَّتِىٓ إِنِّى تُبْتُ إِلَيْكَ وَإِنِّى مِنَ ٱلْمُسْلِمِينَ</div>
+        <div class="doa-terjemah">&ldquo;Ya Rabbku, berilah aku petunjuk agar aku mensyukuri nikmat-Mu yang telah Engkau berikan kepadaku dan kepada kedua orang tuaku, dan agar aku mengerjakan amal saleh yang Engkau ridhai, dan perbaikilah untukku keturunanku. Sesungguhnya aku bertaubat kepada-Mu, dan sesungguhnya aku termasuk orang-orang yang berserah diri.&rdquo; (Al-Ahqaf: 15). Aamiin yaa Rabbal 'aalamiin.</div>
       </div>
-
-      <div class="doa-box">
-        <div class="doa-arab arab">رَبَّنَا لَا تَجْعَلْنَا مَعَ ٱلْقَوْمِ ٱلظَّـٰلِمِينَ</div>
-        <div class="doa-terjemah">&ldquo;Ya Rabb kami, janganlah Engkau jadikan kami bersama orang-orang yang zalim.&rdquo; (Al-A'raf: 47)</div>
-      </div>
-
       <div class="syukur-box">
         <p>Alhamdulillah, dengan pertolongan Allah &#65019; semata, analisis gramatikal Surah 'Abasa telah sempurna empat puluh dua ayat. Segala kebenaran yang terdapat padanya berasal dari Allah &#65019;; segala kekeliruan berasal dari kelemahan kami sendiri dan dari setan, dan kami memohon ampunan atasnya.</p>
-        <p>Semoga Allah &#65019; menjadikan pekerjaan ini sebagai <strong>amal jariyah</strong> yang tidak terputus pahalanya, bermanfaat bagi setiap penuntut ilmu yang datang kepada Kitab-Nya dengan bergegas dan takut kepada-Nya, dan diterima sebagai amal yang ikhlas semata-mata karena wajah-Nya yang mulia.</p>
-        <p>Kami memohon kepada Allah &#65019; agar menjadikan wajah kami termasuk wajah-wajah yang bercahaya, tertawa, dan bergembira pada hari itu. <strong>Wallahu a'lamu bish-shawab.</strong></p>
+        <p>Semoga Allah &#65019; menjadikan pekerjaan ini sebagai <strong>amal jariyah</strong> yang tidak terputus pahalanya, bermanfaat bagi setiap penuntut ilmu yang datang kepada Kitab-Nya, dan diterima sebagai amal yang ikhlas semata-mata karena wajah-Nya yang mulia.</p>
+        <p>Kami memohon kepada Allah &#65019; agar menjadikan wajah kami, wajah orang tua kami, dan wajah keluarga kami berseri-seri pada hari itu. <strong>Wallahu a'lamu bish-shawab.</strong> Jazakumullahu khairan.</p>
         <span class="syukur-tanda">— grammar-quran.com</span>
       </div>
     </div>
   </div>
-
   <div class="nav-bawah" id="nav-bawah-container"></div>
 
 </div>
 
 <footer>
-  <p style="max-width:680px;margin:0 auto 10px;line-height:1.7;color:rgba(255,255,255,.55);">Web ini dibangun mulai dari Surah 1 (Al-Fatihah), kemudian Surah 114 (An-Naas), naik ke Surah 113 (Al-Falaq), dan seterusnya menuju Surah Al-Baqarah. Penjelasan kaidah tata bahasa diuraikan secara lengkap pada analisis surat-surat yang dibahas di awal. Sebuah kaidah nahwu yang telah dijelaskan pada analisis awal tidak diuraikan ulang secara terperinci bila ditemukan pada surat berikutnya.</p>
-  <p style="max-width:680px;margin:0 auto 14px;line-height:1.7;color:rgba(255,255,255,.55);">Analisis tata bahasa pada web ini tentu tidak sempurna. Jika Anda menemukan kesalahan atau ketidak-akuratan, mohon beritahukan kepada kami melalui email: <a href="mailto:ythowloves@gmail.com">ythowloves@gmail.com</a>.</p>
-  <p>grammar-quran.com &middot; Analisis Gramatikal Al-Qur'an &middot; <a href="index.html">Beranda</a></p>
+  <p style="max-width:680px;margin:0 auto 10px;line-height:1.7;color:rgba(255,255,255,.55);">Web ini dibangun mulai dari Surah 1 (Al-Fatihah), kemudian Surah 114 (An-Naas), naik ke Surah 113 (Al-Falaq), dan seterusnya menuju Surah Al-Baqarah.</p>
+  <p style="max-width:680px;margin:0 auto 10px;line-height:1.7;color:rgba(255,255,255,.55);">Penjelasan kaidah gramatikal diuraikan bertahap dari ayat yang dibangun di awal. Kaidah gramatikal yang telah dijelaskan pada analisis awal tidak diuraikan ulang bila ditemukan pada ayat atau surat berikutnya.</p>
+  <p style="max-width:680px;margin:0 auto 10px;line-height:1.7;color:rgba(255,255,255,.55);">Analisis yang dibangun pada web ini tentu tidak sempurna. Jika Anda menemukan kesalahan atau ketidak-akuratan, mohon beritahukan kepada kami melalui email: <a href="mailto:ythowloves@gmail.com">ythowloves@gmail.com</a>.</p>
   <!-- V18-0F ③ — atribusi nash Tanzil, COPY LITERAL; tautan wajib hidup -->
   <p style="margin-top:8px;font-size:11px;color:rgba(255,255,255,.45);">Teks Al-Qur'an: Tanzil Quran Text (Uthmani, v1.1) &copy; Tanzil Project &middot; CC BY 3.0 &middot; <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a></p>
 </footer>
@@ -1332,7 +1336,14 @@
     }
     function cariSurahTetanggaSemua(nomor, arah) {
       if (typeof SURAH_DATA === 'undefined') return null;
-      return SURAH_DATA.find(s => s.nomor === nomor + arah) || null;
+      // V18-4A — navigasi antarsurah (ralat Iwoth 1 Nov 2026):
+      //   tombol kiri ayat 1          → ayat terakhir surah nomor−1
+      //   tombol kanan ayat terakhir  → ayat 1 surah nomor+1
+      // Pengecualian: 001-01 kiri tidak ada · 001-07 kanan → 114-01 · 114-06 kanan → 001-01.
+      let tujuan = nomor + arah;
+      if (nomor === 1) tujuan = (arah === 1) ? 114 : 0;
+      if (nomor === 114 && arah === 1) tujuan = 1;
+      return SURAH_DATA.find(s => s.nomor === tujuan) || null;
     }
 
     let prevTarget = null, nextTarget = null;
