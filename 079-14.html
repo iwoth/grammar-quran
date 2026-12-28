@@ -10,22 +10,22 @@
 #  Copyright (C) 2007-2026 Tanzil Project
 #  License: Creative Commons Attribution 3.0
 #
-#  This copy of the Quran text is carefully produced, highly 
-#  verified and continuously monitored by a group of specialists 
+#  This copy of the Quran text is carefully produced, highly
+#  verified and continuously monitored by a group of specialists
 #  at Tanzil Project.
 #
 #  TERMS OF USE:
 #
-#  - Permission is granted to copy and distribute verbatim copies 
+#  - Permission is granted to copy and distribute verbatim copies
 #    of this text, but CHANGING IT IS NOT ALLOWED.
 #
-#  - This Quran text can be used in any website or application, 
-#    provided that its source (Tanzil Project) is clearly indicated, 
+#  - This Quran text can be used in any website or application,
+#    provided that its source (Tanzil Project) is clearly indicated,
 #    and a link is made to tanzil.net to enable users to keep
 #    track of changes.
 #
-#  - This copyright notice shall be included in all verbatim copies 
-#    of the text, and shall be reproduced appropriately in all files 
+#  - This copyright notice shall be included in all verbatim copies
+#    of the text, and shall be reproduced appropriately in all files
 #    derived from or containing substantial portion of this text.
 #
 #  Please check updates at: http://tanzil.net/updates/
@@ -60,13 +60,13 @@
     .arab { font-family: var(--font-arab); direction: rtl; }
 
     header { background: var(--hijau-gelap); color: white; padding: 0 24px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
-    .header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
+    .header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 6px 0; }   /* V18.2 — tinggi menyesuaikan judul yang diperbesar */
 
     .header-info { display: flex; flex-direction: column; flex-shrink: 0; text-decoration: none; justify-content: center; gap: 0; }
-    .header-info .hi-label { font-size: 0.60rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--emas); margin-bottom: 3px; }
+    .header-info .hi-label { font-size: 0.90rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--emas); margin-bottom: 3px; }
     .header-info .hi-surah { font-size: 0.90rem; font-weight: 700; color: white; display: flex; align-items: baseline; gap: 10px; }
     .header-info .hi-surah .arab-surah { font-family: var(--font-arab); font-size: 0.98rem; color: var(--emas); direction: rtl; vertical-align: baseline; }
-    .header-info .hi-ayat { font-size: 0.78rem; font-weight: 400; color: rgba(255,255,255,0.85); margin-top: 4px; }
+    .header-info .hi-ayat { font-size: 0.78rem; font-weight: 400; color: rgba(255,255,255,0.85); margin-top: 4px; max-width: 300px; line-height: 1.35; }   /* V18.2 M2 — boleh turun baris, tidak menabrak navigasi */
 
     .nav-dropdowns { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .dropdown-wrapper { display: flex; flex-direction: column; gap: 3px; }
@@ -108,7 +108,7 @@
     .section-header.khatimah .sub-judul { color: #d8b4fe; }
 
     /* Sub-section header untuk diagram per kalimat */
-    .sub-section-header { margin: 24px 0 12px; padding: 8px 14px; background: #f0f7f2; border-left: 4px solid var(--hijau-gelap); border-radius: 4px; }
+    .sub-section-header { margin: 24px 0 12px; padding: 8px 14px; background: #f0f7f2; border-left: 4px solid var(--hijau-gelap); border-radius: 4px; text-align: center; }   /* V18.2 M4 — rata tengah */
     .sub-section-header .sub-judul-kalimat { font-size: 13px; font-weight: 700; color: var(--hijau-gelap); }
     .sub-section-header .sub-arab-kalimat { font-family: var(--font-arab); font-size: 22px; color: var(--hijau-gelap); direction: rtl; margin-top: 4px; }
     .sub-section-header .sub-terjemah-kalimat { font-size: 11px; color: #666; font-style: italic; margin-top: 2px; }
@@ -430,13 +430,64 @@
     .kartu-head[id], .konsep-box[id], .iltifat-box[id], .tanda-nash-box[id] { scroll-margin-top: 90px; }
     .konsep-box:target, .iltifat-box:target, .tanda-nash-box:target, .kartu-head:target { outline: 3px solid #c2410c; outline-offset: 3px; }
     @media (max-width: 680px) {
-      .kartu-head[id], .konsep-box[id], .iltifat-box[id], .tanda-nash-box[id] { scroll-margin-top: 360px; }
+      /* V18-1H · V18-2O — header tidak sticky di ponsel */
+      header { position: static; }
+      .kartu-head[id], .konsep-box[id], .iltifat-box[id], .tanda-nash-box[id] { scroll-margin-top: 12px; }
     }
-  </style>
+    /* ══ CALON V18.3 — pilot retrofit 001 Al-Fatihah (27 Oktober 2026) ══
+       ① M9 I-1b: lafazh taqdir di kepala kartu frasa — unsur SAUDARA .kartu-arab-besar
+          (bukan di dalamnya; BONUS 13), berkurung siku, kelabu = simpul taqdir SVG, ±75%.
+       ② M10 ③: blok video (hanya 001 dan 108–114), ikon play dengan CSS, tanpa elemen grafik vektor. */
+    .kartu-head .kh-center { flex-wrap: wrap; gap: 2px 12px; }
+    .kartu-head .kh-center:has(.taqdir-kepala) { direction: rtl; }   /* urutan DOM = urutan baca: taqdir muqaddam ditulis sebelum nash, mu'akhkhar sesudahnya */
+    .taqdir-kepala { font-family: var(--font-arab); font-size: 30px; color: #9ca3af; direction: rtl; line-height: 1.6; padding-bottom: .45em; }
+    .section-header.video { background: #7f1d1d; }
+    .section-header.video .sub-judul { color: #fecaca; }
+    .video-section { margin: 8px 0 12px; }
+    .video-link { display: block; max-width: 680px; margin: 0 auto; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,.15); text-decoration: none; border: 1px solid var(--border); transition: transform .2s, box-shadow .2s; }
+    .video-link:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,.22); }
+    .video-thumb { position: relative; background: #000; line-height: 0; }
+    .video-thumb img { width: 100%; display: block; opacity: .92; }
+    .video-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 72px; height: 72px; background: rgba(220,38,38,.92); border-radius: 50%; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+    .video-play::after { content: ''; position: absolute; top: 50%; left: 54%; transform: translate(-50%,-50%); border-style: solid; border-width: 13px 0 13px 22px; border-color: transparent transparent transparent white; }
+    .video-domain { position: absolute; bottom: 10px; right: 12px; background: rgba(0,0,0,.75); color: white; font-size: 11px; line-height: 1.4; padding: 3px 8px; border-radius: 4px; }
+    .video-bar { background: #7f1d1d; padding: 14px 18px; display: flex; align-items: center; gap: 14px; }
+    .video-icon { flex-shrink: 0; width: 40px; height: 40px; background: #dc2626; border-radius: 8px; position: relative; }
+    .video-icon::after { content: ''; position: absolute; top: 50%; left: 55%; transform: translate(-50%,-50%); border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent white; }
+    .video-info { flex: 1; min-width: 0; }
+    .video-title { font-size: 13.5px; font-weight: 700; color: white; line-height: 1.5; }
+    .video-btn { flex-shrink: 0; background: var(--emas); color: #1a1a1a; font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 6px; white-space: nowrap; }
+    @media (max-width: 680px) { .taqdir-kepala { font-size: 27px; } }
+      /* ——— POLA 83 · CSS KHATIMAH SURAH 4-KOMPONEN (ayat khatmil) ——— */
+    .khatimah-box-gelap { background: linear-gradient(135deg,#1a2332,#0f172a); color: #e2e8f0; border-radius: 12px; padding: 24px 28px; margin-bottom: 20px; }
+    .khatimah-baris { display: flex; align-items: flex-start; gap: 12px; background: rgba(255,255,255,0.05); border-radius: 8px; padding: 11px 14px; margin-bottom: 9px; }
+    .khatimah-baris.akhir { background: #fef3c7; border: 2px solid #d97706; color: #3f2d0a; }
+    .khatimah-nomor { flex: 0 0 auto; min-width: 32px; text-align: center; background: #334155; color: #fff; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 4px 7px; }
+    .khatimah-baris.akhir .khatimah-nomor { background: #92400e; color: #fff; }
+    .khatimah-teks { flex: 1 1 auto; }
+    .khatimah-arab { font-family: 'Scheherazade New', serif; font-size: 19px; direction: rtl; text-align: right; line-height: 1.9; color: #f1f5f9; }
+    .khatimah-baris.akhir .khatimah-arab { color: #451a03; }
+    .khatimah-arab, .khatimah-fungsi { display: block; }   /* V18 — Arab dan fungsi bertumpuk, tidak sebaris */
+    .khatimah-fungsi { font-size: 12.5px; line-height: 1.7; color: #cbd5e1; margin-top: 3px; }
+    .khatimah-baris.akhir .khatimah-fungsi { color: #78350f; }
+    .khatimah-catatan { font-size: 13px; line-height: 1.8; color: #cbd5e1; margin-top: 14px; }
+    .konsep-kum-tabel { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12.5px; }
+    .konsep-kum-tabel th, .konsep-kum-tabel td { padding: 8px 11px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .konsep-kum-tabel th { background: var(--ungu-pekat); color: #fff; font-weight: 700; }
+    .kum-judul-nahwu { font-size: 13.5px; font-weight: 700; color: #1a472a; margin: 18px 0 8px; padding-left: 10px; border-left: 4px solid #1a472a; }
+    .kum-judul-balaghah { font-size: 13.5px; font-weight: 700; color: #5b21b6; margin: 18px 0 8px; padding-left: 10px; border-left: 4px solid #5b21b6; }
+    .doa-box { background: #fef3c7; border-left: 5px solid #92400e; border-radius: 0 10px 10px 0; padding: 20px 24px; margin: 18px 0; }
+    .doa-arab { font-family: 'Scheherazade New', serif; font-size: 22px; color: #78350f; line-height: 2; direction: rtl; text-align: right; }
+    .doa-terjemah { font-size: 13.5px; font-style: italic; color: #78350f; margin-top: 10px; line-height: 1.8; }
+    .syukur-box { background: #ecfdf5; border-left: 5px solid #166534; border-radius: 0 10px 10px 0; padding: 20px 24px; margin: 18px 0; font-size: 13.5px; line-height: 1.85; color: #14532d; }
+    .syukur-box p { margin-bottom: 10px; }
+    .syukur-tanda { display: block; text-align: right; margin-top: 14px; font-size: 12px; font-weight: 700; color: #166534; }
+</style>
 </head>
 
 <body>
 
+<!-- ╔══ COPY LITERAL — HEADER STICKY ══╗ -->
 <header>
   <div class="header-inner">
     <a href="index.html" class="header-info">
@@ -445,7 +496,7 @@
         Surah An-Nazi'at
         <span class="arab-surah">النازعات</span>
       </span>
-      <span class="hi-ayat">Ayat 14 &nbsp;·&nbsp; (79:14) — Seketika di Permukaan Bumi</span>
+      <span class="hi-ayat">Ayat 14 &nbsp;·&nbsp; (79:14) — An-Nazi'at — Seketika di Permukaan Bumi</span>
     </a>
     <div class="nav-dropdowns">
       <a id="hdr-prev" class="nav-btn-hdr" href="079-13.html" title="Ayat sebelumnya">← Ayat 13</a>
@@ -463,6 +514,7 @@
     <a href="index.html" class="nav-home">⌂ Beranda</a>
   </div>
 </header>
+<!-- ╚══ END COPY LITERAL — HEADER STICKY ══╝ -->
 
 <div class="container">
 
@@ -470,16 +522,15 @@
   <div class="ayat-box">
     <div class="label-kecil" id="label-ayat-box">Surah An-Nazi'at — Ayat 14</div>
     <div class="teks-ayat arab">فَإِذَا هُم بِٱلسَّاهِرَةِ</div>
-    <div class="terjemahan">maka seketika itu mereka sudah berada di permukaan bumi.</div>
+    <div class="terjemahan">maka seketika itu mereka berada di permukaan bumi.</div>
   </div>
 
   <!-- § 2 — CATATAN KONTEKS -->
   <div class="konteks-box">
     <div class="konteks-judul">Catatan Konteks:</div>
     <div class="konteks-isi">
-      <p>Ayat ini menyebut hasil satu hardikan di ayat 13: seketika itu juga orang-orang yang tadinya tulang lapuk sudah berdiri di <strong>permukaan bumi</strong>. Kata <span class="arab-istilah">إِذَا</span> di sini bukan keterangan waktu seperti di ayat 11, melainkan <em>idza fuja'iyyah</em> — kata yang menandai sesuatu yang datang tiba-tiba.</p>
-      <p>Ibnu Katsir, sesudah menukil berbagai pendapat tentang <em>as-sahirah</em>, menyatakan bahwa yang benar adalah bumi, permukaannya. As-Sa'di: mereka seluruhnya berada di atas permukaan bumi, berdiri menunggu apa yang akan diputuskan Allah atas mereka.</p>
-      <p>Dengan ayat ini babak hari kiamat (ayat 6 sampai 14) ditutup. Ayat 15 membuka babak baru: kisah Musa 'alaihissalam dan Fir'aun.</p>
+      <p>Akibat hardikan di ayat 13. Ad-Da'as dkk.: <em>idza</em> fuja'iyyah, <em>hum</em> mubtada', <em>bis-sahirah</em> bergantung pada khabar yang dibuang.</p>
+      <p>Ibnu Katsir: mereka berada di permukaan bumi, sesudah sebelumnya di dalam perutnya. As-Sa'di: mereka berdiri di atasnya menunggu keputusan Allah. Ayat ini menutup bagian kedua surah; ayat 15 beralih kepada kisah Musa.</p>
     </div>
   </div>
 
@@ -490,15 +541,15 @@
   </div>
 
   <div class="sub-section-header">
-    <div class="sub-judul-kalimat">Hasil Hardikan — Lima Morfem</div>
+    <div class="sub-judul-kalimat"><em>Idza</em> yang Bermakna Tiba-Tiba — Lima Morfem</div>
     <div class="sub-arab-kalimat arab">فَإِذَا هُم بِٱلسَّاهِرَةِ</div>
-    <div class="sub-terjemah-kalimat">maka tiba-tiba mereka sudah berada di permukaan bumi</div>
+    <div class="sub-terjemah-kalimat">maka seketika itu mereka berada di permukaan bumi.</div>
   </div>
 
-  <!-- KARTU 1 — فَ -->
+  <!-- KARTU 1 — morfem 1 -->
   <div class="kartu">
     <div class="kartu-head warna-harf" id="k-79-14-1">
-      <div class="kh-left"><span class="badge badge-harf">FA' 'ATHIFAH · (79:14:1)</span></div>
+      <div class="kh-left"><span class="badge badge-harf">FA' FASHIHAH · (79:14:1)</span></div>
       <div class="kh-center"><span class="kartu-arab-besar arab">فَ</span></div>
       <div class="kh-right"><span class="kartu-arti">maka</span></div>
     </div>
@@ -507,8 +558,9 @@
         <td>Jenis Kata</td>
         <td>
           <ul class="poin-list">
-            <li>Harf 'athf (huruf penyambung) fa' — menunjukkan urutan yang langsung, tanpa jeda.</li>
-            <li>Jamid (tidak terbentuk dari akar kata) — huruf tidak dapat ditashrifkan.</li>
+            <li>Fa' fashihah — menyingkap syarat yang dibuang: apabila sangkakala ditiup (Ad-Darwisy, Al-Jadwal).</li>
+            <li>Jamid — huruf tidak dapat ditashrifkan.</li>
+            <li>Di nash ia ditulis bersambung dengan kata sesudahnya dalam satu kata grafis, tetapi ia morfem tersendiri.</li>
           </ul>
         </td>
       </tr>
@@ -516,15 +568,18 @@
         <td>Status I'rab</td>
         <td>
           <ul class="poin-list">
-            <li>Mabni (bentuknya tetap) atas fathah.</li>
-            <li>Tidak memiliki kedudukan i'rab.</li>
+            <li>Mabni (bentuknya tetap) atas fathah; tidak memiliki kedudukan i'rab.</li>
+            <li>Tidak beramal.</li>
           </ul>
-          <div class="iltifat-box" id="iltifat-jenis-fa-14">
-            <div class="iltifat-label">Jenis Fa' di Awal Ayat 14</div>
-            <div class="iltifat-isi">
-              <p><strong>Pendapat yang dipakai di halaman ini — fa' 'athifah.</strong> Al-Kharrat menyebutnya huruf 'athf: ayat ini disambungkan kepada ayat 13. Ibnu 'Asyur menjelaskan maknanya sebagai tafri' (cabang dari yang sebelumnya): hasil hardikan itu menyusul seketika.</p>
-              <p><strong>Pendapat lain.</strong> Darwisy menyebutnya fa' fashihah, sebagaimana fa' di awal ayat 13. Al-Jadwal menyebutnya fa' isti'naf (pembuka kalimat baru).</p>
-              <p>Ketiga pendapat sepakat bahwa fa' tidak memiliki kedudukan i'rab, dan bahwa kebangkitan terjadi langsung sesudah hardikan. Pendapat pertama yang dipakai, karena itu diagram menghubungkan ayat ini ke ayat 13 dengan garis i'rab.</p>
+          <div class="konsep-box" id="khilaf-jenis-fa-ayat-14" style="margin-top:10px;">
+            <div class="konsep-label">Khilaf dalam QS An-Nazi'at</div>
+            <div class="konsep-label">Fa' di Awal Ayat 14: Fashihah atau 'Athaf?</div>
+            <div class="konsep-isi">
+<ul class="poin-list">
+            <li><strong>1. Fa' fashihah — dipakai di sini.</strong> Ia menyingkap syarat yang dibuang. Ad-Darwisy menyebutnya fashihah; Al-Jadwal menyebutnya pengikat jawab bagi syarat yang tersirat, dengan taqdir <em>idza nufikha fish-shur</em> — apabila sangkakala ditiup, seketika itu mereka …</li>
+            <li><strong>2. Fa' 'athaf</strong> — Ad-Da'as dkk.: menggabungkan ayat ini dengan ayat 13.</li>
+          </ul>
+<p><strong>Halaman ini memakai yang pertama</strong> karena dua ulama i'rab sepakat ada syarat yang tersirat, dan karena susunan <em>fa' + idza fuja'iyyah</em> memang lazim untuk jawab. Maknanya sama pada keduanya: begitu hardikan terdengar, mereka langsung bangkit.</p>
             </div>
           </div>
         </td>
@@ -533,21 +588,22 @@
         <td>Peran Kata Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Menyambungkan ayat ini dengan ayat 13: hardikan, lalu seketika itu kebangkitan.</li>
-            <li>Masuk pada seluruh susunan sesudahnya, karena itu ia bergabung paling akhir di diagram.</li>
+            <li>Menyambungkan hardikan di ayat 13 dengan akibatnya, tanpa jeda.</li>
           </ul>
         </td>
       </tr>
     </table>
     <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
-      Makna fa' sebagai penanda urutan yang langsung telah diterangkan pada Surah An-Nazi'at (79), ayat 4 — <a href="https://grammar-quran.com/079-04.html#konsep-wawu-ke-fa" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/079-04.html#konsep-wawu-ke-fa</a>
+      Fa' fashihah: menyingkap syarat yang dibuang telah dibahas pada Surah Al-Ma'un (107), ayat 2 — <a href="https://grammar-quran.com/107-02.html#konsep-fa-fashihah" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/107-02.html#konsep-fa-fashihah</a>
+    </div>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Jenis-jenis fa' telah dibahas pada Surah An-Nashr (110), ayat 3 — <a href="https://grammar-quran.com/110-03.html#konsep-jenis-fa" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/110-03.html#konsep-jenis-fa</a>
     </div>
   </div>
-
-  <!-- KARTU 2 — إِذَا -->
+  <!-- KARTU 2 — morfem 2 -->
   <div class="kartu">
     <div class="kartu-head warna-harf" id="k-79-14-2">
-      <div class="kh-left"><span class="badge badge-harf">IDZA FUJA'IYYAH · (79:14:2)</span></div>
+      <div class="kh-left"><span class="badge badge-harf">HARF FUJA'AH · (79:14:2)</span></div>
       <div class="kh-center"><span class="kartu-arab-besar arab">إِذَا</span></div>
       <div class="kh-right"><span class="kartu-arti">tiba-tiba, seketika itu</span></div>
     </div>
@@ -556,26 +612,24 @@
         <td>Jenis Kata</td>
         <td>
           <ul class="poin-list">
-            <li><em>Idza fuja'iyyah</em> (idza kejutan) — menandai peristiwa yang datang tiba-tiba.</li>
-            <li>Jamid (tidak terbentuk dari akar kata), mabni (bentuknya tetap).</li>
+            <li><em>Idza</em> fuja'iyyah (Ad-Da'as dkk., Ad-Darwisy, Al-Jadwal): menunjukkan sesuatu yang terjadi tiba-tiba.</li>
+            <li>Jamid — huruf tidak dapat ditashrifkan.</li>
           </ul>
-          <div class="konsep-box" id="konsep-idza-fujaiyyah">
-            <div class="konsep-label">Idza Fuja'iyyah: Penanda Kejutan</div>
+          <div class="konsep-box" id="konsep-idza-fujaiyyah" style="margin-top:10px;">
+            <div class="konsep-label">Konsep Gramatikal dalam QS An-Nazi'at</div>
+            <div class="konsep-label"><em>Idza</em> Fuja'iyyah: "Tiba-Tiba", bukan "Apabila"</div>
             <div class="konsep-isi">
-              <p>Selain <em>idza</em> keterangan waktu yang bermakna syarat, bahasa Arab mengenal <em>idza fuja'iyyah</em>: kata yang memberitahu bahwa sesuatu muncul <strong>tiba-tiba</strong>. Ciri-cirinya:</p>
-              <ul class="poin-list">
-                <li>Diikuti jumlah ismiyyah (kalimat utuh: subyek dan predikat), bukan fi'il.</li>
-                <li>Tidak memerlukan jawab, dan tidak berada di awal kalimat — biasanya didahului fa'.</li>
-                <li>Maknanya dalam bahasa Indonesia: <em>tiba-tiba, seketika itu</em>.</li>
-              </ul>
-              <p>Para ahli nahwu berbeda tentang jenis katanya. Ibnu Hisyam dalam <em>Mughni Al-Labib</em> menukil tiga pendapat: huruf (Al-Akhfasy, dikuatkan Ibnu Malik), keterangan tempat (Al-Mubarrid), dan keterangan waktu (Az-Zajjaj). Di halaman ini ia diperlakukan sebagai huruf, sebagaimana Al-Jadwal dan Ad-Da'as.</p>
-              <p><strong>Tiga kata yang mirip dalam babak ini:</strong></p>
-              <ul class="poin-list">
-                <li><span class="arab-istilah">أَءِذَا</span> (ayat 11) — hamzah tanya dan <em>idza</em> keterangan waktu: <em>apakah bila …</em></li>
-                <li><span class="arab-istilah">إِذًا</span> (ayat 12) — huruf jawab, ditulis bertanwin: <em>kalau demikian</em>.</li>
-                <li><span class="arab-istilah">فَإِذَا</span> (ayat ini) — fa' dan <em>idza</em> kejutan: <em>maka tiba-tiba</em>.</li>
-              </ul>
-              <p>Susunan yang sama dengan ayat ini terdapat di Ash-Shaffat: 19 — <span class="arab-istilah">فَإِذَا هُمْ يَنظُرُونَ</span>, &ldquo;maka tiba-tiba mereka melihat&rdquo;.</p>
+<p>Kata <em>idza</em> yang sering tertukar ada dua macam: <em>idza</em> syarthiyyah bermakna <strong>apabila</strong>, dan <em>idza</em> fuja'iyyah bermakna <strong>tiba-tiba, seketika itu</strong>. Tulisannya sama; susunannya berbeda.</p>
+<ul class="poin-list">
+            <li><strong>1. Yang datang sesudahnya.</strong> Syarthiyyah diikuti fi'il; fuja'iyyah hanya diikuti kalimat nominal. Di ayat ini: <span class="arab-istilah">هُمْ</span>, mubtada'.</li>
+            <li><strong>2. Jawab.</strong> Syarthiyyah memerlukan jawab; fuja'iyyah tidak, bahkan ia sendiri sering mengawali jawab.</li>
+            <li><strong>3. Waktu.</strong> Syarthiyyah untuk masa datang; fuja'iyyah untuk saat itu juga.</li>
+            <li><strong>4. Letak.</strong> Fuja'iyyah tidak berada di awal pembicaraan: harus ada kejadian sebelumnya.</li>
+          </ul>
+<p>Keempat perbedaan ini disebut Ibnu Hisyam dalam Mughni Al-Labib.</p>
+<p><strong>I'rabnya.</strong> Harf yang tidak beramal menurut Al-Akhfasy dan Ibnu Malik; sebagian ulama nahwu, seperti Al-Mubarrad, memandangnya zharaf. Halaman ini memakai yang pertama.</p>
+<p><strong>Keduanya dalam satu kalimat:</strong> syarat dengan <em>in</em>, jawabnya diawali <em>idza</em> fuja'iyyah — <span class="arab-istilah">وَإِن تُصِبْهُمْ سَيِّئَةٌۢ بِمَا قَدَّمَتْ أَيْدِيهِمْ إِذَا هُمْ يَقْنَطُونَ</span> (Ar-Rum: 36): bila keburukan menimpa mereka, <em>tiba-tiba</em> mereka berputus asa.</p>
+<p>Contoh lain: <span class="arab-istilah">فَأَلْقَىٰهَا فَإِذَا هِىَ حَيَّةٌ تَسْعَىٰ</span> (Thaha: 20) — tiba-tiba tongkat itu menjadi ular yang merayap; <span class="arab-istilah">إِن كَانَتْ إِلَّا صَيْحَةً وَٰحِدَةً فَإِذَا هُمْ خَـٰمِدُونَ</span> (Yasin: 29) — seketika itu mereka padam.</p>
             </div>
           </div>
         </td>
@@ -584,7 +638,7 @@
         <td>Status I'rab</td>
         <td>
           <ul class="poin-list">
-            <li>Huruf kejutan, mabni atas sukun, <strong>tidak memiliki kedudukan i'rab</strong> (Al-Jadwal, Ad-Da'as).</li>
+            <li>Mabni (bentuknya tetap) atas sukun; sebagai harf ia tidak memiliki kedudukan i'rab dan tidak beramal.</li>
           </ul>
         </td>
       </tr>
@@ -592,19 +646,21 @@
         <td>Peran Kata Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Menggambarkan kecepatan kebangkitan: begitu hardikan terdengar, mereka sudah berada di permukaan bumi.</li>
-            <li>Masuk pada jumlah ismiyyah sesudahnya pada satu tingkat diagram.</li>
+            <li>Menggambarkan kebangkitan yang seketika: begitu hardikan terdengar, mereka sudah di permukaan bumi.</li>
+            <li>Pemakaian yang sama: <span class="arab-istilah">إِن كَانَتْ إِلَّا صَيْحَةً وَٰحِدَةً فَإِذَا هُمْ خَـٰمِدُونَ</span> (Yasin: 29).</li>
           </ul>
         </td>
       </tr>
     </table>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Kaidah umum idza — termasuk idza yang diikuti isim telah dibahas pada Surah Al-Falaq (113), ayat 3 — <a href="https://grammar-quran.com/113-03.html#konsep-kaidah-idza" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/113-03.html#konsep-kaidah-idza</a>
+    </div>
   </div>
-
-  <!-- KARTU 3 — هُم -->
+  <!-- KARTU 3 — morfem 3 -->
   <div class="kartu">
     <div class="kartu-head warna-dhamir" id="k-79-14-3">
-      <div class="kh-left"><span class="badge badge-dhamir">DHAMIR MUNFASHIL · (79:14:3)</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">هُم</span></div>
+      <div class="kh-left"><span class="badge badge-dhamir">DHAMIR MUNFASHIL · MUBTADA' · (79:14:3)</span></div>
+      <div class="kh-center"><span class="kartu-arab-besar arab">هُمْ</span></div>
       <div class="kh-right"><span class="kartu-arti">mereka</span></div>
     </div>
     <table class="kartu-tabel">
@@ -612,8 +668,9 @@
         <td>Jenis Kata</td>
         <td>
           <ul class="poin-list">
-            <li>Isim dhamir munfashil (kata ganti yang berdiri sendiri) <span class="arab-istilah">هُمْ</span>, orang ketiga laki-laki jamak.</li>
-            <li>Jamid (tidak terbentuk dari akar kata) — kata ganti tidak memiliki tashrif.</li>
+            <li>Isim dhamir munfashil (kata ganti yang berdiri sendiri) — orang ketiga jamak laki-laki.</li>
+            <li>Jamid — tidak memiliki tashrif.</li>
+            <li>Kembali kepada orang-orang yang mengingkari kebangkitan; seluruh makhluk pun dibangkitkan bersama mereka (As-Sa'di).</li>
           </ul>
         </td>
       </tr>
@@ -621,49 +678,40 @@
         <td>Status I'rab</td>
         <td>
           <ul class="poin-list">
-            <li>Mabni (bentuknya tetap) atas sukun, <strong>berkedudukan rafa'</strong> sebagai <strong>mubtada'</strong>.</li>
+            <li>Mabni (bentuknya tetap) atas sukun, berkedudukan <strong>rafa'</strong> sebagai <strong>mubtada'</strong> (Ad-Da'as dkk., Ad-Darwisy, Al-Jadwal).</li>
           </ul>
         </td>
       </tr>
       <tr>
         <td>Jumlah</td>
-        <td>Jamak (jam') — orang ketiga.</td>
+        <td>Jamak; bentuk tunggalnya <span class="arab-istilah">هُوَ</span>.</td>
       </tr>
       <tr>
         <td>Gender</td>
-        <td>Laki-laki (mudzakkar) — mencakup laki-laki dan perempuan bila disebut bersama.</td>
+        <td>Laki-laki (mudzakkar); pasangan perempuannya <span class="arab-istilah">هُنَّ</span>.</td>
       </tr>
       <tr>
         <td>Identitas</td>
-        <td>Ma'rifah (tertentu) dengan sendirinya — kata ganti selalu menunjuk yang sudah dikenal.</td>
+        <td>Ma'rifah (tertentu) dengan sendirinya.</td>
       </tr>
       <tr>
         <td>Peran Kata Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Berperan sebagai <strong>subyek</strong>: mereka yang tadinya mengingkari kebangkitan — dan seluruh makhluk yang dibangkitkan bersama mereka.</li>
+            <li>Berperan sebagai <strong>subyek</strong>.</li>
           </ul>
-          <div class="tanda-nash-box" id="tanda-mim-polos" style="margin-top:10px;">
-            <div class="tanda-nash-judul">Catatan Penulisan: Mim Mati Tanpa Tanda Sukun</div>
-            <div class="tanda-nash-isi">
-              <p>Huruf mim pada <span class="arab-istilah">هُم</span> adalah mim mati, tetapi di mushaf ia ditulis <strong>tanpa tanda sukun</strong>. Tanda sukun sengaja tidak dipasang karena mim itu bertemu huruf ba' di awal kata sesudahnya, sehingga dibaca samar (ikhfa' syafawi): bibir dirapatkan dengan dengung, tanpa diucapkan jelas.</p>
-              <p>Bandingkan dengan ayat yang hampir sama, Ash-Shaffat: 19 — <span class="arab-istilah">فَإِذَا هُمْ يَنظُرُونَ</span>. Di sana mim pada <em>hum</em> bertemu huruf ya', dibaca jelas, sehingga tanda sukunnya tertulis.</p>
-              <p><strong>Catatan i'rab:</strong> ada atau tidaknya tanda sukun hanya petunjuk cara membaca. Kata ganti ini tetap mabni atas sukun dan tetap mubtada'.</p>
-            </div>
-          </div>
         </td>
       </tr>
     </table>
     <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
-      Pola yang sama pada huruf nun (nun mati tanpa tanda sukun) diterangkan pada Surah 'Abasa (80), ayat 4 — <a href="https://grammar-quran.com/080-04.html" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/080-04.html</a>
+      Dhamir munfashil telah dibahas pada Surah Al-Fatihah (1), ayat 5 — <a href="https://grammar-quran.com/001-05.html#konsep-dhamir-munfashil-iyya" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/001-05.html#konsep-dhamir-munfashil-iyya</a>
     </div>
   </div>
-
-  <!-- KARTU 4 — بِـ -->
+  <!-- KARTU 4 — morfem 4 -->
   <div class="kartu">
     <div class="kartu-head warna-harf" id="k-79-14-4">
       <div class="kh-left"><span class="badge badge-harf">HARF JAR · (79:14:4)</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">بِـ</span></div>
+      <div class="kh-center"><span class="kartu-arab-besar arab">بِ</span></div>
       <div class="kh-right"><span class="kartu-arti">di</span></div>
     </div>
     <table class="kartu-tabel">
@@ -671,8 +719,9 @@
         <td>Jenis Kata</td>
         <td>
           <ul class="poin-list">
-            <li>Harf jar (huruf yang menjarrkan) — ba' zharfiyyah (ba' yang bermakna <em>di</em>, menunjuk tempat).</li>
-            <li>Jamid (tidak terbentuk dari akar kata) — huruf tidak dapat ditashrifkan.</li>
+            <li>Harf jar (huruf yang menjarrkan) — <em>ba'</em>; di sini bermakna tempat (<em>zharfiyyah</em>).</li>
+            <li>Jamid — huruf tidak dapat ditashrifkan.</li>
+            <li>Di nash ia ditulis bersambung dengan kata sesudahnya dalam satu kata grafis, tetapi ia morfem tersendiri.</li>
           </ul>
         </td>
       </tr>
@@ -680,8 +729,8 @@
         <td>Status I'rab</td>
         <td>
           <ul class="poin-list">
-            <li>Mabni (bentuknya tetap) atas kasrah.</li>
-            <li>Tidak memiliki kedudukan i'rab.</li>
+            <li>Mabni (bentuknya tetap) atas kasrah; tidak memiliki kedudukan i'rab.</li>
+            <li>Beramal: menjarrkan <span class="arab-istilah">السَّاهِرَةِ</span>.</li>
           </ul>
         </td>
       </tr>
@@ -689,22 +738,20 @@
         <td>Peran Kata Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Menjarrkan <span class="arab-istilah">ٱلسَّاهِرَةِ</span>.</li>
-            <li>Jar-majrur itu berkaitan dengan khabar yang dibuang, kira-kira <em>kaa'inuun</em> (berada) — Al-Jadwal dan Ad-Da'as. Khabar yang dibuang seperti ini disebut khabar syibh jumlah (khabar berupa jar-majrur).</li>
+            <li>Bersama majrurnya bergantung pada khabar yang dibuang (Ad-Da'as dkk., Al-Jadwal).</li>
           </ul>
         </td>
       </tr>
     </table>
     <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
-      Kaidah <em>ba' zharfiyyah</em> (ba' yang bermakna di, menunjuk tempat) telah dibahas lengkap pada Surah Al-Balad (90), ayat 2 — <a href="https://grammar-quran.com/090-02.html" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/090-02.html</a>
+      Ragam makna ba' telah dibahas pada Surah Al-'Alaq (96), ayat 1 — <a href="https://grammar-quran.com/096-01.html#konsep-ragam-makna-ba" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/096-01.html#konsep-ragam-makna-ba</a>
     </div>
   </div>
-
-  <!-- KARTU 5 — ٱلسَّاهِرَةِ -->
+  <!-- KARTU 5 — morfem 5 -->
   <div class="kartu">
     <div class="kartu-head warna-kata" id="k-79-14-5">
-      <div class="kh-left"><span class="badge badge-kata">ISIM FA'IL · (79:14:5)</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">ٱلسَّاهِرَةِ</span></div>
+      <div class="kh-left"><span class="badge badge-kata">ISIM FA'IL · MAJRUR · (79:14:5)</span></div>
+      <div class="kh-center"><span class="kartu-arab-besar arab">السَّاهِرَةِ</span></div>
       <div class="kh-right"><span class="kartu-arti">permukaan bumi</span></div>
     </div>
     <table class="kartu-tabel">
@@ -712,8 +759,8 @@
         <td>Jenis Kata</td>
         <td>
           <ul class="poin-list">
-            <li>Isim musytaq (terbentuk dari akar kata), karena itu memiliki tashrif (perubahan bentuk kata).</li>
-            <li>Isim fa'il (isim pelaku) bentuk perempuan, ditandai ta' marbuthah — di sini dipakai sebagai nama tempat, bukan sebagai sifat pelaku.</li>
+            <li>Isim fa'il (kata benda pelaku perbuatan) dari fi'il <span class="arab-istilah">سَهِرَ – يَسْهَرُ</span> — yang terjaga; dipakai sebagai nama bagi permukaan bumi.</li>
+            <li>Tsulatsi mujarrad (tiga huruf asli tanpa tambahan), musytaq — karena itu memiliki tashrif.</li>
           </ul>
         </td>
       </tr>
@@ -721,11 +768,8 @@
         <td>Pola dan Makna Wazan</td>
         <td>
           <ul class="poin-list">
-            <li>Wazan isimnya <span class="arab-istilah">فَاعِلٌ</span> — wazan isim fa'il dari fi'il tsulatsi mujarrad; bentuk perempuannya <span class="arab-istilah">فَاعِلَةٌ</span>.</li>
-            <li>Fi'il asalnya <span class="arab-istilah">سَهِرَ – يَسْهَرُ</span>, berwazan <span class="arab-istilah">فَعِلَ – يَفْعَلُ</span> — <strong>mujarrad bab 'alima</strong>.</li>
-            <li>Ciri makna bab ini: keadaan batin dan perasaan, penyakit dan cacat tubuh, serta warna — umumnya lazim (tidak memerlukan obyek).</li>
-            <li>Yang berlaku di ayat ini: <strong>keadaan</strong> — terjaga, tidak tidur.</li>
-            <li>Tabel seluruh wazan beserta ciri maknanya: <a class="tautan-wazan" href="000-01-wazan.html#mujarrad-alima">Tabel Wazan Fi'il — mujarrad bab 'alima</a></li>
+            <li>Isim fa'il berwazan <span class="arab-istilah">فَاعِلَةٌ</span> dari fi'il <strong>mujarrad bab 'alima</strong>: <span class="arab-istilah">سَهِرَ – يَسْهَرُ</span>.</li>
+            <li>Tabel seluruh wazan beserta ciri maknanya: <a class="tautan-wazan" href="000-01-wazan.html#mujarrad-alima" target="_blank" rel="noopener">Tabel Wazan Fi'il — mujarrad bab 'alima</a></li>
           </ul>
         </td>
       </tr>
@@ -746,26 +790,28 @@
               <div class="ti-sel"><div class="ti-label">Masdar*</div><span class="ti-arab">سَهَرًا</span></div>
               <div class="ti-sel dipakai"><div class="ti-label">Isim Fa'il</div><span class="ti-arab">سَاهِرٌ</span></div>
               <div class="ti-sel kosong"><div class="ti-label">Isim Maf'ul</div><span class="ti-arab">—</span></div>
-              <div class="ti-sel"><div class="ti-label">Amr</div><span class="ti-arab">اسْهَرْ</span></div>
+              <div class="ti-sel"><div class="ti-label">Amr</div><span class="ti-arab">اِسْهَرْ</span></div>
               <div class="ti-sel"><div class="ti-label">Nahy</div><span class="ti-arab">لَا تَسْهَرْ</span></div>
               <div class="ti-sel"><div class="ti-label">Isim Zaman</div><span class="ti-arab">مَسْهَرٌ</span></div>
               <div class="ti-sel"><div class="ti-label">Isim Makan</div><span class="ti-arab">مَسْهَرٌ</span></div>
               <div class="ti-sel kosong"><div class="ti-label">Isim Alat</div><span class="ti-arab">—</span></div>
             </div>
+            <div class="ti-tambahan-judul">Turunan lain</div>
+            <div class="ti-tambahan">
+              <div class="ti-sel"><div class="ti-label">Isim Fa'il (perempuan)</div><span class="ti-arab">سَاهِرَةٌ</span></div>
+            </div>
             <div class="kotak-subyek-baris">
               <div class="kotak-subyek-full">
-                <span class="kotak-arab-inline arab">ٱلسَّاهِرَةِ</span>
-                <span class="kotak-label">— bentuk yang dipakai dalam ayat (isim fa'il, perempuan tunggal, ma'rifah, majrur)</span>
+                <span class="kotak-arab-inline arab">السَّاهِرَةِ</span>
+                <span class="kotak-label">— bentuk yang dipakai dalam ayat (isim fa'il, perempuan, ma'rifah, majrur)</span>
               </div>
             </div>
             <div class="tashrif-keterangan">
               <ul class="poin-list">
-                <li>* Masdar fi'il tiga huruf bersifat sama'i (didengar dari orang Arab, tidak mengikuti rumus): <span class="arab-istilah">سَهَرًا</span> — tercatat dalam <a href="https://arabiclexicon.hawramani.com/%d8%b3%d9%87%d8%b1/" target="_blank" rel="noopener">Lisanul 'Arab</a>.</li>
-                <li>Fi'il pada ayat ini lazim (tidak memerlukan obyek). Kata kerja tanpa obyek tentu tidak memiliki isim maf'ul (isim penerima tindakan) dan isim alat (alat untuk mengenai obyek).</li>
-                <li>Isim zaman dan isim makan berwazan <span class="arab-istilah">مَفْعَلٌ</span>: <span class="arab-istilah">مَسْهَرٌ</span> ditampilkan sesuai rumus; bentuk ini tidak ditemukan di kamus rujukan.</li>
-                <li>Bentuk dalam ayat: isim fa'il <span class="arab-istilah">سَاهِرٌ</span> → bentuk perempuan <span class="arab-istilah">سَاهِرَةٌ</span>, lalu diberi <span class="arab-istilah">ال</span> dan dijarrkan.</li>
-                <li>Tashrif lughawi (perubahan bentuk menurut pelaku) lengkap: <a href="https://conjugator.reverso.net/conjugation-arabic-verb-سهر.html" target="_blank" rel="noopener">Reverso Conjugator — سهر</a></li>
-              </ul>
+            <li>* Masdar sama'i <span class="arab-istilah">سَهَرٌ</span> (<a href="https://arabiclexicon.hawramani.com/%d8%b3%d9%87%d8%b1/" target="_blank" rel="noopener">kamus — سهر</a>) — terjaga, tidak tidur di malam hari. Fi'il ini lazim, karena itu sel isim maf'ul kosong; isim zaman dan isim makan sesuai rumus; isim alat tidak dibentuk.</li>
+            <li>Al-Jadwal: bentuk perempuan dari <em>as-sahir</em>, asalnya sifat bagi bumi atau padang.</li>
+            <li>Tashrif lughawi (perubahan bentuk menurut pelaku) lengkap: <a href="https://conjugator.reverso.net/conjugation-arabic-verb-سهر.html" target="_blank" rel="noopener">Reverso Conjugator — سهر</a></li>
+          </ul>
             </div>
           </div>
         </td>
@@ -774,49 +820,53 @@
         <td>Makna Leksikal</td>
         <td>
           <ul class="poin-list">
-            <li>Asal katanya: yang terjaga, tidak tidur. Lisanul 'Arab dan Al-Qurthubi menukil Al-Farra': bumi dinamai demikian karena di atasnya makhluk tidur dan terjaga.</li>
-            <li>Dalam ayat ini ia menjadi nama tempat: <strong>permukaan bumi</strong>.</li>
+            <li>Permukaan bumi (Ibnu 'Abbas dan lainnya, dinukil Ibnu Katsir).</li>
           </ul>
-          <div class="iltifat-box" id="iltifat-makna-sahirah">
-            <div class="iltifat-label">Apakah As-Sahirah Itu?</div>
-            <div class="iltifat-isi">
-              <p><strong>Pendapat yang dipakai di halaman ini — bumi, permukaannya.</strong> Ibnu Katsir menukil dari Ibnu 'Abbas, Sa'id bin Jubair, Qatadah, dan Abu Shalih: bumi seluruhnya; dari 'Ikrimah, Al-Hasan, Adh-Dhahhak, dan Ibnu Zaid: permukaan bumi; dan dari Mujahid: tanah yang datar. Sesudah itu beliau menegaskan: yang benar adalah bumi, permukaannya. As-Sa'di: di atas permukaan bumi.</p>
-              <p><strong>Rincian sifatnya.</strong> Ibnu 'Asyur menggambarkannya sebagai tanah lapang yang rata dan putih, tanpa tumbuhan.</p>
-              <p><strong>Pendapat-pendapat lain</strong> yang dinukil Ibnu Katsir — negeri Syam, Baitul Maqdis, atau neraka Jahannam — beliau sebut sebagai pendapat yang gharib (asing).</p>
-            </div>
-          </div>
         </td>
       </tr>
       <tr>
         <td>Status I'rab</td>
         <td>
           <ul class="poin-list">
-            <li><strong>Majrur (berkedudukan jar) dengan kasrah</strong>, karena didahului ba'.</li>
+            <li>Mu'rab (berubah akhirnya): <strong>majrur</strong> oleh <span class="arab-istilah">بِ</span>; tandanya kasrah yang tampak.</li>
           </ul>
+          <div class="konsep-box" id="khilaf-makna-as-sahirah-ayat-14" style="margin-top:10px;">
+            <div class="konsep-label">Khilaf dalam QS An-Nazi'at</div>
+            <div class="konsep-label">Apakah <em>As-Sahirah</em>?</div>
+            <div class="konsep-isi">
+<ul class="poin-list">
+            <li><strong>1. Bumi, permukaannya — dipakai di sini.</strong> Ibnu 'Abbas, Sa'id bin Jubair, Qatadah, Abu Shalih; juga 'Ikrimah, Al-Hasan, Adh-Dhahhak, dan Ibnu Zaid. Ibnu Katsir: inilah yang shahih; pendapat-pendapat berikutnya ia nilai asing.</li>
+            <li><strong>2. Negeri Syam</strong> (Sufyan Ats-Tsauri), <strong>tanah atau gunung di Baitul Maqdis</strong> ('Utsman bin Abil-'Atikah, Wahb bin Munabbih), dan <strong>Jahannam</strong> (Qatadah dalam riwayat lain).</li>
+          </ul>
+<p><strong>Mengapa bumi dinamai demikian?</strong> Asal katanya <em>yang terjaga</em>. Al-Farra' (Al-Qurthubi): karena di atasnya makhluk hidup tidur dan terjaga. Al-Jadwal: asalnya sifat bagi padang yang dilalui; orang yang melewatinya tidak tidur karena takut.</p>
+            </div>
+          </div>
         </td>
       </tr>
       <tr>
         <td>Jumlah</td>
-        <td>Tunggal (mufrad).</td>
+        <td>Tunggal (mufrad); tidak dijamakkan sebagai nama tempat ini.</td>
       </tr>
       <tr>
         <td>Gender</td>
-        <td>Perempuan (mu'annats) — ditandai ta' marbuthah.</td>
+        <td>Perempuan (mu'annats) — tandanya ta' marbuthah; mengikuti kata bumi yang perempuan.</td>
       </tr>
       <tr>
         <td>Identitas</td>
-        <td>Ma'rifah (tertentu) karena diawali <span class="arab-istilah">ال</span>.</td>
+        <td>Ma'rifah (tertentu) karena diawali <em>al</em>.</td>
       </tr>
       <tr>
         <td>Peran Kata Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Berperan sebagai <strong>tempat</strong>: di mana mereka tiba-tiba berada sesudah hardikan.</li>
-            <li>Menutup babak hari kiamat dengan bunyi <em>-irah</em>, seirama dengan <span class="arab-istilah">ٱلْحَافِرَةِ</span>, <span class="arab-istilah">نَّخِرَةً</span>, dan <span class="arab-istilah">خَاسِرَةٌ</span>.</li>
+            <li>Menyebut tempat mereka berada sesudah dibangkitkan.</li>
           </ul>
         </td>
       </tr>
     </table>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Isim fa'il: pembentukan, i'rab, dan fungsinya telah dibahas pada Surah Al-Fatihah (1), ayat 4 — <a href="https://grammar-quran.com/001-04.html#konsep-isim-fail" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/001-04.html#konsep-isim-fail</a>
+    </div>
   </div>
 
   <!-- § 4 — ANALISIS TINGKAT 2 — FRASA -->
@@ -826,72 +876,89 @@
   </div>
 
   <div class="sub-section-header">
-    <div class="sub-judul-kalimat">Empat Frasa Pembentuk Ayat</div>
-    <div class="sub-terjemah-kalimat">Disusun dari kata terakhir ayat menuju kata pertamanya, mengikuti urutan pengikatan menurut kaidah nahwu</div>
+    <div class="sub-judul-kalimat">Tiga Frasa — dari Jar-Majrur menuju Kalimat Utuh</div>
+    <div class="sub-terjemah-kalimat">Disusun dari tingkat terdalam diagram menuju kalimat utuh</div>
   </div>
 
   <!-- FRASA 1 -->
   <div class="kartu">
     <div class="kartu-head warna-frasa1" id="f-79-14-1">
-      <div class="kh-left"><span class="badge badge-frasa1">FRASA 1 · JAR-MAJRUR</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">بِٱلسَّاهِرَةِ</span></div>
+      <div class="kh-left"><span class="badge badge-frasa1">FRASA 1 · JAR-MAJRUR — MUTA'ALLAQ BIL-KHABAR</span></div>
+      <div class="kh-center"><span class="kartu-arab-besar arab">بِالسَّاهِرَةِ</span></div>
       <div class="kh-right"><span class="kartu-arti">di permukaan bumi</span></div>
     </div>
     <table class="kartu-tabel">
-      <tr><td>Struktur</td><td>Harf jar <span class="arab-istilah">بِـ</span> dan majrurnya, <span class="arab-istilah">ٱلسَّاهِرَةِ</span>.</td></tr>
+      <tr><td>Struktur</td><td>Harf jar <span class="arab-istilah">بِ</span> dan majrurnya <span class="arab-istilah">السَّاهِرَةِ</span>.</td></tr>
       <tr><td>Makna Frasa</td><td>Di permukaan bumi.</td></tr>
-      <tr><td>Peran Frasa Dalam Ayat</td><td>Berkaitan dengan khabar yang dibuang (<em>kaa'inuun</em> — berada), sehingga jar-majrur ini menempati kedudukan <strong>khabar</strong> bagi <span class="arab-istilah">هُم</span>.</td></tr>
-    </table>
-  </div>
-
-  <!-- FRASA 2 -->
-  <div class="kartu">
-    <div class="kartu-head warna-frasa2" id="f-79-14-2">
-      <div class="kh-left"><span class="badge badge-frasa2">FRASA 2 · JUMLAH ISMIYYAH</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">هُم بِٱلسَّاهِرَةِ</span></div>
-      <div class="kh-right"><span class="kartu-arti">mereka berada di permukaan bumi</span></div>
-    </div>
-    <table class="kartu-tabel">
-      <tr><td>Struktur</td><td>Mubtada' <span class="arab-istilah">هُم</span> dan khabarnya, Frasa 1.</td></tr>
-      <tr><td>Makna Frasa</td><td>Mereka (berada) di permukaan bumi.</td></tr>
-      <tr><td>Peran Frasa Dalam Ayat</td><td>Kalimat yang dimasuki <em>idza</em> kejutan pada tingkat berikutnya.</td></tr>
-    </table>
-  </div>
-
-  <!-- FRASA 3 -->
-  <div class="kartu">
-    <div class="kartu-head warna-frasa3" id="f-79-14-3">
-      <div class="kh-left"><span class="badge badge-frasa3">FRASA 3 · IDZA FUJA'IYYAH DAN JUMLAHNYA</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">إِذَا هُم بِٱلسَّاهِرَةِ</span></div>
-      <div class="kh-right"><span class="kartu-arti">tiba-tiba mereka berada di permukaan bumi</span></div>
-    </div>
-    <table class="kartu-tabel">
-      <tr><td>Struktur</td><td><span class="arab-istilah">إِذَا</span> kejutan beserta Frasa 2.</td></tr>
-      <tr><td>Makna Frasa</td><td>Tiba-tiba mereka sudah berada di permukaan bumi.</td></tr>
-      <tr><td>Peran Frasa Dalam Ayat</td><td>Inti ayat: kebangkitan yang datang seketika.</td></tr>
-    </table>
-  </div>
-
-  <!-- FRASA 4 -->
-  <div class="kartu">
-    <div class="kartu-head warna-frasa4" id="f-79-14-4">
-      <div class="kh-left"><span class="badge badge-frasa4">FRASA 4 · KALIMAT KAMILAH</span></div>
-      <div class="kh-center"><span class="kartu-arab-besar arab">فَإِذَا هُم بِٱلسَّاهِرَةِ</span></div>
-      <div class="kh-right"><span class="kartu-arti">maka seketika itu mereka sudah berada di permukaan bumi</span></div>
-    </div>
-    <table class="kartu-tabel">
-      <tr><td>Struktur</td><td>Fa' 'athifah <span class="arab-istilah">فَ</span> beserta Frasa 3.</td></tr>
-      <tr><td>Makna Frasa</td><td>Maka seketika itu mereka sudah berada di permukaan bumi.</td></tr>
       <tr>
         <td>Peran Frasa Dalam Ayat</td>
         <td>
           <ul class="poin-list">
-            <li>Jumlah ismiyyah yang lengkap — subyek dan predikatnya hadir. Karena itu puncak diagram diberi kotak kalimat kamilah.</li>
-            <li>Disambungkan kepada ayat 13 dengan fa' (Al-Kharrat). Ayat 15 membuka babak baru, sehingga diagram hanya ditutup dengan satu blok rujukan, ke belakang.</li>
+            <li><strong>Kaidah jar-majrur:</strong> jar-majrur tidak berdiri sendiri; ia selalu bergantung (muta'allaq) pada fi'il atau yang semakna fi'il, atau pada khabar, na't, atau hal. Bila yang digantungi tidak tampak, berarti ada kata yang dibuang.</li>
+            <li><strong>Di ayat ini:</strong> yang digantungi tidak tampak — ia bergantung pada <strong>khabar yang dibuang</strong>, ditaqdirkan <span class="arab-istilah">كَائِنُونَ</span> (Frasa 2).</li>
           </ul>
         </td>
       </tr>
     </table>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Jar-majrur muta'allaq dan unsur lain yang menerangkan fi'il telah dibahas pada Surah Al-Fatihah (1), ayat 1 — <a href="https://grammar-quran.com/001-01.html#konsep-penjelas-fiil" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/001-01.html#konsep-penjelas-fiil</a>
+    </div>
+  </div>
+  <!-- FRASA 2 -->
+  <div class="kartu">
+    <div class="kartu-head warna-frasa2" id="f-79-14-2">
+      <div class="kh-left"><span class="badge badge-frasa2">FRASA 2 · KHABAR DIBUANG — KHABAR</span></div>
+      <div class="kh-center"><span class="taqdir-kepala arab">[كَائِنُونَ]</span><span class="kartu-arab-besar arab">بِالسَّاهِرَةِ</span></div>
+      <div class="kh-right"><span class="kartu-arti">[berada] di permukaan bumi</span></div>
+    </div>
+    <table class="kartu-tabel">
+      <tr><td>Struktur</td><td>Khabar yang dibuang <span class="arab-istilah">[كَائِنُونَ]</span> dan jar-majrur yang bergantung padanya (Frasa 1).</td></tr>
+      <tr>
+        <td>Taqdir</td>
+        <td>
+          <ul class="poin-list">
+            <li>Yang dibuang: <strong>khabar</strong> bermakna keberadaan umum, ditulis <span class="arab-istilah">كَائِنُونَ</span> — jamak laki-laki, marfu', mengikuti <span class="arab-istilah">هُمْ</span>.</li>
+            <li><strong>Pendapat jumhur (i'rab praktis):</strong> jar-majrur <span class="arab-istilah">بِالسَّاهِرَةِ</span> itu sendiri disebut khabar — khabar syibh jumlah (setara kalimat), berkedudukan rafa' (Ad-Darwisy: "khabar"). Halaman ini memakai analisis ta'alluq: khabar yang sebenarnya adalah kata yang dibuang, ditaqdirkan <span class="arab-istilah">كَائِنُونَ</span>, dan jar-majrur bergantung padanya. Keduanya tidak saling meniadakan; maknanya sama.</li>
+          </ul>
+        </td>
+      </tr>
+      <tr><td>Makna Frasa</td><td>[Berada] di permukaan bumi.</td></tr>
+      <tr>
+        <td>Peran Frasa Dalam Ayat</td>
+        <td>
+          <ul class="poin-list">
+            <li>Berkedudukan <strong>rafa'</strong> sebagai khabar; berperan sebagai <strong>predikat</strong>.</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Khabar, na't, atau hal berupa jar-majrur: kata yang dibuang telah dibahas pada Surah Al-Fatihah (1), ayat 2 — <a href="https://grammar-quran.com/001-02.html#khilaf-khabar-syibh-jumlah" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/001-02.html#khilaf-khabar-syibh-jumlah</a>
+    </div>
+  </div>
+  <!-- FRASA 3 -->
+  <div class="kartu">
+    <div class="kartu-head warna-frasa3" id="f-79-14-3">
+      <div class="kh-left"><span class="badge badge-frasa3">FRASA 3 · KALIMAT KAMILAH — JAWAB SYARAT YANG DIBUANG</span></div>
+      <div class="kh-center"><span class="kartu-arab-besar arab">فَإِذَا هُم بِالسَّاهِرَةِ</span></div>
+      <div class="kh-right"><span class="kartu-arti">maka seketika itu mereka berada di permukaan bumi</span></div>
+    </div>
+    <table class="kartu-tabel">
+      <tr><td>Struktur</td><td>Fa' fashihah <span class="arab-istilah">فَ</span>, <em>idza</em> fuja'iyyah <span class="arab-istilah">إِذَا</span>, mubtada' <span class="arab-istilah">هُمْ</span>, dan khabar (Frasa 2) — bergabung serentak.</td></tr>
+      <tr><td>Makna Frasa</td><td>Maka seketika itu mereka berada di permukaan bumi.</td></tr>
+      <tr>
+        <td>Peran Frasa Dalam Ayat</td>
+        <td>
+          <ul class="poin-list">
+            <li>Jawab bagi syarat yang tersirat; tidak memiliki kedudukan i'rab (Al-Jadwal).</li>
+            <li>Kalimat nominal yang lengkap, maka puncak diagram diberi kotak; ia akibat dari hardikan di ayat 13 — hubungan makna.</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+    <div class="rujukan-recall" style="margin:2px 14px 16px;padding:9px 13px;background:#f0f7f2;border-left:3px solid #1a472a;border-radius:0 5px 5px 0;font-size:12.5px;color:#2f5540;line-height:1.55;">
+      Fa' fashihah: menyingkap syarat yang dibuang telah dibahas pada Surah Al-Ma'un (107), ayat 2 — <a href="https://grammar-quran.com/107-02.html#konsep-fa-fashihah" target="_blank" rel="noopener" style="color:#1a472a;font-weight:600;text-decoration:underline;">https://grammar-quran.com/107-02.html#konsep-fa-fashihah</a>
+    </div>
   </div>
 
   <!-- § 5 — DIAGRAM SINTAKSIS SVG -->
@@ -901,109 +968,91 @@
   </div>
 
   <div class="sub-section-header">
-    <div class="sub-judul-kalimat">Diagram Kalimat Kebangkitan</div>
+    <div class="sub-judul-kalimat">Diagram Idza Fuja'iyyah dan Khabar yang Dibuang</div>
     <div class="sub-arab-kalimat arab">فَإِذَا هُم بِٱلسَّاهِرَةِ</div>
-    <div class="sub-terjemah-kalimat">Lima morfem, empat tingkat; jumlah ismiyyah berkhabar jar-majrur, dimasuki idza kejutan, lalu disambungkan dengan fa'</div>
+    <div class="sub-terjemah-kalimat">Lima morfem dan satu taqdir, tiga tingkat; puncak berkotak dengan garis makna ke ayat 13</div>
   </div>
 
   <div class="diagram-wrapper">
-    <svg viewBox="0 0 820 720" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;max-width:820px;width:100%;height:auto;font-family:'Lato',sans-serif;">
+    <svg viewBox="0 0 820 590" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;max-width:820px;width:100%;height:auto;font-family:'Lato',sans-serif;">
+      <text x="710" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0e7490" font-weight="700" direction="rtl">فَ</text>
+      <text x="710" y="63" text-anchor="middle" font-size="13" fill="#0e7490" font-weight="700">Fa'</text>
+      <text x="710" y="81" text-anchor="middle" font-size="12" fill="#888">fashihah</text>
+      <text x="600" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0e7490" font-weight="700" direction="rtl">إِذَا</text>
+      <text x="600" y="63" text-anchor="middle" font-size="13" fill="#0e7490" font-weight="700">Idza</text>
+      <text x="600" y="81" text-anchor="middle" font-size="12" fill="#888">fuja'iyyah</text>
+      <text x="490" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0284c7" font-weight="700" direction="rtl">هُم</text>
+      <text x="490" y="63" text-anchor="middle" font-size="13" fill="#0284c7" font-weight="700">Dhamir</text>
+      <text x="490" y="81" text-anchor="middle" font-size="12" fill="#888">mubtada'</text>
+      <text x="370" y="42" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="20" fill="#9ca3af" font-style="italic" direction="rtl">[كَائِنُونَ]</text>
+      <text x="370" y="63" text-anchor="middle" font-size="13" fill="#9ca3af" font-weight="700">Khabar</text>
+      <text x="370" y="81" text-anchor="middle" font-size="12" fill="#888">dibuang</text>
+      <text x="250" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0e7490" font-weight="700" direction="rtl">بِ</text>
+      <text x="250" y="63" text-anchor="middle" font-size="13" fill="#0e7490" font-weight="700">Harf Jar</text>
+      <text x="250" y="81" text-anchor="middle" font-size="12" fill="#888">la mahall</text>
+      <text x="125" y="42" dy="-4" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#1a472a" font-weight="700" direction="rtl">السَّاهِرَةِ</text>
+      <text x="125" y="63" text-anchor="middle" font-size="13" fill="#1a472a" font-weight="700">Isim Fa'il</text>
+      <text x="125" y="81" text-anchor="middle" font-size="12" fill="#888">majrur</text>
 
-      <!-- BARIS MORFEM (RTL, 5 unsur: 730 - 565 - 400 - 240 - 80) -->
-      <text x="730" y="42" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0e7490" font-weight="700" direction="rtl">فَ</text>
-      <text x="730" y="63" text-anchor="middle" font-size="13" fill="#0e7490" font-weight="700">Fa' 'Athifah</text>
-      <text x="730" y="81" text-anchor="middle" font-size="12" fill="#888">la mahall</text>
+      <!-- TINGKAT 1 — ba' dan majrurnya → jar-majrur -->
+      <line x1="250" y1="88" x2="250" y2="108" stroke="#0e7490" stroke-width="1.2" stroke-dasharray="3,3"/>
+      <line x1="125" y1="88" x2="125" y2="108" stroke="#1a472a" stroke-width="2.2"/>
+      <line x1="125" y1="108" x2="250" y2="108" stroke="#1a472a" stroke-width="2.2"/>
+      <text x="187" y="104" text-anchor="middle" font-size="12" fill="#1a472a" font-style="italic">jar-majrur</text>
+      <polygon points="181,108 193,108 187,119" fill="#1a472a"/>
+      <line x1="187" y1="108" x2="187" y2="136" stroke="#1a472a" stroke-width="2.2"/>
+      <text x="187" y="156" text-anchor="middle" font-size="13" fill="#1a472a" font-style="italic">Jar-Majrur  >  Muta'allaq bil-Khabar</text>
+      <text x="187" y="178" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="15" fill="#1a472a" font-weight="700" direction="rtl">بِالسَّاهِرَةِ</text>
+      <text x="187" y="196" text-anchor="middle" font-size="12" fill="#555">di permukaan bumi</text>
 
-      <text x="565" y="42" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0e7490" font-weight="700" direction="rtl">إِذَا</text>
-      <text x="565" y="63" text-anchor="middle" font-size="13" fill="#0e7490" font-weight="700">Idza Fuja'iyyah</text>
-      <text x="565" y="81" text-anchor="middle" font-size="12" fill="#888">la mahall</text>
+      <!-- TINGKAT 2 — khabar yang dibuang dan jar-majrur -->
+      <line x1="370" y1="88" x2="370" y2="224" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="187" y1="202" x2="187" y2="224" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <line x1="187" y1="224" x2="370" y2="224" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <text x="278" y="220" text-anchor="middle" font-size="12" fill="#5b21b6" font-style="italic">khabar</text>
+      <polygon points="272,224 284,224 278,235" fill="#5b21b6"/>
+      <line x1="278" y1="224" x2="278" y2="252" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <text x="278" y="272" text-anchor="middle" font-size="13" fill="#5b21b6" font-style="italic">Khabar Dibuang  >  Khabar</text>
+      <text x="278" y="294" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="15" fill="#5b21b6" font-weight="700" direction="rtl">[كَائِنُونَ]</text>
+      <text x="278" y="312" text-anchor="middle" font-size="12" fill="#555">[berada] di permukaan bumi</text>
 
-      <text x="400" y="42" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0284c7" font-weight="700" direction="rtl">هُم</text>
-      <text x="400" y="63" text-anchor="middle" font-size="13" fill="#0284c7" font-weight="700">Dhamir</text>
-      <text x="400" y="81" text-anchor="middle" font-size="12" fill="#888">mubtada'</text>
+      <!-- TINGKAT 3 — fa', idza, mubtada', dan khabar serentak: puncak berkotak -->
+      <line x1="710" y1="88" x2="710" y2="340" stroke="#0e7490" stroke-width="1.2" stroke-dasharray="3,3"/>
+      <line x1="600" y1="88" x2="600" y2="340" stroke="#0e7490" stroke-width="1.2" stroke-dasharray="3,3"/>
+      <line x1="490" y1="88" x2="490" y2="340" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <line x1="278" y1="318" x2="278" y2="340" stroke="#92400e" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <line x1="278" y1="340" x2="710" y2="340" stroke="#92400e" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <text x="385" y="336" text-anchor="middle" font-size="12" fill="#92400e" font-style="italic">fa', idza, mubtada', khabar</text>
+      <polygon points="539,340 551,340 545,351" fill="#92400e"/>
+      <line x1="545" y1="340" x2="545" y2="368" stroke="#92400e" stroke-width="1.8" stroke-dasharray="5,3"/>
+      <rect x="335" y="368" width="420" height="84" rx="6" fill="#f0f7f2" stroke="#1a472a" stroke-width="1.5"/>
+      <text x="545" y="390" text-anchor="middle" font-size="10" fill="#92400e" font-weight="700" letter-spacing="1">JUMLAH ISMIYYAH  >  JAWAB SYARAT YANG DIBUANG</text>
+      <text x="545" y="416" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="17" fill="#1a472a" font-weight="700" direction="rtl">فَإِذَا هُم بِٱلسَّاهِرَةِ</text>
+      <text x="545" y="438" text-anchor="middle" font-size="11" fill="#555">maka seketika itu mereka berada di permukaan bumi</text>
 
-      <text x="240" y="42" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#0e7490" font-weight="700" direction="rtl">بِـ</text>
-      <text x="240" y="63" text-anchor="middle" font-size="13" fill="#0e7490" font-weight="700">Harf Jar</text>
-      <text x="240" y="81" text-anchor="middle" font-size="12" fill="#888">ba' zharfiyyah</text>
-
-      <text x="80" y="42" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="22" fill="#1a472a" font-weight="700" direction="rtl">ٱلسَّاهِرَةِ</text>
-      <text x="80" y="63" text-anchor="middle" font-size="13" fill="#1a472a" font-weight="700">Isim Fa'il</text>
-      <text x="80" y="81" text-anchor="middle" font-size="12" fill="#888">majrur</text>
-
-      <!-- GARIS TURUN DARI BARIS MORFEM -->
-      <line x1="730" y1="88" x2="730" y2="436" stroke="#0e7490" stroke-width="1.2" stroke-dasharray="3,3"/>
-      <line x1="565" y1="88" x2="565" y2="328" stroke="#0e7490" stroke-width="1.2" stroke-dasharray="3,3"/>
-      <line x1="400" y1="88" x2="400" y2="218" stroke="#0284c7" stroke-width="2.2"/>
-      <line x1="240" y1="88" x2="240" y2="108" stroke="#0e7490" stroke-width="1.2" stroke-dasharray="3,3"/>
-      <line x1="80" y1="88" x2="80" y2="108" stroke="#1a472a" stroke-width="2.2"/>
-
-      <!-- TINGKAT PERTAMA — JAR-MAJRUR -->
-      <line x1="80" y1="108" x2="240" y2="108" stroke="#1a472a" stroke-width="2.2"/>
-      <text x="160" y="104" text-anchor="middle" font-size="12" fill="#1a472a" font-style="italic">jar-majrur</text>
-      <polygon points="154,108 166,108 160,119" fill="#1a472a"/>
-      <line x1="160" y1="108" x2="160" y2="136" stroke="#1a472a" stroke-width="2.2"/>
-      <text x="160" y="156" text-anchor="middle" font-size="13" fill="#1a472a" font-style="italic">Jar-Majrur  >  Khabar</text>
-      <text x="160" y="178" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="15" fill="#1a472a" font-weight="700" direction="rtl">بِٱلسَّاهِرَةِ</text>
-      <text x="160" y="196" text-anchor="middle" font-size="12" fill="#555">di permukaan bumi</text>
-
-      <!-- TINGKAT KEDUA — MUBTADA' DAN KHABAR -->
-      <line x1="160" y1="202" x2="160" y2="218" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <line x1="160" y1="218" x2="400" y2="218" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <text x="280" y="214" text-anchor="middle" font-size="12" fill="#5b21b6" font-style="italic">mubtada' + khabar</text>
-      <polygon points="274,218 286,218 280,229" fill="#5b21b6"/>
-      <line x1="280" y1="218" x2="280" y2="246" stroke="#5b21b6" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <text x="280" y="266" text-anchor="middle" font-size="13" fill="#5b21b6" font-style="italic">Jumlah Ismiyyah  >  Isi Kejutan</text>
-      <text x="280" y="288" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="14" fill="#5b21b6" font-weight="700" direction="rtl">هُم بِٱلسَّاهِرَةِ</text>
-      <text x="280" y="306" text-anchor="middle" font-size="12" fill="#555">mereka berada di permukaan bumi</text>
-
-      <!-- TINGKAT KETIGA — IDZA FUJA'IYYAH -->
-      <line x1="280" y1="312" x2="280" y2="328" stroke="#92400e" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <line x1="280" y1="328" x2="565" y2="328" stroke="#92400e" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <text x="422" y="324" text-anchor="middle" font-size="12" fill="#92400e" font-style="italic">idza kejutan + jumlah</text>
-      <polygon points="416,328 428,328 422,339" fill="#92400e"/>
-      <line x1="422" y1="328" x2="422" y2="356" stroke="#92400e" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <text x="422" y="376" text-anchor="middle" font-size="13" fill="#92400e" font-style="italic">Idza Fuja'iyyah  >  Peristiwa Seketika</text>
-      <text x="422" y="398" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="13" fill="#92400e" font-weight="700" direction="rtl">إِذَا هُم بِٱلسَّاهِرَةِ</text>
-      <text x="422" y="416" text-anchor="middle" font-size="12" fill="#555">tiba-tiba mereka berada di permukaan bumi</text>
-
-      <!-- TINGKAT KEEMPAT — KALIMAT KAMILAH -->
-      <line x1="422" y1="422" x2="422" y2="436" stroke="#1e3a8a" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <line x1="422" y1="436" x2="730" y2="436" stroke="#1e3a8a" stroke-width="1.8" stroke-dasharray="5,3"/>
-      <text x="576" y="432" text-anchor="middle" font-size="12" fill="#1e3a8a" font-style="italic">fa' 'athifah + jumlah</text>
-      <polygon points="570,436 582,436 576,447" fill="#1e3a8a"/>
-      <line x1="576" y1="436" x2="576" y2="464" stroke="#1e3a8a" stroke-width="1.8" stroke-dasharray="5,3"/>
-
-      <rect x="346" y="464" width="460" height="84" rx="6" fill="#f0f7f2" stroke="#1a472a" stroke-width="1.5"/>
-      <text x="576" y="486" text-anchor="middle" font-size="10" fill="#1e3a8a" font-weight="700" letter-spacing="1">JUMLAH ISMIYYAH  >  KALIMAT KAMILAH</text>
-      <text x="576" y="512" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="15" fill="#1a472a" font-weight="700" direction="rtl">فَإِذَا هُم بِٱلسَّاهِرَةِ</text>
-      <text x="576" y="532" text-anchor="middle" font-size="11" fill="#555">maka seketika itu mereka sudah berada di permukaan bumi</text>
-
-      <!-- RUJUKAN — MUNDUR KE AYAT 13 (KANAN, I'RAB); AYAT 15 MEMBUKA BABAK BARU -->
-      <line x1="576" y1="548" x2="576" y2="584" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4,3"/>
-      <line x1="576" y1="584" x2="680" y2="584" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4,3"/>
-      <polygon points="674,584 686,584 680,595" fill="#9ca3af"/>
-
-      <text x="680" y="624" text-anchor="middle" font-size="11" fill="#6b7280">Disambungkan dengan fa' kepada</text>
-      <text x="680" y="640" text-anchor="middle" font-size="11" fill="#6b7280">satu hardikan di ayat 13 —</text>
-      <text x="680" y="656" text-anchor="middle" font-size="11" fill="#6b7280">penutup babak hari kiamat</text>
-      <text x="680" y="686" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="17" fill="#888" font-weight="700" direction="rtl">فَإِنَّمَا هِىَ زَجْرَةٌ وَٰحِدَةٌ</text>
-      <text x="680" y="708" text-anchor="middle" font-size="11" fill="#aaa">sesungguhnya itu hanya satu kali hardikan</text>
+      <!-- HUBUNGAN MAKNA — akibat hardikan di ayat 13 -->
+      <line x1="545" y1="452" x2="545" y2="474" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="1,4"/>
+      <circle cx="545" cy="478" r="4" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+      <text x="545" y="506" text-anchor="middle" font-size="11" fill="#6b7280" font-style="italic">Hubungan makna — akibat dari hardikan</text>
+      <text x="545" y="522" text-anchor="middle" font-size="11" fill="#6b7280" font-style="italic">di ayat 13</text>
+      <text x="545" y="550" text-anchor="middle" font-family="'Scheherazade New',serif" font-size="17" fill="#888" font-weight="700" direction="rtl">زَجْرَةٌ وَٰحِدَةٌ</text>
+      <text x="545" y="572" text-anchor="middle" font-size="11" fill="#aaa">sekali hardikan (79:13)</text>
 
     </svg>
     <div class="diagram-legenda">
       <span class="legenda-label">Keterangan Garis</span>
       <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:2.2px solid #1a472a;"></span> Tingkat pertama — jar-majrur</span>
-      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.8px dashed #5b21b6;"></span> Tingkat kedua — mubtada' dan khabar</span>
-      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.8px dashed #92400e;"></span> Tingkat ketiga — idza fuja'iyyah</span>
-      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.8px dashed #1e3a8a;"></span> Kalimat utuh ayat</span>
+      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.8px dashed #5b21b6;"></span> Tingkat kedua — khabar</span>
+      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.8px dashed #92400e;"></span> Puncak — kalimat utuh</span>
       <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.2px dashed #0e7490;"></span> Garis turun huruf</span>
-      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.5px dashed #9ca3af;"></span> Rujukan i'rab ke ayat lain</span>
+      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.5px dashed #9ca3af;"></span> Garis turun unsur yang dibuang (taqdir)</span>
+      <span class="legenda-item"><span style="display:inline-block;width:22px;height:0;border-top:1.5px dotted #9ca3af;"></span> Hubungan makna dengan ayat lain (bukan i'rab)</span>
     </div>
-    <div class="hubungan-ayat-box">
-      <div class="hubungan-ayat-judul">Hubungan dengan Ayat Sebelumnya / Berikutnya</div>
+    <div class="hubungan-ayat-box" id="hubungan-naziat-ayat-14">
+      <div class="hubungan-ayat-judul">Hubungan dengan Ayat Sebelumnya dan Berikutnya</div>
       <div class="hubungan-ayat-isi">
-        <p><strong>Ke belakang:</strong> ayat ini disambungkan dengan fa' kepada ayat 13, <span class="arab-istilah">فَإِنَّمَا هِىَ زَجْرَةٌ وَٰحِدَةٌ</span>. Satu hardikan, lalu seketika itu mereka sudah berada di permukaan bumi — fa' dan <em>idza</em> kejutan bersama-sama menggambarkan tidak adanya jeda.</p>
-        <p><strong>Ke depan:</strong> ayat 15 membuka babak baru, kisah Musa 'alaihissalam dan Fir'aun. Ayat ini tidak memiliki keterkaitan i'rab dengannya, sehingga diagram tidak diberi blok rujukan ke depan.</p>
+        <p><strong>Ke belakang:</strong> akibat dari sekali hardikan di ayat 13; bersamanya menjawab ucapan di ayat 10–12.</p>
+        <p><strong>Ke depan:</strong> bagian baru dibuka dengan kisah Musa: <span class="arab-istilah">هَلْ أَتَىٰكَ حَدِيثُ مُوسَىٰٓ</span>.</p>
       </div>
     </div>
   </div>
@@ -1018,34 +1067,22 @@
     <table class="kartu-tabel">
       <tr>
         <td>Posisi Ayat</td>
-        <td>Ayat keempat belas dari 46 ayat, dan ayat terakhir babak hari kiamat (ayat 6 sampai 14).</td>
+        <td>
+          Ayat keempat belas dari 46 ayat; penutup bagian kedua surah (ayat 6–14).
+        </td>
       </tr>
       <tr>
         <td>Hubungan dengan Ayat Sebelumnya</td>
-        <td>Disambungkan dengan fa' kepada ayat 13: hasil satu hardikan itu.</td>
-      </tr>
-      <tr>
-        <td>Hubungan dengan Ayat Berikutnya</td>
-        <td>Tidak ada keterkaitan i'rab — ayat 15 membuka kisah Musa 'alaihissalam dan Fir'aun.</td>
+        <td>
+          Akibat dari hardikan yang disebut di ayat 13.
+        </td>
       </tr>
       <tr>
         <td>Peran dalam Struktur Surah</td>
         <td>
           <ul class="poin-list">
-            <li>Menutup babak hari kiamat dengan jawaban yang tuntas: yang mereka anggap mustahil terjadi seketika.</li>
+            <li>Menutup jawaban bagi orang yang mengingkari kebangkitan: dari perut bumi ke permukaannya, seketika.</li>
           </ul>
-          <div class="konsep-box" id="konsep-rekap-babak-kiamat">
-            <div class="konsep-label">Rekap Babak Hari Kiamat (Ayat 6 sampai 14)</div>
-            <div class="konsep-isi">
-              <p>Babak ini tersusun dari tiga bagian yang saling menjawab:</p>
-              <ul class="poin-list">
-                <li><strong>Gambaran hari kiamat (ayat 6 sampai 9).</strong> Guncangan pertama dan guncangan berikutnya; hati yang berdebar dan pandangan yang tertunduk.</li>
-                <li><strong>Ucapan para pengingkar (ayat 10 sampai 12).</strong> Dua pertanyaan pengingkaran — dengan hamzah tanya yang diulang — lalu ejekan: pengembalian yang merugikan.</li>
-                <li><strong>Jawaban Allah (ayat 13 dan 14).</strong> Cukup satu hardikan, lalu seketika mereka sudah berada di permukaan bumi.</li>
-              </ul>
-              <p>Beberapa pasangan kata menjahit ketiga bagian itu: <span class="arab-istilah">كَرَّةٌ</span> (satu kali kembali, ejekan mereka) dijawab <span class="arab-istilah">زَجْرَةٌ</span> (satu kali hardikan); keheranan mereka terhadap tulang yang lapuk dijawab dengan <em>idza</em> kejutan — bukan proses panjang, melainkan seketika.</p>
-            </div>
-          </div>
         </td>
       </tr>
     </table>
@@ -1060,22 +1097,22 @@
   <div class="tadabur-box">
     <div class="tadabur-head">
       <span class="badge-tadabur">RENUNGAN ①</span>
-      <span class="tadabur-judul">Tidak Ada Jeda</span>
+      <span class="tadabur-judul">Dari Lalai Menjadi Terjaga</span>
     </div>
     <div class="tadabur-isi">
-      <p>Fa' berarti <em>lalu, segera</em>; <em>idza</em> kejutan berarti <em>tiba-tiba</em>. Dua kata kecil ini bersama-sama menghapus jarak antara hardikan dan kebangkitan.</p>
-      <p>Manusia membayangkan kebangkitan sebagai proses yang lama: tulang dikumpulkan, daging tumbuh, ruh dikembalikan. Al-Qur'an menggambarkannya dari sisi kekuasaan Allah: satu seruan, dan seketika semua sudah berdiri.</p>
+      <p>Bumi disebut <em>as-sahirah</em>, tempat makhluk tidur dan terjaga (Al-Farra', dinukil Al-Qurthubi).</p>
+      <p>Pelajaran bagi kita: di atas bumi ini kita sering tidur dan lalai; pada hari itu di atasnya pula semua terjaga. Bangunlah untuk shalat sebelum dibangunkan oleh sangkakala.</p>
     </div>
   </div>
 
   <div class="tadabur-box">
     <div class="tadabur-head">
       <span class="badge-tadabur">RENUNGAN ②</span>
-      <span class="tadabur-judul">Bumi yang Sama, Keadaan yang Berbeda</span>
+      <span class="tadabur-judul">Berdiri Menunggu Keputusan</span>
     </div>
     <div class="tadabur-isi">
-      <p>Al-Farra' menjelaskan bahwa bumi disebut <em>as-sahirah</em> karena di atasnya makhluk tidur dan terjaga. Di permukaan bumi itulah manusia hidup lalai, dan di permukaan bumi pula mereka kelak berdiri menunggu keputusan.</p>
-      <p>As-Sa'di: mereka seluruhnya di atas permukaan bumi, menunggu apa yang akan diputuskan Allah atas mereka. Tanah tempat kita berpijak hari ini adalah saksi tempat kita kelak berdiri.</p>
+      <p>As-Sa'di: mereka seluruhnya berada di permukaan bumi, menunggu apa yang akan Allah putuskan.</p>
+      <p>Pelajaran bagi kita: hisablah diri setiap malam; orang yang terbiasa menghitung amalnya akan lebih ringan ketika dihitung.</p>
     </div>
   </div>
 
@@ -1084,9 +1121,9 @@
 </div>
 
 <footer>
-  <p style="max-width:680px;margin:0 auto 10px;line-height:1.7;color:rgba(255,255,255,.55);">Web ini dibangun mulai dari Surah 1 (Al-Fatihah), kemudian Surah 114 (An-Naas), naik ke Surah 113 (Al-Falaq), dan seterusnya menuju Surah Al-Baqarah. Penjelasan kaidah tata bahasa diuraikan secara lengkap pada analisis surat-surat yang dibahas di awal. Sebuah kaidah nahwu yang telah dijelaskan pada analisis awal tidak diuraikan ulang secara terperinci bila ditemukan pada surat berikutnya.</p>
-  <p style="max-width:680px;margin:0 auto 14px;line-height:1.7;color:rgba(255,255,255,.55);">Analisis tata bahasa pada web ini tentu tidak sempurna. Jika Anda menemukan kesalahan atau ketidak-akuratan, mohon beritahukan kepada kami melalui email: <a href="mailto:ythowloves@gmail.com">ythowloves@gmail.com</a>.</p>
-  <p>grammar-quran.com &middot; Analisis Gramatikal Al-Qur'an &middot; <a href="index.html">Beranda</a></p>
+  <p style="max-width:680px;margin:0 auto 10px;line-height:1.7;color:rgba(255,255,255,.55);">Web ini dibangun mulai dari Surah 1 (Al-Fatihah), kemudian Surah 114 (An-Naas), naik ke Surah 113 (Al-Falaq), dan seterusnya menuju Surah Al-Baqarah.</p>
+  <p style="max-width:680px;margin:0 auto 10px;line-height:1.7;color:rgba(255,255,255,.55);">Penjelasan kaidah gramatikal diuraikan bertahap dari ayat yang dibangun di awal. Kaidah gramatikal yang telah dijelaskan pada analisis awal tidak diuraikan ulang bila ditemukan pada ayat atau surat berikutnya.</p>
+  <p style="max-width:680px;margin:0 auto 10px;line-height:1.7;color:rgba(255,255,255,.55);">Analisis yang dibangun pada web ini tentu tidak sempurna. Jika Anda menemukan kesalahan atau ketidak-akuratan, mohon beritahukan kepada kami melalui email: <a href="mailto:ythowloves@gmail.com">ythowloves@gmail.com</a>.</p>
   <!-- V18-0F ③ — atribusi nash Tanzil, COPY LITERAL; tautan wajib hidup -->
   <p style="margin-top:8px;font-size:11px;color:rgba(255,255,255,.45);">Teks Al-Qur'an: Tanzil Quran Text (Uthmani, v1.1) &copy; Tanzil Project &middot; CC BY 3.0 &middot; <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a></p>
 </footer>
@@ -1179,7 +1216,14 @@
     }
     function cariSurahTetanggaSemua(nomor, arah) {
       if (typeof SURAH_DATA === 'undefined') return null;
-      return SURAH_DATA.find(s => s.nomor === nomor + arah) || null;
+      // V18-4A — navigasi antarsurah (ralat Iwoth 1 Nov 2026):
+      //   tombol kiri ayat 1          → ayat terakhir surah nomor−1
+      //   tombol kanan ayat terakhir  → ayat 1 surah nomor+1
+      // Pengecualian: 001-01 kiri tidak ada · 001-07 kanan → 114-01 · 114-06 kanan → 001-01.
+      let tujuan = nomor + arah;
+      if (nomor === 1) tujuan = (arah === 1) ? 114 : 0;
+      if (nomor === 114 && arah === 1) tujuan = 1;
+      return SURAH_DATA.find(s => s.nomor === tujuan) || null;
     }
 
     let prevTarget = null, nextTarget = null;
