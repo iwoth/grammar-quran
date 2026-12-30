@@ -354,7 +354,7 @@ const SURAH_DATA = [
     jumlahAyat: 9,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Surah ke-104 · 9 ayat · dua unit: ayat 1–3 deskripsi pelaku + ayat 4–9 deskripsi azab al-Ḥuṭamah · kesepadanan wazan فُعَلَة (هُمَزَة · لُمَزَة · الْحُطَمَة)"
+    keterangan: "Surah ke-104 · 9 ayat · ancaman bagi setiap pengumpat dan pencela, yang mengumpulkan harta dan menyangka hartanya mengekalkannya (1–3) + bantahannya: dia akan dilemparkan ke dalam Al-Huthamah (4) + gambaran Al-Huthamah: api Allah yang naik sampai ke hati dan ditutup rapat dengan tiang-tiang yang panjang (5–9) · konsep: isim yang selalu mudhaf, wazan fu'alah, masdar mu'awwal, anna menempati dua maf'ul, kalla, lam jawab qasam dan nun taukid, wa ma adraka, idhafah kepada Allah, ibdal ta' ifti'al"
   },
   {
     nomor: 105,
