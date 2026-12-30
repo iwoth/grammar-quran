@@ -1067,6 +1067,13 @@
     } else {
       const prevS = cariSurahTetanggaSemua(surah.nomor, -1);
       if (prevS) prevTarget = { href: fileAyat(prevS.nomor, prevS.jumlahAyat), label: '← ' + prevS.namaLatin + ' ' + prevS.jumlahAyat, edge: true };
+      else {
+        // Ketetapan Iwoth 30 Des 2026 (M334): surah sebelumnya belum dibangun → tombol kiri tetap
+        // menunjuk ayat terakhirnya memakai tautan statis di header ("page not found" dibiarkan).
+        const statis = document.getElementById('hdr-prev');
+        const hrefStatis = statis ? (statis.getAttribute('href') || '') : '';
+        if (/^\d{3}-\d{2,3}\.html$/.test(hrefStatis)) prevTarget = { href: hrefStatis, label: statis.textContent.trim(), edge: true };
+      }
     }
     if (ayatSaat < totalAyat) {
       nextTarget = { href: fileAyat(surah.nomor, ayatSaat + 1), label: 'Ayat ' + (ayatSaat + 1) + ' →', edge: false };
