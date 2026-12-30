@@ -68,7 +68,7 @@ const SURAH_DATA = [
     jumlahAyat: 40,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Berita besar yang mereka perselisihkan: hari kebangkitan. Sembilan bukti kekuasaan Allah dalam penciptaan, hari keputusan, neraka bagi yang melampaui batas, kemenangan bagi yang bertakwa, dan hari ketika ruh dan para malaikat berdiri bershaf. Dibuka dengan pertanyaan, ditutup dengan orang kafir yang berangan-angan menjadi tanah."
+    keterangan: "Surah ke-78 · 40 ayat · pertanyaan tentang berita besar yang mereka perselisihkan, hari kebangkitan, lalu ancaman yang diulang (1–5) + bukti kekuasaan Allah dalam penciptaan: bumi, gunung, pasangan, tidur, malam, siang, langit, matahari, hujan, dan tumbuhan (6–16) + hari keputusan: sangkakala, langit terbuka, gunung dijalankan, lalu Jahannam bagi orang yang melampaui batas dan sebabnya (17–30) + kemenangan orang yang bertakwa: kebun, anggur, pasangan, gelas yang penuh, dan pemberian yang mencukupi (31–36) + keagungan Rabb pada hari itu, ajakan kembali, dan penyesalan orang kafir (37–40) · konsep: ma istifham yang alifnya dibuang, hamzah taqrir, ja'ala dengan satu atau dua maf'ul bih, tasybih baligh, lam ta'lil, yauma yang mudhaf kepada kalimat, kana bermakna menjadi, kana dan fi'il mudhari' untuk kebiasaan, istitsna' tam dan mufarragh, maf'ul muthlaq, masdar sebagai na't, isytighal, khabar inna yang wajib didahulukan, ghairu munsharif, badal lintas ayat, fa' fashihah, man syarthiyyah, i'lal ittakhadza, layta dan nun wiqayah"
   },
   {
     nomor: 79,
@@ -79,7 +79,7 @@ const SURAH_DATA = [
     jumlahAyat: 46,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Sumpah demi para malaikat pencabut nyawa, guncangan hari kiamat, kisah Musa dan Fir'aun, hujjah penciptaan langit dan bumi, serta dua golongan pada hari malapetaka terbesar. Dibuka dengan pencabutan nyawa, ditutup dengan dunia yang terasa hanya sepetang atau sedhuha."
+    keterangan: "Surah ke-79 · 46 ayat · lima sumpah dengan para malaikat (1–5) + dua tiupan, hati yang berdebar, dan ejekan para pengingkar kebangkitan (6–14) + kisah Musa dan Fir'aun: panggilan di lembah suci, ajakan yang lembut, dan hukuman bagi yang sombong (15–26) + penciptaan langit dan bumi sebagai bukti kebangkitan (27–33) + malapetaka terbesar dan dua golongan: neraka bagi yang melampaui batas, surga bagi yang takut kepada Rabb-nya (34–41) + pertanyaan tentang waktu kiamat dan singkatnya dunia (42–46) · konsep: wawu qasam dan jawab yang dibuang, isim fa'il yang beramal, maf'ul muthlaq, kalimat hal, masdar marrah, idza fuja'iyyah, hal laka ila, am muttashilah, tamyiz, isytighal, maf'ul li-ajlih, amma tafshiliyyah, khabar inna berupa kalimat, masdar mimi, ma istifham yang alifnya dibuang, innama, ka'anna"
   },
   {
     nomor: 80,
