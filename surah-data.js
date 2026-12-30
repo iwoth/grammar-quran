@@ -32,7 +32,7 @@ const SURAH_DATA = [
     jumlahAyat: 7,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Surah pertama dan pembuka Al-Qur'an"
+    keterangan: "Surah ke-1 · 7 ayat · pembukaan dengan nama Allah, pujian bagi Rabb semesta alam, dan pengagungan-Nya (1–4) + pernyataan hanya menyembah dan hanya memohon pertolongan kepada-Nya (5) + doa memohon jalan yang lurus, jalan orang-orang yang diberi nikmat (6–7) · konsep: taqdir basmalah, unsur penjelas fi'il, khabar syibh jumlah, na't lintas ayat, isim fa'il, maf'ul bih didahulukan, wawu dan huruf 'athaf, amr naqish, fi'il dua maf'ul, badal, isim maushul"
   },
   {
     nomor: 113,
@@ -43,7 +43,7 @@ const SURAH_DATA = [
     jumlahAyat: 5,
     jenis: "Madaniyah",
     status: "tersedia",
-    keterangan: "Surah ke-113, salah satu Al-Mu'awwidzatain"
+    keterangan: "Surah ke-113 · 5 ayat · perintah berlindung kepada Rabb waktu subuh (1) + dari kejahatan makhluk secara umum (2) + lalu tiga yang khusus: malam yang gelap, para peniup buhul, dan pendengki (3–5) · konsep: fa'al bermakna maf'ul, yang khusus sesudah yang umum, kaidah idza, idza zharaf murni, jar-majrur yang bergantung pada syibh fi'il"
   },
   {
     nomor: 114,
@@ -54,7 +54,7 @@ const SURAH_DATA = [
     jumlahAyat: 6,
     jenis: "Madaniyah",
     status: "tersedia",
-    keterangan: "Surah terakhir Al-Qur'an, salah satu Al-Mu'awwidzatain"
+    keterangan: "Surah ke-114 · 6 ayat · perintah berlindung kepada Rabb, Raja, dan Ilah manusia (1–3) + dari kejahatan setan pembisik yang bersembunyi (4–5) + dari golongan jin dan manusia (6) · konsep: pembentukan amr, maqul al-qaul, maalik dan malik, shighah mubalaghah fa''al, jamak taksir, muta'allaq jar-majrur"
   },
 
   // ── JUZ AMMA (78–112) — STATUS RENCANA ────────────────────
@@ -365,7 +365,7 @@ const SURAH_DATA = [
     jumlahAyat: 5,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Surah ke-105, kisah pasukan gajah Abrahah — 5 ayat, struktur naratif lengkap"
+    keterangan: "Surah ke-105 · 5 ayat · pertanyaan yang menetapkan: bagaimana Rabb bertindak terhadap pasukan bergajah (1) + rinciannya: tipu daya mereka disia-siakan, burung yang berbondong-bondong dikirimkan dan melempari mereka dengan batu dari tanah yang dibakar, lalu mereka menjadi seperti daun tanaman yang dimakan (2–5) · konsep: istifham taqriri, ta'liq oleh kaifa, ja'ala dua maf'ul, 'athaf madhi kepada mudhari' sesudah lam, isim kolektif, muntaha al-jumu', kaf tasybih"
   },
   {
     nomor: 106,
@@ -376,7 +376,7 @@ const SURAH_DATA = [
     jumlahAyat: 4,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Surah ke-106 — nikmat perjalanan dagang yang aman, dan perintah menyembah Rabb Ka'bah"
+    keterangan: "Surah ke-106 · 4 ayat · kebiasaan orang-orang Quraisy bepergian pada musim dingin dan musim panas (1–2) + perintah menyembah Rabb Ka'bah (3) + yang memberi mereka makan dari kelaparan dan mengamankan mereka dari ketakutan (4) · konsep: muta'allaq lam di awal surah, isim ghairu munsharif, tashghir, masdar beramal, fa' fashihah, lam amr, dua makna amana"
   },
   {
     nomor: 107,
@@ -387,7 +387,7 @@ const SURAH_DATA = [
     jumlahAyat: 7,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Surah ke-107 — pendusta hari pembalasan dan orang shalat yang lalai"
+    keterangan: "Surah ke-107 · 7 ayat · orang yang mendustakan hari pembalasan: menghardik anak yatim dan tidak mendorong memberi makan orang miskin (1–3) + ancaman bagi orang yang lalai dari shalatnya, berbuat riya', dan enggan memberikan barang yang berguna (4–7) · konsep: a-ra'aita, istifham tanpa jawaban, fa' fashihah, isim isyarah dzalika, fi'il mudha'af, isim masdar, mubtada' nakirah bermakna doa"
   },
   {
     nomor: 108,
@@ -398,7 +398,7 @@ const SURAH_DATA = [
     jumlahAyat: 3,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Surah ke-108, surah terpendek Al-Qur'an — karunia, kewajiban, dan vonis"
+    keterangan: "Surah ke-108 · 3 ayat · pemberian Al-Kautsar kepada Rasulullah ﷺ (1) + perintah shalat dan menyembelih untuk Rabb (2) + pembencinyalah yang terputus (3) · konsep: inna dengan dhamir na, fa' 'athaf bermakna sebab, amr naqish, dhamir di antara isim inna dan khabarnya, sifat wazan af'al"
   },
   {
     nomor: 109,
@@ -409,7 +409,7 @@ const SURAH_DATA = [
     jumlahAyat: 6,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Surah ke-109, deklarasi bara'ah (berlepas diri) dari syirik"
+    keterangan: "Surah ke-109 · 6 ayat · seruan kepada orang-orang kafir (1) + berlepas diri dari sembahan mereka, diulang untuk menegaskan (2–5) + bagi kalian agama kalian, dan bagiku agamaku (6) · konsep: nida' dengan ayyuha, la nafiyah di depan mudhari' dan di depan kalimat nominal, isim fa'il beramal, pengulangan kalimat, khabar didahulukan untuk pengkhususan, ya' mutakallim yang dibuang"
   },
   {
     nomor: 110,
@@ -420,7 +420,7 @@ const SURAH_DATA = [
     jumlahAyat: 3,
     jenis: "Madaniyah",
     status: "tersedia",
-    keterangan: "Surah ke-110, isyarat selesainya tugas Nabi ﷺ"
+    keterangan: "Surah ke-110 · 3 ayat · datangnya pertolongan Allah, kemenangan, dan manusia yang masuk Islam berbondong-bondong (1–2) + perintah bertasbih, memuji Rabb, dan memohon ampun kepada-Nya (3) · konsep: idza syarthiyyah, idhafah masdar, hal mufrad dan hal jumlah, hal dari isim jamid, al-af'al al-khamsah, jenis fa', inna untuk ta'lil, kana pada sifat Allah"
   },
   {
     nomor: 111,
@@ -431,7 +431,7 @@ const SURAH_DATA = [
     jumlahAyat: 5,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Surah ke-111, tentang Abu Lahab musuh Islam"
+    keterangan: "Surah ke-111 · 5 ayat · kebinasaan Abu Lahab; harta dan usahanya tidak berguna baginya (1–2) + ancaman api yang bergejolak baginya (3) + istrinya, pembawa kayu bakar, dengan tali sabut di lehernya (4–5) · konsep: fi'il madhi bermakna doa, ta' ta'nits, mutsanna yang diidhafahkan, asma' khamsah, huruf istiqbal, nashab untuk celaan, jumlah mu'taridhah, khabar yang wajib didahulukan"
   },
   {
     nomor: 112,
@@ -442,7 +442,7 @@ const SURAH_DATA = [
     jumlahAyat: 4,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Surah ke-112, setara sepertiga Al-Qur'an"
+    keterangan: "Surah ke-112 · 4 ayat · keesaan Allah, tempat bergantung segala sesuatu (1–2) + Dia tidak beranak dan tidak diperanakkan (3) + tidak ada seorang pun yang setara dengan-Nya (4) · konsep: dhamir sya'n, satu mubtada' dengan beberapa khabar, mubtada' dan khabar ma'rifah untuk pembatasan, huruf penjazm, lam nafy-jazm-qalb, kana naqish, khabar kana didahulukan"
   }
 
 ];
