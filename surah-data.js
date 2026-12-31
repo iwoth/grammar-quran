@@ -60,6 +60,17 @@ const SURAH_DATA = [
   // ── JUZ AMMA (78–112) — STATUS RENCANA ────────────────────
 
   {
+    nomor: 77,
+    nomorStr: "077",
+    namaLatin: "Al-Mursalat",
+    namaArab: "المرسلات",
+    arti: "Yang Diutus",
+    jumlahAyat: 50,
+    jenis: "Makkiyah",
+    status: "rencana",
+    keterangan: "",
+  },
+  {
     nomor: 78,
     nomorStr: "078",
     namaLatin: "An-Naba'",
@@ -266,7 +277,7 @@ const SURAH_DATA = [
     jumlahAyat: 19,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Surah ke-96 · 19 ayat · wahyu pertama: perintah membaca dengan nama Rabb Pencipta dan Pengajar (1–5) + manusia melampaui batas karena merasa cukup (6–8) + orang yang melarang hamba shalat: tiga pertanyaan a-ra'aita dan teguran bahwa Allah melihat (9–14) + ancaman dan perintah sujud (15–19) · konsep: ragam makna ba', maf'ul yang dibuang, badal fi'il, isim tafdhil dengan al, maf'ul li-ajlih, fa'il dan maf'ul satu orang pada fi'il qalbi, in syarthiyyah dan jawab yang dibuang, aw, badal nakirah dari ma'rifah, la nahiyah"
+    keterangan: "Surah ke-96 · 19 ayat · wahyu pertama: perintah membaca dengan nama Rabb Pencipta dan Pengajar (1–5) + manusia melampaui batas karena merasa cukup (6–8) + orang yang melarang hamba shalat: tiga pertanyaan a-ra'aita dan teguran bahwa Allah melihat (9–14) + ancaman dan perintah sujud (15–19) · konsep: ragam makna ba', maf'ul yang dibuang, badal fi'il, isim tafdhil dengan al, maf'ul li-ajlih, fa'il dan maf'ul satu orang pada fi'il qalbi, in syarthiyyah dan jawab yang dibuang, aw, badal nakirah dari ma'rifah, perintah yang maknanya bukan perintah, la nahiyah"
   },
   {
     nomor: 97,
@@ -343,7 +354,7 @@ const SURAH_DATA = [
     jumlahAyat: 3,
     jenis: "Makkiyah",
     status: "tersedia",
-    keterangan: "Surah ke-103 · 3 ayat · sumpah dengan masa (1) + jawabnya: manusia dalam kerugian (2) + pengecualian empat sifat (3) · konsep: wawu qasam, lam muzahlaqah, istitsna' tam mutsbat, jamak mu'annats salim, wazan tafa'ala"
+    keterangan: "Surah ke-103 · 3 ayat · sumpah dengan masa (1) + jawabnya: manusia dalam kerugian (2) + pengecualian empat sifat (3) · konsep: wawu qasam, lam muzahlaqah, istitsna' tam mutsbat, jamak mu'annats salim, sifat yang berdiri sendiri, wazan tafa'ala"
   },
   {
     nomor: 104,
